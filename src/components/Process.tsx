@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { markParts } from "@/content/mark";
 import { steps } from "@/content/process";
+import { home } from "@/content/home";
 
 /** The logo is put together as the visitor reads the steps: loose, planned, coloured, built, locked. */
 export function Process() {
@@ -24,7 +25,7 @@ export function Process() {
   return (
     <section ref={ref} id="process" className="process" data-step="6">
       <div className="wrap">
-        <h2 className="max-w-[12em]">How your project comes together.</h2>
+        <h2 className="max-w-[12em]">{home.process}</h2>
         <div className="process-in">
           <div className="process-mark">
             <svg viewBox="-24 -24 248 248" aria-hidden="true">

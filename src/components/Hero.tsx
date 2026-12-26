@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { home, quoteLabel } from "@/content/home";
 import { Header } from "./Header";
 import { HeroStage } from "./HeroStage";
 import { WhatsAppLink } from "./WhatsAppLink";
@@ -8,14 +9,14 @@ export function Hero({ children }: { children: ReactNode }) {
   return (
     <div id="top" className="hero" data-3d="off">
       <HeroStage />
-      <section className="hero-copy">
+      <section className="hero-copy" data-cta>
         <Header />
         <div className="wrap hero-lead">
-          <h1>Websites and apps that grow with your business.</h1>
-          <p>Business websites, online stores, Android apps and CRMs. Built in New Delhi, and you own the code.</p>
+          <h1>{home.hero.h1}</h1>
+          <p>{home.hero.text}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <WhatsAppLink className="grow sm:grow-0">Get a quote on WhatsApp</WhatsAppLink>
-            <a href="#our-apps" className="btn btn-line grow sm:grow-0">See our apps</a>
+            <WhatsAppLink className="grow sm:grow-0">{quoteLabel}</WhatsAppLink>
+            <a href="#our-apps" className="btn btn-line grow sm:grow-0">{home.hero.second}</a>
           </div>
         </div>
         <SignStill />

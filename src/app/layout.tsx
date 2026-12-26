@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@/components/Analytics";
+import { Footer } from "@/components/Footer";
+import { MobileBar } from "@/components/MobileBar";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -14,9 +17,7 @@ const anekHindi = localFont({ src: "../fonts/anek-devanagari-name.woff2", variab
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Code Crew Labs: websites and apps, built in New Delhi",
-  description: "Business websites, online stores, Android apps and CRMs, designed and built in New Delhi. You own the code. Get a quote on WhatsApp.",
-  alternates: { canonical: "/" },
+  title: { default: site.name, template: `%s | ${site.name}` },
 };
 
 export const viewport: Viewport = { themeColor: "#00707A" };
@@ -24,7 +25,12 @@ export const viewport: Viewport = { themeColor: "#00707A" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={`${anek.variable} ${anekHindi.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Footer />
+        <MobileBar />
+        <Analytics />
+      </body>
     </html>
   );
 }

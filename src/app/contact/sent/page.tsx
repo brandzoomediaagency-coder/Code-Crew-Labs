@@ -1,0 +1,23 @@
+import Link from "next/link";
+import { PageHero } from "@/components/PageHero";
+import { formText } from "@/content/enquiry-form";
+import { pageMeta } from "@/lib/seo";
+
+const text = formText.sent;
+
+/** Shown only when the form is used without JavaScript. */
+export const metadata = pageMeta({ path: "/contact/sent", title: text.title, description: text.text, share: "contact", index: false });
+
+export default function Page() {
+  return (
+    <main className="wall-page">
+      <PageHero
+        wall="peacock"
+        crumbs={[["/", "Home"], ["/contact", "Contact"], ["/contact/sent", "Message"]]}
+        h1={text.title}
+        answer={text.text}
+        actions={<Link href="/" className="btn btn-marigold">Back to the homepage</Link>}
+      />
+    </main>
+  );
+}

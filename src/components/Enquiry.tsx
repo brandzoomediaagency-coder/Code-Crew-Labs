@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { needs, sizes, times, writeMessage, type Need, type Time } from "@/content/enquiry";
-import { site } from "@/content/site";
-import { WhatsAppLink } from "./WhatsAppLink";
+import { site, whatsappHref } from "@/content/site";
+import { track } from "@/lib/track";
+import { home } from "@/content/home";
+import { WhatsAppIcon } from "./WhatsAppLink";
 
 export function Enquiry() {
   const [need, setNeed] = useState<Need>(needs[0]);
@@ -11,10 +13,21 @@ export function Enquiry() {
   const [time, setTime] = useState<Time>(times[0]);
   const message = writeMessage(need, size, time);
 
+  // The written message is added at the moment of the click. The link itself stays plain,
+  // because analytics tools record link addresses and must never see the visitor's choices.
+  function open(e: MouseEvent<HTMLAnchorElement>) {
+    e.preventDefault();
+    track("quote_guide_complete");
+    const url = whatsappHref(message);
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    else window.location.href = url; // browsers inside other apps often block new tabs
+  }
+
   return (
-    <section id="enquiry" className="enquiry">
+    <section id="enquiry" className="enquiry" data-cta>
       <div className="wrap">
-        <h2 className="max-w-[14em]">Three taps, and your message is ready to send.</h2>
+        <h2 className="max-w-[14em]">{home.enquiry}</h2>
         <div className="enquiry-in">
           <form onSubmit={(e) => e.preventDefault()}>
             <Choice legend="What do you need?" name="need" options={needs} value={need} onPick={(v) => { setNeed(v); setSize(sizes[v][0]); }} />
@@ -28,7 +41,10 @@ export function Enquiry() {
             </div>
             <div className="chat-foot">
               {site.whatsapp ? (
-                <WhatsAppLink message={message} className="w-full">Send on WhatsApp</WhatsAppLink>
+                <a href={whatsappHref()} target="_blank" rel="noopener" className="btn btn-marigold w-full" data-event="whatsapp_click" onClick={open}>
+                  <WhatsAppIcon />
+                  Send on WhatsApp
+                </a>
               ) : (
                 <p className="note">The WhatsApp number has not been added yet. This becomes the send button.</p>
               )}

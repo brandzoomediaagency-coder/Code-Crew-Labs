@@ -12,9 +12,9 @@ export const site = {
 
 export const defaultMessage = "Hello, I saw your website and I want to talk about a project.";
 
-/** Opens WhatsApp once a number exists. Until then, buttons lead to the enquiry guide. */
+/** Opens WhatsApp once a number exists. Until then, buttons lead to the enquiry guide on the homepage. */
 export function whatsappHref(message: string = defaultMessage): string {
   return site.whatsapp
     ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`
-    : "#enquiry";
+    : "/#enquiry";
 }
