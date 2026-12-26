@@ -5,10 +5,13 @@ export const site = {
   location: "New Delhi, India",
   /** International format, digits only, for example 919800000000. */
   whatsapp: "919910550679",
-  phone: "",
-  email: "",
+  phone: "919910550679",
+  email: "support@codecrewlabs.online",
   udyam: "UDYAM-DL-08-0104421",
 } as const;
+
+/** The phone number as people write it. */
+export const phoneText = site.phone.replace(/^91(\d{5})(\d{5})$/, "+91 $1 $2");
 
 export const defaultMessage = "Hello, I saw your website and I want to talk about a project.";
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { markParts } from "@/content/mark";
-import { site } from "@/content/site";
+import { phoneText, site } from "@/content/site";
 import { closing, quoteLabel } from "@/content/home";
 import { WhatsAppLink } from "./WhatsAppLink";
 
@@ -21,7 +21,7 @@ export function Closing({ message }: { message?: string }) {
         </div>
         {(site.phone || site.email) && (
           <p className="mt-6 flex flex-wrap gap-6 font-[650]">
-            {site.phone && <a href={`tel:+${site.phone}`} data-event="call_click">Call +{site.phone}</a>}
+            {site.phone && <a href={`tel:+${site.phone}`} data-event="call_click">Call {phoneText}</a>}
             {site.email && <a href={`mailto:${site.email}`} data-event="email_click">{site.email}</a>}
           </p>
         )}

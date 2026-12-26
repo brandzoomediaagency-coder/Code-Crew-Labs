@@ -150,6 +150,8 @@
 .prose { display: grid; gap: 40px; padding-top: 20px; padding-bottom: 96px; }
 .prose h2 { font-size: 26px; font-stretch: 112%; }
 .prose p { margin-top: 10px; max-width: 40em; }
+.prose-links { display: flex; flex-wrap: wrap; gap: 0 28px; font-weight: 650; }
+.prose-links a { padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .lost { min-height: 78svh; }
 .lost .pieces { width: min(74%, 400px); margin-inline: auto; overflow: visible; }
 .lost .pieces path { transform-box: fill-box; transform-origin: center; animation: apart 1.1s cubic-bezier(0.3, 0, 0.2, 1) both; }

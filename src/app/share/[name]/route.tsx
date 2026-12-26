@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { delhiPages } from "@/content/delhi-pages";
 import { home } from "@/content/home";
 import { markParts } from "@/content/mark";
-import { about, contact, privacy, terms, work } from "@/content/pages";
+import { about, contact, delivery, privacy, refunds, terms, work } from "@/content/pages";
 import { products } from "@/content/products";
 import { servicePages } from "@/content/service-pages";
 import { tradePages } from "@/content/trade-pages";
@@ -17,6 +17,8 @@ const headlines: Record<string, string> = {
   contact: contact.h1,
   privacy: privacy.h1,
   terms: terms.h1,
+  "refund-policy": refunds.h1,
+  "delivery-policy": delivery.h1,
   ...Object.fromEntries([...servicePages, ...products, ...delhiPages, ...tradePages].map((p) => [p.slug, p.h1])),
 };
 

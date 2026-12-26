@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { footerNav } from "@/content/nav";
-import { site } from "@/content/site";
+import { policyNav } from "@/content/pages";
+import { phoneText, site } from "@/content/site";
 import { CookieChoice } from "./Analytics";
 
 export function Footer() {
@@ -12,7 +13,7 @@ export function Footer() {
           <div>
             <Image src="/brand/ccl-logo-on-dark.svg" alt="Code Crew Labs" width={1017} height={160} className="h-8 w-auto" unoptimized />
             <p className="mt-5">{site.location}</p>
-            {site.phone && <p><a href={`tel:+${site.phone}`} data-event="call_click">+{site.phone}</a></p>}
+            {site.phone && <p><a href={`tel:+${site.phone}`} data-event="call_click">{phoneText}</a></p>}
             {site.email && <p><a href={`mailto:${site.email}`} data-event="email_click">{site.email}</a></p>}
           </div>
           {footerNav.map((g) => (
@@ -25,10 +26,11 @@ export function Footer() {
           ))}
         </div>
         <div className="footer-end">
-          <p>Registered micro enterprise (Udyam), Government of India: {site.udyam}</p>
+          <p>Registered micro enterprise (Udyam), Government of India: <span className="whitespace-nowrap">{site.udyam}</span></p>
           <p className="footer-small">
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
+            {policyNav.map(([href, label]) => (
+              <Link key={href} href={href}>{label}</Link>
+            ))}
             <CookieChoice />
           </p>
         </div>

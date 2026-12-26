@@ -17,6 +17,7 @@ Site for a New Delhi web and app studio. Its one job is to bring WhatsApp enquir
 - Never invent reviews, ratings, client counts, results, team members, awards or years of experience.
 - Every feature named must exist in the product's code. Sources are in `docs/portfolio.md`.
 - BhaktiNagari and ClipGenius AI are "In development". Do not claim Windows support for ClipGenius AI.
+- Refund rules, the refund time and the business details in the policies are the owner's decisions, listed in `docs/payment-gateways.md`. Ask before changing one.
 - Legal rules quoted on the trade pages have their sources in `docs/trade-rules.md`. Read the source before changing one.
 - Missing details stay empty in `src/content/site.ts`. Do not guess them.
 - No fake urgency, countdowns or limited slots.

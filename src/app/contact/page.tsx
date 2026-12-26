@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { contact } from "@/content/pages";
-import { site } from "@/content/site";
+import { phoneText, site } from "@/content/site";
 import { pageMeta, studioData } from "@/lib/seo";
 
 export const metadata = pageMeta({ path: "/contact", title: contact.title, description: contact.description, share: "contact" });
@@ -22,11 +22,11 @@ export default function Contact() {
             {(site.whatsapp || site.phone || site.email) && (
               <div className="mt-8 grid justify-items-start gap-4 font-[650]">
                 {site.whatsapp && <WhatsAppLink>Message us on WhatsApp</WhatsAppLink>}
-                {site.phone && <a href={`tel:+${site.phone}`} data-event="call_click">Call +{site.phone}</a>}
+                {site.phone && <a href={`tel:+${site.phone}`} data-event="call_click">Call {phoneText}</a>}
                 {site.email && <a href={`mailto:${site.email}`} data-event="email_click">{site.email}</a>}
               </div>
             )}
-            <p className="mt-8">{site.location}</p>
+            <p className="mt-8">{site.name}<br />{site.location}</p>
           </aside>
         </div>
       </section>

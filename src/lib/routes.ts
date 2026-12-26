@@ -1,4 +1,5 @@
 import { delhiPages } from "@/content/delhi-pages";
+import { policyNav } from "@/content/pages";
 import { products } from "@/content/products";
 import { projects } from "@/content/projects";
 import { servicePages } from "@/content/service-pages";
@@ -15,6 +16,5 @@ export const publicPaths: readonly string[] = [
   ...delhiPages.map((d) => `/${d.slug}`),
   "/about",
   "/contact",
-  "/privacy",
-  "/terms",
+  ...policyNav.map(([path]) => path),
 ];
