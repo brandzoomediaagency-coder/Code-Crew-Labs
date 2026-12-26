@@ -34,6 +34,12 @@
   flex: 1;
   min-height: 250px;
   margin: 18px 20px 14px;
+}
+/* The size container is a separate, absolutely placed box: on the flexible box itself Chrome reads its height as 0. */
+.sign-box picture {
+  position: absolute;
+  inset: 0;
+  display: block;
   container-type: size;
 }
 /* Each still is a whole number of signs tall, so it lands exactly where the live scene draws it. */
@@ -46,7 +52,8 @@
   width: auto;
   max-width: none;
   transform: translate(-50%, -50%);
-  mask: linear-gradient(90deg, #0000, #000 6% 94%, #0000);
+  mask: linear-gradient(90deg, #0000, #000 6%, #000 94%, #0000), linear-gradient(#0000, #000 9%);
+  mask-composite: intersect;
   transition: opacity 0.3s;
 }
 .sign-canvas { position: absolute !important; inset: 0; opacity: 0; }
