@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { servicePages } from "@/content/service-pages";
 import { services } from "@/content/services";
+import { tradePages, tradePath } from "@/content/trade-pages";
 import { home } from "@/content/home";
 import { InView } from "./InView";
 import { scenes } from "./scenes/scenes";
@@ -30,6 +31,12 @@ export function Services() {
                   ))}
                 </ul>
                 <p className="mt-5"><span className="font-[650]">Good for:</span> {inSentence(s.who)}</p>
+                {s.id === "website" && (
+                  <p className="sheet-trades">
+                    <span className="font-[650]">See examples for</span>
+                    {tradePages.map((t) => <Link key={t.slug} href={tradePath(t.slug)}>{inSentence(t.name)}</Link>)}
+                  </p>
+                )}
                 <div className="sheet-links">
                   <WhatsAppLink message={s.message} tone={s.id === "store" ? "ink" : "marigold"}>Ask about this</WhatsAppLink>
                   {page && <Link href={`/services/${page.slug}`} className="text-link">More about {inSentence(s.name)}</Link>}

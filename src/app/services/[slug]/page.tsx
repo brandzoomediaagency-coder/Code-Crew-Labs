@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Block, MoreServices, Questions, Rows, Steps, Table } from "@/components/blocks";
+import { Block, DetailBlock, MoreServices, Questions, Rows } from "@/components/blocks";
 import { Closing } from "@/components/Closing";
 import { InView } from "@/components/InView";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { scenes } from "@/components/scenes/scenes";
+import { TradeLinks } from "@/components/TradeLinks";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
-import { servicePages, type Detail } from "@/content/service-pages";
+import { servicePages } from "@/content/service-pages";
 import { services } from "@/content/services";
+import { trades } from "@/content/trade-pages";
 import { pageMeta, serviceData } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -42,6 +44,7 @@ export default async function ServicePage(props: Props) {
       </PageHero>
       <Block title="What you get" tone={s.wall === "white" ? "day" : "white"}><Rows items={s.get} /></Block>
       <DetailBlock detail={s.detail} tone={s.wall === "white" ? "white" : "day"} />
+      {s.slug === "business-websites" && <TradeLinks intro={trades.intro} />}
       <section className="skip">
         <div className="wrap">
           <h2>{s.skip.title}</h2>
@@ -54,24 +57,5 @@ export default async function ServicePage(props: Props) {
       <Closing message={s.message} />
       <JsonLd data={serviceData(s.name, s.description, `/services/${s.slug}`)} />
     </main>
-  );
-}
-
-function DetailBlock({ detail: d, tone }: { detail: Detail; tone: "white" | "day" }) {
-  return (
-    <Block title={d.title} intro={d.intro} tone={tone}>
-      {d.kind === "table" && <Table head={d.head} rows={d.rows} caption={d.title} />}
-      {d.kind === "steps" && <Steps steps={d.steps} />}
-      {d.kind === "lists" && (
-        <div className="lists">
-          {d.lists.map((l) => (
-            <div key={l.name}>
-              <h3>{l.name}</h3>
-              <ul>{l.items.map((i) => <li key={i}>{i}</li>)}</ul>
-            </div>
-          ))}
-        </div>
-      )}
-    </Block>
   );
 }

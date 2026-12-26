@@ -2,7 +2,7 @@ import type { SceneName } from "./services";
 
 /** Each service explains itself in the shape that suits it. */
 export type Detail =
-  | { kind: "table"; title: string; intro: string; head: readonly [string, string]; rows: readonly (readonly [string, string])[] }
+  | { kind: "table"; title: string; intro: string; head: readonly string[]; rows: readonly (readonly string[])[] }
   | { kind: "steps"; title: string; intro: string; steps: readonly string[] }
   | { kind: "lists"; title: string; intro: string; lists: readonly { name: string; items: readonly string[] }[] };
 

@@ -51,6 +51,10 @@
 .sheet-app { background: var(--color-ink); color: #fff; --ring: #fff; }
 .sheet-crm { background: #fff; }
 .sheet-support { background: var(--color-day); }
+.sheet-trades { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
+.sheet-trades > * { padding: 8px 0; }
+.sheet-trades a { text-decoration: underline; text-underline-offset: 5px; }
+.sheet-trades a:hover { text-decoration-thickness: 2px; }
 .sheet-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin-top: 28px; }
 .ticks { margin-top: 22px; display: grid; gap: 10px; }
 .ticks li { position: relative; padding-left: 32px; }

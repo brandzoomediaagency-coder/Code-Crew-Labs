@@ -7,6 +7,7 @@ import { markParts } from "@/content/mark";
 import { about, contact, privacy, terms, work } from "@/content/pages";
 import { products } from "@/content/products";
 import { servicePages } from "@/content/service-pages";
+import { tradePages } from "@/content/trade-pages";
 
 /** Share pictures: the page's headline beside the sign. Made once, while the site is built. */
 const headlines: Record<string, string> = {
@@ -16,7 +17,7 @@ const headlines: Record<string, string> = {
   contact: contact.h1,
   privacy: privacy.h1,
   terms: terms.h1,
-  ...Object.fromEntries([...servicePages, ...products, ...delhiPages].map((p) => [p.slug, p.h1])),
+  ...Object.fromEntries([...servicePages, ...products, ...delhiPages, ...tradePages].map((p) => [p.slug, p.h1])),
 };
 
 export const dynamic = "force-static";

@@ -3,6 +3,7 @@
 @import "../styles/sections.css";
 @import "../styles/scenes.css";
 @import "../styles/pages.css";
+@import "../styles/demo.css";
 
 @theme {
   --color-day: #e8eef1;

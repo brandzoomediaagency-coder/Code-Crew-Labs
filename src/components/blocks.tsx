@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { servicePages } from "@/content/service-pages";
+import { servicePages, type Detail } from "@/content/service-pages";
 
 type Tone = "white" | "day" | "ink";
 
@@ -61,6 +61,29 @@ export function Table({ head, rows, caption }: { head: readonly string[]; rows: 
         ))}
       </tbody>
     </table>
+  );
+}
+
+export function Lists({ lists }: { lists: readonly { name: string; items: readonly string[] }[] }) {
+  return (
+    <div className="lists">
+      {lists.map((l) => (
+        <div key={l.name}>
+          <h3>{l.name}</h3>
+          <ul>{l.items.map((i) => <li key={i}>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function DetailBlock({ detail: d, tone }: { detail: Detail; tone: Tone }) {
+  return (
+    <Block title={d.title} intro={d.intro} tone={tone}>
+      {d.kind === "table" && <Table head={d.head} rows={d.rows} caption={d.title} />}
+      {d.kind === "steps" && <Steps steps={d.steps} />}
+      {d.kind === "lists" && <Lists lists={d.lists} />}
+    </Block>
   );
 }
 
