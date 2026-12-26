@@ -4,7 +4,7 @@ export const site = {
   url: "https://codecrewlabs.online",
   location: "New Delhi, India",
   /** International format, digits only, for example 919800000000. */
-  whatsapp: "",
+  whatsapp: "919910550679",
   phone: "",
   email: "",
   udyam: "UDYAM-DL-08-0104421",
