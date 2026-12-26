@@ -78,11 +78,19 @@ Soft wall shadows are baked into two textures (8 KB together), so they cost a ph
 
 ## Other pages
 
-- **Services:** the five sheets, longer, with questions for each.
-- **Work:** products first, then client work once permission is given.
-- **About:** who we are, how we work, Udyam registration.
-- **Contact:** WhatsApp first, then the form.
-- **404:** the parts of the sign lie apart. "This page is not here." Links to our apps, what we build, and WhatsApp.
+Every inner page opens on a painted wall in the same window light (`PageHero`), then answers the page's question in the first sentence.
+
+- **Services:** four pages. Same frame, but the middle section takes the shape of the service: page and its job, the steps of an order, first version and later, now and after. Each one says when the visitor does not need it.
+- **Delhi pages:** questions to ask any company before paying, with a good answer and ours. Useful even to someone who hires another studio.
+- **Products:** BhaktiNagari and ClipGenius AI, with what is true of each and what it means for a client's project.
+- **Work:** our own products as full-width pictures. Client work follows once each client agrees.
+- **About:** how we work, and the facts on the Udyam certificate.
+- **Contact:** the form, and what happens next.
+- **404:** the parts of the sign lie apart.
+
+## Hindi, later
+
+All text is in `src/content/`, and short interface labels are in the components beside their fields. A Hindi version means a second set of content files, pages under `/hi`, `hreflang` links, and the full Devanagari font (the site now carries only the few letters it needs). Build it after the English site is approved.
 
 ## What a visitor should say afterwards
 

@@ -7,4 +7,21 @@ npm install
 npm run dev
 ```
 
-Business details are in `src/content/site.ts`. Page text is in `src/content/`. Rules for changes are in `CLAUDE.md`, and the design is in `docs/design-plan.md`.
+| What | Where |
+| --- | --- |
+| Phone, WhatsApp, email | `src/content/site.ts` |
+| Page text | `src/content/` |
+| Client projects, hidden until each client agrees | `src/content/projects.ts` |
+| Email and analytics settings | environment variables, listed in `.env.example` |
+| Rules for changes | `CLAUDE.md` |
+| Design | `docs/design-plan.md` |
+| What to do after launch | `docs/after-launch.md` |
+
+## Run it as on the server
+
+```bash
+npm run build
+npm start
+```
+
+Node 22. The contact form needs a running Node.js server, so the site cannot be uploaded as plain files.

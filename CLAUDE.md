@@ -35,6 +35,9 @@ The plan is in `docs/design-plan.md`.
 - Next.js App Router, strict TypeScript, Tailwind. Node 22. Must run with plain `npm run build` and `npm start` (Hostinger), so nothing that only works on one host.
 - Text lives in `src/content/`, typed. Components hold no copy that the owner may want to change often.
 - 3D is for the hero only and always loads after the page is usable.
+- Titles, canonical addresses and share pictures come from `pageMeta` in `src/lib/seo.ts`. A new page also goes in `src/lib/routes.ts` (sitemap).
+- Do not name a CSS class after a Tailwind utility (`block`, `table`, `hidden`): both apply at once.
+- Analytics load only after consent. Never pass anything a visitor typed or chose to `track`.
 - Secrets stay in environment variables. `.env.example` lists the names.
 
 ## Before a commit
