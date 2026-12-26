@@ -1,0 +1,20 @@
+/** Business details. Empty strings are details the owner has not given yet: never guess them. */
+export const site = {
+  name: "Code Crew Labs",
+  url: "https://codecrewlabs.online",
+  location: "New Delhi, India",
+  /** International format, digits only, for example 919800000000. */
+  whatsapp: "",
+  phone: "",
+  email: "",
+  udyam: "UDYAM-DL-08-0104421",
+} as const;
+
+export const defaultMessage = "Hello, I saw your website and I want to talk about a project.";
+
+/** Opens WhatsApp once a number exists. Until then, buttons lead to the enquiry guide. */
+export function whatsappHref(message: string = defaultMessage): string {
+  return site.whatsapp
+    ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`
+    : "#enquiry";
+}
