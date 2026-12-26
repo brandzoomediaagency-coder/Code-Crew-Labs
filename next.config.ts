@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Hostinger's build server blocks the local connection that the CSS step uses by default.
+  experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   turbopack: {
     rules: {
       "*.css": {

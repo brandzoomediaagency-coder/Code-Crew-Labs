@@ -47,6 +47,7 @@ The plan is in `docs/design-plan.md`.
 - `docs/launch.md` has the steps. Nothing goes live on codecrewlabs.online without the owner's yes.
 - Once Hostinger is connected, every push to `main` goes live. From then on, work on a branch and ask before merging.
 - Packages the build needs stay in `dependencies`, because a server may install without `devDependencies`.
+- Keep `turbopackPluginRuntimeStrategy: "workerThreads"` in `next.config.ts`. Hostinger's build server blocks local connections, and the CSS step fails without it.
 
 ## Before a commit
 
