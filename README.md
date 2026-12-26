@@ -15,6 +15,7 @@ npm run dev
 | Email and analytics settings | environment variables, listed in `.env.example` |
 | Rules for changes | `CLAUDE.md` |
 | Design | `docs/design-plan.md` |
+| How to launch on Hostinger | `docs/launch.md` |
 | What to do after launch | `docs/after-launch.md` |
 
 ## Run it as on the server

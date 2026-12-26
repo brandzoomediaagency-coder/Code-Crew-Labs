@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Hostinger's temporary test address stays out of Google. The real domain never matches this.
+      { source: "/:path*", has: [{ type: "host", value: ".*\\.hostingersite\\.com" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       {
         source: "/:path*",
         headers: [

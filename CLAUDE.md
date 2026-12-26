@@ -41,6 +41,13 @@ The plan is in `docs/design-plan.md`.
 - Analytics load only after consent. Never pass anything a visitor typed or chose to `track`.
 - Secrets stay in environment variables. `.env.example` lists the names.
 
+## Launch
+
+- The owner approved the design and text of all 18 pages on 26 December 2026. Ask before changing them in a way a visitor would notice.
+- `docs/launch.md` has the steps. Nothing goes live on codecrewlabs.online without the owner's yes.
+- Once Hostinger is connected, every push to `main` goes live. From then on, work on a branch and ask before merging.
+- Packages the build needs stay in `dependencies`, because a server may install without `devDependencies`.
+
 ## Before a commit
 
 ```bash
