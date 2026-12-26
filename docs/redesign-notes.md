@@ -1,0 +1,86 @@
+# Redesign notes
+
+The brief is `docs/redesign-brief.md`. Work happens on the branch `redesign`. Nothing goes live until the owner says "make it live".
+
+## Phase 1: Look (27 December 2026)
+
+22 addresses and the 404 page were photographed at 390, 768 and 1440 px.
+
+### The ten points, checked
+
+| # | Point | Result |
+|---|---|---|
+| 1 | The hero shows our logo | True |
+| 2 | Needs come late | True. "Five things we build" starts on screen 5.2, on phones and on desktop |
+| 3 | The best demo is hidden | True. The homepage has only a small text link to it |
+| 4 | No client proof | True. No client, price, name or face anywhere |
+| 5 | One composition, repeated | True. Five service blocks, two mirrored layouts |
+| 6 | Demos look like wireframes | True. Grey bars in the website, CRM, support and growth pictures |
+| 7 | Weak image craft | True. The temple file is 1440 px wide and is stretched on larger and sharper screens. At 1024 px the shadow edge shows on the left and along the bottom of the hero |
+| 8 | Too long | True. 15.6 screens on desktop, 18 on a phone |
+| 9 | Cost and time have no answer | True. Both answers say "it depends" |
+| 10 | WhatsApp link differs from the preview | True in part. A normal tap sent the right message. The link's own address, a middle click and a long press gave the general one. Fixed on this branch |
+
+Also found:
+
+- The closing screen with the large logo repeats on every page except contact and the policies.
+- The four trade pages use one template: phone on the right, then the same bands in the same order.
+- There is no "Shop" trade page, but the hero offers Shop as a fifth trade.
+- Scripts weigh about 179 KB compressed today. About 120 KB of that is the framework, so the new homepage has little room under the 180 KB limit. The 3D code goes, and GSAP loads only near the two scenes that use it.
+
+### What was fixed
+
+`WhatsAppDraft` (`src/components/WhatsAppDraft.tsx`): the address always matches the message on screen. It is swapped for the plain address at the moment of a click, so Google never receives the visitor's words. Checked with tap, quick second tap, middle click, Ctrl and click, the Enter key and no JavaScript, and by reading everything sent to Google after consent.
+
+### Reference sites, as seen on 27 December 2026
+
+| Site | What I saw | What we take |
+|---|---|---|
+| Build in Amsterdam | Half black, half white. Real client screens move on one side while a plain claim stands still on the other. On a phone the cookie box covers half the screen | Claim still, work moving. A cookie box must never cover the first screen |
+| basement.studio | On desktop the first screen is a drawing without a claim. The claim is 87 px, then client names come at once. 18 MB after five screens | Proof straight after the claim. Not the weight, and not a first screen that says nothing |
+| Terminal Industries | The first screen is a truck and no words. Further down, three doors by size of need, and a calculator that answers from the visitor's own numbers | The visitor's own input changes the page |
+| MindMarket | One illustrator's hand on every screen, big flat shapes, 1.2 to 1.4 MB. One picture carries on from the hero into the next section | One hand for all drawings. Objects that continue from scene to scene |
+| Hello Monday | The site now shows a new "Products" page. "2 days until Monday" is still in the corner. Large empty white area | One small human detail |
+| Lando Norris | One signature colour, one line motif and the helmet run through everything. 5.7 to 7.1 MB | One idea from first screen to last |
+
+Land-book and Mobbin opened. Awwwards did not open from here (error 502).
+
+### Real shop signs
+
+Studied from photographs on Flickr. Wikimedia's photo library refused automated requests. No photo was saved into this project and none will be traced.
+
+- **Boards** use two or three flat paints. The letters have a thick block shade in a second colour, falling down and to one side. The frame is a thin dark metal edge, rusted at the corners.
+- **The name fills the board** from edge to edge. A smaller second line sits below it in another colour. Hindi and English share one board.
+- **Neighbouring boards touch.** A market lane is one long painted band above dark shop openings.
+- **Shutters** have narrow slats and a heavier bottom rail with a handle or lock at each end. The board hides the roll.
+- **General stores** have jars in rows, strips of sachets, a glass counter, a weighing scale and buckets hung from the edge.
+- **Registers** are red cloth with loops of white running stitch, tied with string, and lie in a leaning stack.
+- Hindi lettering has thick and thin strokes under a heavy top line. The board font must have them too.
+
+Rate lists on sweet shops still need better photographs before D6 is drawn.
+
+### Points in the brief that need care
+
+1. **Headline size.** In the current wide letters, 88 px needs five lines in five columns, and 104 px does not fit. In the normal width of the same family (Anek), 88 px takes four lines, and 44 px takes three lines on a phone. The three hero versions will test this.
+2. **Prices.** The owner said on 26 December that no price may be shown. The new brief leaves the choice open. Until there is an answer, our own price stays hidden. Sample prices of dishes and products appear inside previews marked "Example", as section 7 asks.
+3. **Hindi letters** weigh 58 to 73 KB for each board font tested. They load only when someone types Hindi or opens `/hi`.
+4. **Shop** leads to `/services/online-stores`, because it has no trade page.
+5. **Anek stays.** Its Hindi half, Anek Devanagari, has the same widths and weights.
+
+### Scores of today's site
+
+| Part | Score | Why |
+|---|---|---|
+| Idea | 5 | The hexagon window is memorable but says nothing about a shop owner's need |
+| Typography | 6 | Confident and readable, but one voice at one volume all the way down |
+| Composition | 4 | The same two halves, swapped five times |
+| Drawing | 3 | Grey bars and simple clip art |
+| Image craft | 4 | Soft temple photo and a repeated shadow |
+| Motion | 5 | Smooth, but much of it shows our logo |
+| Phone experience | 6 | Clean and quick, but 18 screens long |
+| Speed | 9 | 100 on Google's test, 0.5 MB |
+| Clarity of offer | 4 | Services on screen 5, no price, no proof |
+
+### Answers from the owner (section 1)
+
+All still open: client sites, starting price, what it includes, delivery time, founder, reply time, app screenshots.

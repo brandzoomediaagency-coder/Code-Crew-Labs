@@ -1,24 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type MouseEvent } from "react";
+import { useState } from "react";
 import { needs, sizes, times, writeMessage, type Need, type Time } from "@/content/enquiry";
-import { site, whatsappHref } from "@/content/site";
-import { openWhatsApp } from "@/lib/open-whatsapp";
+import { site } from "@/content/site";
 import { track } from "@/lib/track";
 import { closing, home } from "@/content/home";
-import { WhatsAppIcon } from "./WhatsAppLink";
+import { WhatsAppDraft } from "./WhatsAppDraft";
 
 export function Enquiry() {
   const [need, setNeed] = useState<Need>(needs[0]);
   const [size, setSize] = useState(sizes[needs[0]][0]);
   const [time, setTime] = useState<Time>(times[0]);
   const message = writeMessage(need, size, time);
-
-  function open(e: MouseEvent<HTMLAnchorElement>) {
-    track("quote_guide_complete");
-    openWhatsApp(e, message);
-  }
 
   return (
     <section id="enquiry" className="enquiry" data-cta>
@@ -37,10 +31,9 @@ export function Enquiry() {
             </div>
             <div className="chat-foot">
               {site.whatsapp ? (
-                <a href={whatsappHref()} target="_blank" rel="noopener" className="btn btn-marigold w-full" data-event="whatsapp_click" onClick={open}>
-                  <WhatsAppIcon />
+                <WhatsAppDraft message={message} className="w-full" onOpen={() => track("quote_guide_complete")}>
                   Send on WhatsApp
-                </a>
+                </WhatsAppDraft>
               ) : (
                 <Link href="/contact" className="btn btn-marigold w-full">{closing.form}</Link>
               )}

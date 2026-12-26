@@ -4,6 +4,10 @@
 
 Site for a New Delhi web and app studio. Its one job is to bring WhatsApp enquiries from small businesses.
 
+## Redesign in progress
+
+On the branch `redesign`. Read `docs/redesign-brief.md` (the owner's words) and `docs/redesign-notes.md` (where it stands) first, and keep `ASSETS.md` current. Stop at each gate in section 15 and wait for the owner's yes. Do not merge to `main` until the owner says "make it live". The design rules below describe the site that is live today; where the brief differs, the brief wins on that branch.
+
 ## Rules from the owner
 
 - **No prices anywhere.** Not in text, metadata, structured data, messages or alt text. The action is "Get a quote on WhatsApp".
@@ -42,6 +46,7 @@ The plan is in `docs/design-plan.md`.
 - When a page's text changes, add its date in `src/lib/routes.ts` (`changed`). It is the sitemap date.
 - Pictures in `public/` are cached for a month. Give a changed picture a new file name.
 - Do not name a CSS class after a Tailwind utility (`block`, `table`, `hidden`): both apply at once.
+- A WhatsApp link that carries what the visitor chose or typed must be a `WhatsAppDraft`. It keeps those words out of analytics.
 - Analytics load only after consent. Never pass anything a visitor typed or chose to `track`.
 - Google Tag Manager loads with advertising consent denied. Keep it so: the container has automatic collection of emails and phone numbers switched on, and the site promises never to send them.
 - Secrets stay in environment variables. `.env.example` lists the names.

@@ -2,12 +2,12 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { formNeeds, formText, readEnquiry, type EnquiryErrors, type EnquiryValues } from "@/content/enquiry-form";
-import { site, whatsappHref } from "@/content/site";
-import { openWhatsApp } from "@/lib/open-whatsapp";
+import { site } from "@/content/site";
 import { track } from "@/lib/track";
-import { WhatsAppIcon } from "./WhatsAppLink";
+import { WhatsAppDraft } from "./WhatsAppDraft";
 
-type State = { step: "ready" | "sending" | "sent"; errors: EnquiryErrors; notice: string; ours?: boolean };
+/** `draft` is the WhatsApp message offered when something broke on our side. */
+type State = { step: "ready" | "sending" | "sent"; errors: EnquiryErrors; notice: string; draft?: string };
 type Answer = { result: string; errors?: EnquiryErrors };
 
 /** Works as a plain form without JavaScript. With it, errors appear beside the fields and nothing typed is lost. */
@@ -22,7 +22,7 @@ export function EnquiryForm() {
   }
 
   /** Something broke on our side, so the visitor gets another way to reach us. */
-  const failOurs = () => setState({ step: "ready", errors: {}, notice: `${formText.notSent.title} ${formText.notSent.text}`, ours: true });
+  const failOurs = () => setState({ step: "ready", errors: {}, notice: `${formText.notSent.title} ${formText.notSent.text}`, draft: typed() });
 
   function typed(): string {
     const { name, need, message } = readEnquiry(new FormData(form.current ?? undefined)).values;
@@ -79,6 +79,7 @@ export function EnquiryForm() {
         // Our own messages replace the browser's once the script is running.
         if (el) el.noValidate = true;
       }}
+      onInput={() => state.draft && setState({ ...state, draft: typed() })}
     >
       <div>
         <label htmlFor="f-name">Your name</label>
@@ -119,12 +120,9 @@ export function EnquiryForm() {
         <p>We use your details only to reply to you.</p>
       </div>
       <p className="wide form-notice" role="alert">{state.notice}</p>
-      {state.ours && site.whatsapp && (
+      {state.draft && site.whatsapp && (
         <p className="wide">
-          <a href={whatsappHref()} target="_blank" rel="noopener" className="btn btn-marigold" data-event="whatsapp_click" onClick={(e) => openWhatsApp(e, typed())}>
-            <WhatsAppIcon />
-            {formText.whatsapp}
-          </a>
+          <WhatsAppDraft message={state.draft}>{formText.whatsapp}</WhatsAppDraft>
         </p>
       )}
     </form>
