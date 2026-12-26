@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type MouseEvent } from "react";
 import { needs, sizes, times, writeMessage, type Need, type Time } from "@/content/enquiry";
 import { site, whatsappHref } from "@/content/site";
 import { track } from "@/lib/track";
-import { home } from "@/content/home";
+import { closing, home } from "@/content/home";
 import { WhatsAppIcon } from "./WhatsAppLink";
 
 export function Enquiry() {
@@ -46,7 +47,7 @@ export function Enquiry() {
                   Send on WhatsApp
                 </a>
               ) : (
-                <p className="note">The WhatsApp number has not been added yet. This becomes the send button.</p>
+                <Link href="/contact" className="btn btn-marigold w-full">{closing.form}</Link>
               )}
             </div>
           </div>
