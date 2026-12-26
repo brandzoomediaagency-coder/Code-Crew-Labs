@@ -64,3 +64,18 @@ What we take from this page is ideas about gaps. No text, layout or image is cop
 | Leads with a product it built for the public, not for sale to clients | None seen | BhaktiNagari first |
 
 Two of the seven do have tools of their own: CSS Founder's website builder and Digilight's food ordering page. Both are things they sell to clients. None of the seven pages showed an app the company builds and runs for the public. That is our strongest gap, and the hardest to copy.
+
+## Three more, named by the owner on 26 December 2026
+
+Homepage on a phone, Lighthouse, one run each: performance score, largest content, page weight.
+
+| Site | Score | Largest content | Weight | Pages in the sitemap |
+|---|---|---|---|---|
+| App Design (appdesign.dev, Madrid) | 97 | 1.1 s | 323 KB | 183 in each of 5 languages |
+| Pixerio (pixerio.com, Bengaluru) | 43 | 10.0 s | 2.5 MB | 138 |
+| Deep Technologies (deepit.com, Surat) | 47 | 4.4 s | 4.2 MB | 362 |
+
+- **App Design does well:** client projects with technology, sector and city beside each, pages for each sector, a quote button always in the header. **Missing:** the first screen is long paragraphs, and the phone page is about 22,500 px tall.
+- **Pixerio does well:** 45 portfolio entries. **Missing:** speed, a main heading on the homepage, and its floating button covers the headline on phones.
+- **Deep Technologies does well:** client logos, a video review, about 250 articles, WhatsApp always in reach. **Missing:** speed, and four floating buttons compete on a phone.
+- **What we took from this:** pages for each kind of business, done with a working example instead of stock photos. Client projects and reviews wait for real ones.

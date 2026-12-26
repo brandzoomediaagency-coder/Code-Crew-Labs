@@ -81,6 +81,7 @@ Soft wall shadows are baked into two textures (8 KB together), so they cost a ph
 Every inner page opens on a painted wall in the same window light (`PageHero`), then answers the page's question in the first sentence.
 
 - **Services:** four pages. Same frame, but the middle section takes the shape of the service: page and its job, the steps of an order, first version and later, now and after. Each one says when the visitor does not need it.
+- **Trade pages** (`/websites-for/...`): restaurants, clinics, coaching centres, property dealers. The first screen holds a working example of that trade's page: a thali and a menu, a name plate and a week of timings, a blackboard and its batches, a floor plan that is drawn again for each size. Each tap rewrites the message the owner would get. Below it: what customers look for, the advertising rules for that trade (sources in `docs/trade-rules.md`), and when a website is not needed.
 - **Delhi pages:** questions to ask any company before paying, with a good answer and ours. Useful even to someone who hires another studio.
 - **Products:** BhaktiNagari and ClipGenius AI, with what is true of each and what it means for a client's project.
 - **Work:** our own products as full-width pictures. Client work follows once each client agrees.

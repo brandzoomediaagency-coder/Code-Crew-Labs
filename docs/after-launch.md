@@ -14,7 +14,7 @@ In this order. The first three take one afternoon.
 1. Open search.google.com/search-console and add `codecrewlabs.online` as a **Domain** property.
 2. Google gives you a TXT record. Add it to the domain's DNS in Hostinger, wait a few minutes, press Verify.
 3. Under Sitemaps, submit `https://codecrewlabs.online/sitemap.xml`.
-4. With URL Inspection, request indexing for the homepage, the two Delhi pages and the four service pages.
+4. With URL Inspection, request indexing for the homepage, the two Delhi pages, the four service pages and the four pages under `/websites-for/`. Google limits these requests per day, so spread them over a few days.
 
 Look again after two weeks. The Performance report shows the words people really search. Use those words in the pages and articles. New domains usually need weeks or months before they appear for busy searches.
 
