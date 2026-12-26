@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { BhaktiNagari, BhaktiNagariIntro, ClipGenius } from "@/components/OurApps";
 import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
-import { pageMeta, studioData } from "@/lib/seo";
+import { faqData, pageMeta, studioData, websiteData } from "@/lib/seo";
 
 export const metadata = pageMeta({
   path: "/",
@@ -31,6 +31,8 @@ export default function Home() {
       <Faq />
       <Closing />
       <JsonLd data={studioData} />
+      <JsonLd data={websiteData} />
+      <JsonLd data={faqData} />
     </main>
   );
 }

@@ -18,3 +18,9 @@ export const publicPaths: readonly string[] = [
   "/contact",
   ...policyNav.map(([path]) => path),
 ];
+
+/** The day a page's text last changed, for the sitemap. Add a page here when its text changes, and never use the build date. */
+const changed: Record<string, string> = {};
+
+/** On this day the phone number and email address were added to every page. */
+export const lastChanged = (path: string): string => changed[path] ?? "2026-12-27";

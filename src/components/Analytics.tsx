@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { site } from "@/content/site";
 import { track, type EventName } from "@/lib/track";
 
-const GA = process.env.NEXT_PUBLIC_GA4_ID ?? "";
+const GTM: string = site.tagManager;
 const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
 const KEY = "ccl-consent";
 const CHANGED = "ccl-consent-changed";
-export const analyticsInUse = Boolean(GA || PIXEL);
+export const analyticsInUse = Boolean(GTM || PIXEL);
 
 type Choice = "yes" | "no" | "ask";
 
@@ -41,16 +42,17 @@ function loadScript(src: string) {
 }
 
 function start() {
-  if (GA && !window.gtag) {
+  if (GTM && !window.gtag) {
     window.dataLayer = [];
     window.gtag = function gtag() {
       // Google's script expects the arguments object itself.
       // eslint-disable-next-line prefer-rest-params
       window.dataLayer!.push(arguments);
     };
+    // Visitors say yes to counting visits, not to advertising. This also stops Google's tag from collecting emails and phone numbers for ads.
+    window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
     window.gtag("js", new Date());
-    window.gtag("config", GA, { allow_google_signals: false, allow_ad_personalization_signals: false });
-    loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA)}`);
+    loadScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM)}`);
   }
   if (PIXEL && !window.fbq) {
     const fbq: NonNullable<Window["fbq"]> = (...args) => {
@@ -86,6 +88,8 @@ export function Analytics() {
   const pixelPath = useRef("");
 
   useEffect(() => {
+    // Google's script writes its cookie once more while the page closes, so a withdrawn yes is cleared again here.
+    if (read() !== "yes") forget();
     if (!analyticsInUse || choice !== "yes") return;
     start();
     if (pixelPath.current !== path) {

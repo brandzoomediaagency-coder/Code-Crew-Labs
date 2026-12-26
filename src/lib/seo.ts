@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { faqs } from "@/content/faqs";
+import { summary } from "@/content/for-ai";
 import { site } from "@/content/site";
 
 type Page = { path: string; title: string; description: string; share: string; index?: boolean };
@@ -20,9 +22,11 @@ const id = `${site.url}/#studio`;
 
 export const studioData = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  // Both names on purpose: some AI tools look only for "LocalBusiness".
+  "@type": ["LocalBusiness", "ProfessionalService"],
   "@id": id,
   name: site.name,
+  description: summary,
   url: site.url,
   logo: `${site.url}/brand/ccl-logo.svg`,
   image: `${site.url}/share/home.png`,
@@ -32,6 +36,23 @@ export const studioData = {
   areaServed: { "@type": "Country", name: "India" },
   ...(site.phone ? { telephone: `+${site.phone}` } : {}),
   ...(site.email ? { email: site.email } : {}),
+};
+
+export const websiteData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  url: site.url,
+  inLanguage: "en-IN",
+  publisher: { "@id": id },
+};
+
+/** The questions shown on the homepage. */
+export const faqData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 
 export const serviceData = (name: string, description: string, path: string) => ({

@@ -8,6 +8,8 @@ export const site = {
   phone: "919910550679",
   email: "support@codecrewlabs.online",
   udyam: "UDYAM-DL-08-0104421",
+  /** Google Tag Manager. Google Analytics runs inside it. Not a secret: every page shows this ID. */
+  tagManager: "GTM-5L27Q68K",
 } as const;
 
 /** The phone number as people write it. */

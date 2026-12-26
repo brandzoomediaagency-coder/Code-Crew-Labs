@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/:path*", has: [{ type: "host", value: "www.codecrewlabs.online" }], destination: "https://codecrewlabs.online/:path*", permanent: true }];
   },
+  // AI tools that ask for Markdown get the homepage as Markdown. Browsers never ask for it.
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }], destination: "/index.md" }], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [
       // Hostinger's temporary test address stays out of Google. The real domain never matches this.
@@ -30,8 +34,12 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/",
+        headers: [{ key: "Link", value: '</llms.txt>; rel="alternate"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"' }],
+      },
+      {
         source: "/:folder(hero|bhaktinagari|clipgenius|brand)/:file*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=2592000" }],
       },
     ];
   },

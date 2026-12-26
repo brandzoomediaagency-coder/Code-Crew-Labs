@@ -33,7 +33,7 @@ function SignStill() {
     <div className="sign-box">
       <picture>
         <source media="(min-width: 900px)" srcSet="/hero/sign-wide.webp" />
-        <img src="/hero/sign-tall.webp" alt="The Code Crew Labs hexagon as a sign on a sunlit peacock wall. Through its opening, a temple at sunrise from our app BhaktiNagari." decoding="async" />
+        <img src="/hero/sign-tall.webp" alt="The Code Crew Labs hexagon as a sign on a sunlit peacock wall. Through its opening, a temple at sunrise from our app BhaktiNagari." decoding="async" fetchPriority="high" />
       </picture>
     </div>
   );

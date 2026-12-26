@@ -38,8 +38,12 @@ The plan is in `docs/design-plan.md`.
 - Text lives in `src/content/`, typed. Components hold no copy that the owner may want to change often.
 - 3D is for the hero only and always loads after the page is usable.
 - Titles, canonical addresses and share pictures come from `pageMeta` in `src/lib/seo.ts`. A new page also goes in `src/lib/routes.ts` (sitemap).
+- `src/content/for-ai.ts` writes `/llms.txt` and the Markdown homepage from the same text as the pages. Do not type facts there that no page shows.
+- When a page's text changes, add its date in `src/lib/routes.ts` (`changed`). It is the sitemap date.
+- Pictures in `public/` are cached for a month. Give a changed picture a new file name.
 - Do not name a CSS class after a Tailwind utility (`block`, `table`, `hidden`): both apply at once.
 - Analytics load only after consent. Never pass anything a visitor typed or chose to `track`.
+- Google Tag Manager loads with advertising consent denied. Keep it so: the container has automatic collection of emails and phone numbers switched on, and the site promises never to send them.
 - Secrets stay in environment variables. `.env.example` lists the names.
 
 ## Launch
