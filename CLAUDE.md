@@ -1,0 +1,44 @@
+@AGENTS.md
+
+# Code Crew Labs website
+
+Site for a New Delhi web and app studio. Its one job is to bring WhatsApp enquiries from small businesses.
+
+## Rules from the owner
+
+- **No prices anywhere.** Not in text, metadata, structured data, messages or alt text. The action is "Get a quote on WhatsApp".
+- **Nothing goes live on codecrewlabs.online without the owner's yes.**
+- No client name or logo until the owner confirms permission. Keep such entries behind `published: false`.
+- Keep this repository private. `docs/portfolio.md` holds working notes about client sites.
+- Location is shown only as "New Delhi, India". Never a street address, personal email or the certificate file.
+
+## Honesty
+
+- Never invent reviews, ratings, client counts, results, team members, awards or years of experience.
+- Every feature named must exist in the product's code. Sources are in `docs/portfolio.md`.
+- BhaktiNagari and ClipGenius AI are "In development". Do not claim Windows support for ClipGenius AI.
+- Missing details stay empty in `src/content/site.ts`. Do not guess them.
+- No fake urgency, countdowns or limited slots.
+
+## Design
+
+The plan is in `docs/design-plan.md`.
+
+- Do not redraw or recolour the logo. Shapes live in `src/content/mark.ts`.
+- Marigold always carries Ink text and is never text on a light colour.
+- Sentence case, plain words, short sentences.
+- Motion must show something useful, stop off screen, and have a finished resting state for reduced motion.
+- Avoid: purple gradients, neon, glass cards, stock photos, rows of identical icon cards, small capital labels above headings, fade-up on every section.
+
+## Code
+
+- Next.js App Router, strict TypeScript, Tailwind. Node 22. Must run with plain `npm run build` and `npm start` (Hostinger), so nothing that only works on one host.
+- Text lives in `src/content/`, typed. Components hold no copy that the owner may want to change often.
+- 3D is for the hero only and always loads after the page is usable.
+- Secrets stay in environment variables. `.env.example` lists the names.
+
+## Before a commit
+
+```bash
+npm run lint && npx tsc --noEmit && npm run build
+```
