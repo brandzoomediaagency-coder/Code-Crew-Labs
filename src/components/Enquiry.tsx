@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type MouseEvent } from "react";
 import { needs, sizes, times, writeMessage, type Need, type Time } from "@/content/enquiry";
 import { site, whatsappHref } from "@/content/site";
+import { openWhatsApp } from "@/lib/open-whatsapp";
 import { track } from "@/lib/track";
 import { closing, home } from "@/content/home";
 import { WhatsAppIcon } from "./WhatsAppLink";
@@ -14,15 +15,9 @@ export function Enquiry() {
   const [time, setTime] = useState<Time>(times[0]);
   const message = writeMessage(need, size, time);
 
-  // The written message is added at the moment of the click. The link itself stays plain,
-  // because analytics tools record link addresses and must never see the visitor's choices.
   function open(e: MouseEvent<HTMLAnchorElement>) {
-    e.preventDefault();
     track("quote_guide_complete");
-    const url = whatsappHref(message);
-    const tab = window.open(url, "_blank");
-    if (tab) tab.opener = null;
-    else window.location.href = url; // browsers inside other apps often block new tabs
+    openWhatsApp(e, message);
   }
 
   return (

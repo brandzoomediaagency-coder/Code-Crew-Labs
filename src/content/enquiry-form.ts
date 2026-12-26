@@ -7,6 +7,8 @@ export type EnquiryErrors = Partial<Record<keyof EnquiryValues, string>>;
 export const formText = {
   sent: { title: "Your message has reached us.", text: "We reply on WhatsApp or by phone. If you gave an email address, we may write there too." },
   notSent: { title: "Your message was not sent.", text: "Something went wrong on our side, not yours. Please try again in a few minutes." },
+  /** Offered after a failure on our side, with what the visitor typed. */
+  whatsapp: "Send it on WhatsApp",
   /** For visitors without JavaScript, where the page cannot say which field was wrong. */
   notSentPage: { title: "Your message was not sent.", text: "Go back, check that your phone number is complete, and send it again in a few minutes." },
   offline: "You seem to be offline. Your message is still here. Try again when you are connected.",

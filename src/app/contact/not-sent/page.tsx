@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { formText } from "@/content/enquiry-form";
+import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 const text = formText.notSentPage;
@@ -16,7 +18,12 @@ export default function Page() {
         crumbs={[["/", "Home"], ["/contact", "Contact"], ["/contact/not-sent", "Message"]]}
         h1={text.title}
         answer={text.text}
-        actions={<Link href="/contact" className="btn btn-marigold">Back to the form</Link>}
+        actions={
+          <>
+            {site.whatsapp && <WhatsAppLink>Message us on WhatsApp</WhatsAppLink>}
+            <Link href="/contact" className="btn btn-line">Back to the form</Link>
+          </>
+        }
       />
     </main>
   );

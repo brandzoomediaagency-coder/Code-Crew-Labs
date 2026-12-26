@@ -2,9 +2,12 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { formNeeds, formText, readEnquiry, type EnquiryErrors, type EnquiryValues } from "@/content/enquiry-form";
+import { site, whatsappHref } from "@/content/site";
+import { openWhatsApp } from "@/lib/open-whatsapp";
 import { track } from "@/lib/track";
+import { WhatsAppIcon } from "./WhatsAppLink";
 
-type State = { step: "ready" | "sending" | "sent"; errors: EnquiryErrors; notice: string };
+type State = { step: "ready" | "sending" | "sent"; errors: EnquiryErrors; notice: string; ours?: boolean };
 type Answer = { result: string; errors?: EnquiryErrors };
 
 /** Works as a plain form without JavaScript. With it, errors appear beside the fields and nothing typed is lost. */
@@ -16,6 +19,14 @@ export function EnquiryForm() {
     setState({ step: "ready", errors, notice });
     const first = Object.keys(errors)[0];
     if (first) form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+  }
+
+  /** Something broke on our side, so the visitor gets another way to reach us. */
+  const failOurs = () => setState({ step: "ready", errors: {}, notice: `${formText.notSent.title} ${formText.notSent.text}`, ours: true });
+
+  function typed(): string {
+    const { name, need, message } = readEnquiry(new FormData(form.current ?? undefined)).values;
+    return `Hello, I am ${name}. ${need}: ${message}`.slice(0, 700);
   }
 
   async function send(e: FormEvent<HTMLFormElement>) {
@@ -34,9 +45,10 @@ export function EnquiryForm() {
         setState({ step: "sent", errors: {}, notice: "" });
       } else if (answer.result === "invalid" && answer.errors) fail(answer.errors, formText.check);
       else if (answer.result === "too-many") fail({}, formText.tooMany);
-      else fail({}, `${formText.notSent.title} ${formText.notSent.text}`);
+      else failOurs();
     } catch {
-      fail({}, navigator.onLine ? `${formText.notSent.title} ${formText.notSent.text}` : formText.offline);
+      if (navigator.onLine) failOurs();
+      else fail({}, formText.offline);
     }
   }
 
@@ -107,6 +119,14 @@ export function EnquiryForm() {
         <p>We use your details only to reply to you.</p>
       </div>
       <p className="wide form-notice" role="alert">{state.notice}</p>
+      {state.ours && site.whatsapp && (
+        <p className="wide">
+          <a href={whatsappHref()} target="_blank" rel="noopener" className="btn btn-marigold" data-event="whatsapp_click" onClick={(e) => openWhatsApp(e, typed())}>
+            <WhatsAppIcon />
+            {formText.whatsapp}
+          </a>
+        </p>
+      )}
     </form>
   );
 }
