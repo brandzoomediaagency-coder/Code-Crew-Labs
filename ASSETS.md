@@ -35,8 +35,8 @@ Updated: 27 December 2026, Phase 5.
 | P2 | At work | Owner | Landscape |
 | P3 | Client at the shop | Owner | Needs the client's written permission |
 | P4 | Client sites | Owner | Needs permission, then we capture them at 390 and 1440 px. Candidates are in `docs/portfolio.md` |
-| P5 | BhaktiNagari screens | Owner | Mala, panchang, darshan and diary, Hindi and English. The project has no phone screenshots. Wallpapers are ready but are not screens |
-| P6 | ClipGenius AI | Ready | Editor: `editor-1440.webp`, from `docs/screenshots/editor.png` in the product's own project, 1440 x 900. Clip: `clip-5s.mp4`, five seconds without sound, first frame in `clip-5s.webp`. Finished clips: `results-1192.webp`, from `docs/screenshots/results.png` |
+| P5 | BhaktiNagari screens | Owner | Mala, panchang, darshan and diary, Hindi and English. The project has no phone screenshots. Until they come, the phones show a wallpaper from the app, which the page calls a wallpaper |
+| P6 | ClipGenius AI | Ready | Editor: `editor-1440` and `editor-960`, each as `.avif` and `.webp`, from `docs/screenshots/editor.png` in the product's own project, 1440 x 900. Clip: `clip-5s.mp4`, five seconds without sound, first frame in `clip-5s.webp`. Finished clips: `results-1192.webp`, from `docs/screenshots/results.png` |
 
 ## Example images, inside previews only
 
@@ -69,10 +69,10 @@ All under the SIL Open Font License, from Google Fonts, cut down to the letters 
 |---|---|
 | `board-baloo-2-latin`, `board-baloo-2-hindi-800` | Board lettering. The Hindi file has the one weight the boards use |
 | `anek-devanagari-text`, `anek-devanagari-bold` | Anek Devanagari, all of Hindi. Used on `/hi`, and elsewhere only when a visitor types Hindi |
-| `anek-devanagari-headline` | Only the letters of the Hindi headline, narrow. Made again with `scripts/hindi-fonts/build.sh` when that headline changes |
+| `src/styles/hindi-headline.css` | Only the letters of the Hindi headline, narrow, 4 KB, inside the style sheet so the headline is there in the first picture. Made again with `scripts/hindi-fonts/build.sh` when that headline changes |
 | `anek-devanagari-name` | Only the letters of भक्तिनगरी and हिन्दी |
 | `board-share.ttf` | Baloo 2 as a plain file, for the share pictures |
-| `shop-words` | Yatra One, only the words painted on the drawn shops |
+| `shop-words` | Yatra One, only the words painted on the drawn shops, 4 KB. After painting a new word, run `scripts/hindi-fonts/build.sh` with the full `yatra-one.ttf` |
 | `anek-narrow` | Anek Latin, narrow cut, for the hero headline |
 
 ## Code from others

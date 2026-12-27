@@ -15,13 +15,13 @@ type P = { id: string; w: PreviewWords };
 type Size = "wide" | "small" | "crop";
 const widths: Record<Size, readonly [number, number]> = { wide: [640, 960], small: [160, 320], crop: [160, 240] };
 
-export function Photo({ name, alt, size = "wide", sizes = size === "wide" ? "300px" : "90px", eager = false }: { name: string; alt: string; size?: Size; sizes?: string; eager?: boolean }) {
+export function Photo({ name, alt, size = "wide", sizes = size === "wide" ? "300px" : "90px", eager = false, first = false }: { name: string; alt: string; size?: Size; sizes?: string; eager?: boolean; /** The biggest thing on the first screen of its page. */ first?: boolean }) {
   const [a, b] = widths[size];
   const set = (ext: string) => `/market/${name}-${a}.${ext} ${a}w, /market/${name}-${b}.${ext} ${b}w`;
   return (
     <picture>
       <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
-      <img src={`/market/${name}-${b}.webp`} srcSet={set("webp")} sizes={sizes} alt={alt} width={b} height={size === "wide" ? 719 : b} loading={eager ? "eager" : "lazy"} decoding="async" />
+      <img src={`/market/${name}-${b}.webp`} srcSet={set("webp")} sizes={sizes} alt={alt} width={b} height={size === "wide" ? 719 : b} loading={eager || first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} decoding="async" />
     </picture>
   );
 }
@@ -114,7 +114,7 @@ function CoachingSite({ id, w }: P) {
   );
 }
 
-export function FlatPlan({ plan = previewWords.plan }: { plan?: PreviewWords["ui"]["plan"] }) {
+function FlatPlan({ plan = previewWords.plan }: { plan?: PreviewWords["ui"]["plan"] }) {
   return (
     <svg viewBox="0 0 260 104" role="img" aria-label={plan.label}>
       <path fill="#fff" d="M2 2h256v100H2z" /><path fill="#ffe3a8" d="M4 4h88v60H4z" /><path fill="#dcebe7" d="M92 4h62v44H92zM154 4h52v44h-52z" /><path fill="#f3d3c4" d="M206 4h50v44h-50z" /><path fill="#eef3f1" d="M4 64h60v36H4zM190 60h66v40h-66z" />
@@ -229,11 +229,11 @@ export function StoreWide() {
 }
 
 /** An example website on a wide screen, for the laptop frame and the work cards. */
-export function SiteWide({ trade, sizes = "420px", w: words = english }: { trade: Trade; sizes?: string; w?: PreviewWords }) {
+export function SiteWide({ trade, sizes = "420px", first, w: words = english }: { trade: Trade; sizes?: string; first?: boolean; w?: PreviewWords }) {
   const w = words.wides[trade];
   return (
     <div className="site-wide" style={accentOf(trade)}>
-      <div className="site-photo"><Photo name={w.photo} alt={w.alt} sizes={sizes} /></div>
+      <div className="site-photo"><Photo name={w.photo} alt={w.alt} sizes={sizes} first={first} /></div>
       <div className="site-words"><p><b>{w.title}</b></p><p>{w.text}</p><p className="pv-btn">{words.sites[trade].action}</p></div>
       <ul>{w.facts.map((f) => <li key={f}>{f}</li>)}</ul>
     </div>

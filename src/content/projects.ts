@@ -3,7 +3,7 @@
  * and that happens only after the client has agreed in writing.
  * Before publishing: add screens, and check docs/portfolio.md for claims to keep out of the pictures.
  */
-export type Project = {
+type Project = {
   slug: string;
   name: string;
   kind: string;

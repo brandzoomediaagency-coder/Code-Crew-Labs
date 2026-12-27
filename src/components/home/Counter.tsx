@@ -5,7 +5,7 @@ import { Handset } from "../market/frames";
 import { Icon } from "../market/Icon";
 import { Box, paint, SHADE } from "../market/ink";
 import { Preview } from "../market/Preview";
-import { things } from "../market/ProductStage";
+import { things } from "../market/things";
 import { CounterMotion } from "./CounterMotion";
 
 /** Scene 3. One counter and one phone. What lies on the counter today goes under the phone and comes up on its screen (M5). */

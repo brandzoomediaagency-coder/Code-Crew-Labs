@@ -5,8 +5,8 @@ import { whatsappHref } from "@/content/site";
 import { WhatsAppIcon } from "./WhatsAppLink";
 
 const LINK = "a[data-draft]";
-/** Links whose address is swapped at this moment, with the address to put back. */
-const swapped = new Map<HTMLAnchorElement, string>();
+/** Links whose address is swapped at this moment, with the address to put back and the timer that does it. */
+const swapped = new Map<HTMLAnchorElement, { full: string; timer: number }>();
 
 /**
  * A WhatsApp link that carries what the visitor chose or typed. The address always matches the message on
@@ -20,14 +20,17 @@ function openDraft(e: MouseEvent) {
   if (!link || (e.type === "auxclick" && e.button !== 1)) return;
   const plain = whatsappHref();
   // A quick second tap finds the plain address still there. A new choice in between has already replaced it.
-  const full = link.getAttribute("href") === plain ? (swapped.get(link) ?? plain) : link.href;
+  const before = swapped.get(link);
+  const full = link.getAttribute("href") === plain ? (before?.full ?? plain) : link.href;
   e.preventDefault();
-  swapped.set(link, full);
+  // Only the last tap puts its address back, or an earlier name would return.
+  if (before) clearTimeout(before.timer);
   link.setAttribute("href", plain);
-  setTimeout(() => {
+  const timer = window.setTimeout(() => {
     if (link.getAttribute("href") === plain) link.setAttribute("href", full);
     swapped.delete(link);
   }, 1000);
+  swapped.set(link, { full, timer });
   const tab = window.open(full, "_blank");
   if (tab) tab.opener = null;
   else window.location.href = full; // browsers inside other apps often block new tabs

@@ -32,7 +32,6 @@ const paths = {
 } as const;
 const fill: Partial<Record<IconName, string>> = { veg: "M12 7.500a4.500 4.500 0 110 9 4.500 4.500 0 010-9z", nonveg: "M12 7.200l5 8.660H7z" };
 export type IconName = keyof typeof paths;
-export const iconNames = Object.keys(paths) as IconName[];
 
 export function Icon({ name, size = 24 }: { name: IconName; size?: number | string }) {
   return (

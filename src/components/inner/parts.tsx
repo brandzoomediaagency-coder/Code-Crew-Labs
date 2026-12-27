@@ -11,7 +11,7 @@ import { WhatsAppLink } from "../WhatsAppLink";
 import { FaqRow } from "../market/FaqRow";
 import { Icon } from "../market/Icon";
 import { Box, paint, SHADE } from "../market/ink";
-import { things } from "../market/ProductStage";
+import { things } from "../market/things";
 import { RateBoard } from "../market/RateBoard";
 import { NightBefore, NightBehind, NightShop } from "../market/scenes";
 import { OwnBoard } from "./OwnBoard";

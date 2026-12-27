@@ -1,4 +1,4 @@
-import { Box, Cast, SHADE, Two, Word, paint, type Paint } from "./ink";
+import { Box, Cast, SHADE, Word, paint, type Paint } from "./ink";
 
 /* Things that stand in the lane. The ground line is y = 0, so each one is placed with a translate. */
 
@@ -338,4 +338,3 @@ export function StoneStep({ x, y, w }: { x: number; y: number; w: number }) {
   return <><path fill="#c7d3ce" d={`M${x} ${y}h${w}v16h-${w}z`} /><path fill="#9fb0a9" d={`M${x} ${y + 16}h${w}v8h-${w}z`} /></>;
 }
 
-export { Two };

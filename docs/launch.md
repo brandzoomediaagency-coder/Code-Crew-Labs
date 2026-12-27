@@ -61,6 +61,17 @@ If the form says "not sent", open **Runtime logs**. "SMTP settings are missing" 
 3. Wait for HTTPS. Hostinger says a domain change can take up to 24 hours to show everywhere.
 4. Do the checks in `docs/after-launch.md`.
 
+## The redesign: from the branch to the live site (only after the owner says "make it live")
+
+1. In `src/lib/routes.ts`, set the date of the day it goes live for every page whose text changed. It is the date in the sitemap.
+2. On Hostinger, make sure no variable is called `SHOW_GAPS`. It would show the marked spaces to visitors.
+3. Run the commands under "Before a commit" in `CLAUDE.md`, then merge `redesign` into `main` and push. Hostinger builds it by itself.
+4. Open the site on a phone on mobile data. Type a name, choose a trade, press the WhatsApp button and see the message, without sending it. Open `/hi`, `/work` and one old link from Google.
+5. Send one message through the contact form and see it arrive.
+6. In Search Console, submit the sitemap again. `/hi` is the only new address. No address was removed.
+
+If something is wrong: **Deployments**, **Roll back**, or push the old commit of `main` again. The design before the redesign is commit `205ee82`.
+
 ## After launch
 
 - Every push to `main` goes live by itself. To stop that, open **Auto-deployment** on the website dashboard and turn it off.

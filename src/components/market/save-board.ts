@@ -19,11 +19,14 @@ export async function saveBoard(face: HTMLElement, name: string, credit: string)
   g.textAlign = "center"; g.textBaseline = "alphabetic";
   const font = (s: number) => `${fontWeight} ${s}px ${fontFamily}`;
   g.font = font(100);
-  const widest = Math.max(...lines.map((l) => g.measureText(l).width / 100));
-  const size = Math.min(900 / widest, lines.length > 1 ? 132 : 210);
+  const inks = lines.map((l) => { const m = g.measureText(l); return { w: m.width / 100, up: m.actualBoundingBoxAscent / 100, down: m.actualBoundingBoxDescent / 100 }; });
+  // Where each line stands under the first. Marks below one line never touch the next.
+  const steps = inks.reduce<number[]>((at, ink, i) => [...at, i ? at[i - 1] + Math.max(1.12, inks[i - 1].down + ink.up + 0.08) : 0], []);
+  const tall = inks[0].up + steps[steps.length - 1] + inks[inks.length - 1].down;
+  const size = Math.min(900 / Math.max(...inks.map((ink) => ink.w)), lines.length > 1 ? 132 : 210, 262 / tall);
   g.font = font(size);
   lines.forEach((l, i) => {
-    const y = 305 + size * 0.32 + (i - (lines.length - 1) / 2) * size * 1.12;
+    const y = 305 + size * (inks[0].up - tall / 2 + steps[i]);
     g.fillStyle = c.shade;
     for (let d = 1; d <= 10; d++) g.fillText(l, 600 + d * size * 0.005, y + d * size * 0.0087);
     g.fillStyle = c.letters;

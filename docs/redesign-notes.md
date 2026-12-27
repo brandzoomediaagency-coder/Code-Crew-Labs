@@ -159,3 +159,20 @@ All inner pages and the Hindi homepage are on the branch. `DESIGN.md` lists what
 **Removed:** the old header, footer, closing scene, page parts and their styles and pictures.
 
 **Waiting for the owner:** the yes for Phase 6, corrections to the Hindi, and the marked spaces: founder's name, line and photo, BhaktiNagari screens, reply time. Also client sites with permission, price or no price, and delivery time.
+
+## Phase 6, 27 December 2026
+
+The test pages under `/lab` are gone. `DESIGN.md` has the scores and every number of section 14. What the checks found, all fixed:
+
+- **Hidden behind the bar.** On a phone the bar with WhatsApp and Call covered "Cookie choice", the last link of every page, and links the Tab key had reached. The page now leaves room for the bar.
+- **Small touch targets.** Links in the footer and the path at the top were about 30 px high. They are 44 px on a phone. Controls inside the example phones are 36 px, because the whole phone is drawn small.
+- **Long and Hindi names.** 28 code units cut "श्री राधे कृष्ण मिष्ठान्न भंडार" in the middle of a word. The field now counts letters as a reader does. A long name splits into two even lines. In the saved picture of the board, letters such as ड्डू ran over the border.
+- **An old name in the WhatsApp link.** Changing the name and pressing the button again within one second could put the earlier name back. Only the last tap counts now.
+- **The Hindi headline was late.** It was drawn one frame after the header, which Lighthouse counted as 4 seconds. Now it is in the first picture, after 1.5 s.
+- **Marked spaces.** They can no longer reach the live site by accident: see "Details that wait for the owner" in `DESIGN.md`.
+
+**Checked on the final build:** Lighthouse on 21 pages, phone and desktop. The Tab key through 24 pages at 390 and 1440 px: everything can be reached, every stop has a visible ring and a name, nothing is covered. The automatic accessibility check on the same 24 pages. Ten kinds of names (28 letters, 28 wide letters, one long word, Hindi, mixed, empty, only spaces, emoji, HTML) at 320, 390 and 1440 px on the homepage, and the hard ones on the four trade pages: nothing runs over, the message carries the name and the trade, and the name is in no request and no address. No script, reduced motion, slow network. All links; titles, descriptions and addresses against the live site.
+
+**Not checked:** a real phone, Safari, a real screen reader.
+
+**Waiting for the owner:** "make it live". Useful before or after: the founder's name, line and photo, BhaktiNagari screens, usual reply time, client sites with permission, price or no price, delivery time, and someone to read the Hindi. The steps are in `docs/launch.md`.

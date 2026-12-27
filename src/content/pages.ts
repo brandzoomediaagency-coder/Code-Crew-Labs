@@ -141,8 +141,3 @@ export const policyNav = [
   ["/refund-policy", "Refunds and cancellations"],
   ["/delivery-policy", "Shipping and delivery"],
 ] as const;
-
-export const notFound = {
-  h1: "This page is not here.",
-  answer: "The address may have changed, or it was typed slightly wrong. Try one of these.",
-} as const;

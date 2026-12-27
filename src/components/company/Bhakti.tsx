@@ -1,11 +1,11 @@
+import Image from "next/image";
 import { ownProducts } from "@/content/inner";
 import { bhaktiGroups, wallpapers, type ProductPage } from "@/content/products";
+import { showGaps } from "@/lib/gaps";
 import { Crumbs } from "../inner/Crumbs";
 import { Pairs } from "../inner/parts";
 import { SiteHead } from "../market/SiteHead";
 import { Status } from "./Status";
-
-/* eslint-disable @next/next/no-img-element */
 
 /** A day of the app: its own wallpapers from the first light to the lamps at night. The phone waits for a real screen. */
 export function Bhakti({ page: p }: { page: ProductPage }) {
@@ -21,10 +21,10 @@ export function Bhakti({ page: p }: { page: ProductPage }) {
             <p className="lead">{p.answer}</p>
             <p className="status">{p.kind}. {p.status}.</p>
           </div>
-          <div className="day-phone" data-missing=""><p>{ownProducts.missing}</p></div>
+          <div className="day-phone" data-missing={showGaps ? "" : undefined}><Image src="/bhaktinagari/night-diya.webp" alt="" fill sizes="(min-width: 900px) 262px, 190px" preload fetchPriority="high" />{showGaps && <p>{ownProducts.missing}</p>}</div>
         </div>
         <figure>
-          <div className="day-row">{wallpapers.map((w, i) => <img key={w.src} src={w.src} alt={w.alt} width={600} height={1067} loading={i < 2 ? "eager" : "lazy"} decoding="async" />)}</div>
+          <div className="day-row">{wallpapers.map((w) => <Image key={w.src} src={w.src} alt={w.alt} width={600} height={1067} sizes="(min-width: 900px) 20vw, 140px" loading="lazy" />)}</div>
           <figcaption className="wrap">{ownProducts.walls}</figcaption>
         </figure>
       </div>

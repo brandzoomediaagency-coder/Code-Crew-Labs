@@ -13,7 +13,11 @@
 @layer base {
   html {
     background: var(--color-ink);
-    scroll-padding-top: 24px;
+    /* Room for the header and, on a phone, the bar at the bottom, so neither covers what the Tab key reaches. */
+    scroll-padding-block: 72px 24px;
+  }
+  @media (max-width: 899px) {
+    html { scroll-padding-bottom: 92px; }
   }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }

@@ -25,7 +25,7 @@ const walls: Record<Trade, [string, string]> = {
  * D2. One shopfront: 500 wide, ground at y = 476. The painted board hangs in front of it, at x 10 to 490 and y 110
  * to 196. `shut` pulls the shutter down for the evening.
  */
-export function Front({ trade, shut = false }: { trade: Trade; shut?: boolean }) {
+function Front({ trade, shut = false }: { trade: Trade; shut?: boolean }) {
   const [a, b] = trim[trade];
   const Inside = inside[trade];
   return (
@@ -47,7 +47,7 @@ export function Front({ trade, shut = false }: { trade: Trade; shut?: boolean })
 }
 
 /** The other shops, left and right of the visitor's own. Ground at y = 0. */
-export function LaneBack({ shut = false }: { shut?: boolean }) {
+function LaneBack({ shut = false }: { shut?: boolean }) {
   return (
     <g>
       <Neighbour x={-40} w={250} top={420} board={["#c8321f", "#fff", "#7a170a"]} word="मिठाई" hindi wall={["#f3e3cf", "#dcc4a0"]} trim="#c56f45" floor="balcony" open="sweets" shut={shut} />

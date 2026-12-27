@@ -53,22 +53,6 @@ export function VisitingCard({ name = "Gupta Store", line = "Home goods and gift
   );
 }
 
-export function Calculator() {
-  return (
-    <g>
-      <path fill={SHADE} d="M2 0h118l14 12H18z" />
-      <path fill={paint.ink[0]} d="M0-172q0-6 6-6h108q6 0 6 6V0H0z" /><path fill={paint.ink[1]} d="M100-178h14q6 0 6 6V0h-20z" />
-      <path fill="#cfdcc4" d="M12-164h88v36H12z" /><path fill="#b2c3a4" d="M86-164h14v36H86z" /><text x="94" y="-137" fontSize="25" textAnchor="end" fill="#22343f" className="word word-num">4,860</text>
-      {rep(20, (i) => {
-        const x = 12 + (i % 4) * 25;
-        const y = -116 + Math.floor(i / 4) * 22;
-        const c = i === 19 ? paint.gold[0] : i % 4 === 3 ? paint.steel[1] : i < 3 ? paint.red[0] : "#f4f7f5";
-        return <path key={i} fill={c} d={`M${x} ${y}h20v15h-20z`} />;
-      })}
-    </g>
-  );
-}
-
 /** The old phone behind every counter. */
 export function KeypadPhone({ lines = ["3 missed", "calls"] }: { lines?: readonly [string, string] }) {
   const size = Math.max(...lines.map((l) => l.length)) > 9 ? 10 : 12.5;
@@ -100,17 +84,6 @@ export function PackedParcel() {
 /** One counter object on its own, for a product stage or a card. */
 export function Counter({ children, w = 240, h = 270, x = 20 }: { children: ReactNode; w?: number; h?: number; x?: number }) {
   return <svg viewBox={`${-x} ${-h} ${w} ${h + 18}`} className="draw" aria-hidden="true">{children}</svg>;
-}
-
-/** The whole counter with everything on it, as in scene 3. */
-export function CounterTop() {
-  return (
-    <svg viewBox="0 0 1200 420" className="draw" aria-hidden="true">
-      <g transform="translate(0 300)"><Box x={0} y={0} w={1200} h={22} c="wood" side={0} /><path fill={paint.wood[1]} d="M0 22h1200v10H0z" /><path fill={paint.dark[0]} d="M0 32h1200v90H0z" /><path fill={paint.dark[1]} d={rep(6, (i) => `M${i * 200 + 188} 32h12v90h-12z`).join("")} /><path fill={SHADE} d="M0 32h1200v14H0z" /></g>
-      <g transform="translate(46 300)"><VisitingCard /></g><g transform="translate(286 300)"><KeypadPhone /></g>
-      <g transform="translate(420 300)"><PackedParcel /></g><g transform="translate(680 300)"><Register /></g><g transform="translate(944 300)"><Spike /></g><g transform="translate(1046 300)"><Calculator /></g>
-    </svg>
-  );
 }
 
 /* ---- D8. Three keys on a hexagon ring ---- */

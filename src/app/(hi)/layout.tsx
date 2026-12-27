@@ -5,6 +5,7 @@ import { Speak } from "@/components/market/Speak";
 import { hindi } from "@/content/hindi";
 import { site } from "@/content/site";
 import "../globals.css";
+import "@/styles/hindi-headline.css";
 import "@/styles/hindi.css";
 
 export const metadata: Metadata = { metadataBase: new URL(site.url) };

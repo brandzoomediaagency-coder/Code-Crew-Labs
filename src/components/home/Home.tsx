@@ -23,6 +23,8 @@ const each = <T,>(make: (t: Trade) => T) => Object.fromEntries(trades.map((t) =>
 export function Home({ t, children }: { t: Words; /** Facts for search engines. */ children?: ReactNode }) {
   return (
     <div className="home">
+      {/* The first picture a browser draws includes the headline and the name field, not only the header. */}
+      <link rel="expect" href="#shop-name" blocking="render" />
       <main>
         <MarketHero
           header={<SiteHead language />}

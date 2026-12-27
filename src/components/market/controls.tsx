@@ -1,19 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
-import { NAME_MAX, trades, views, type Trade, type View } from "@/content/market";
+import { NAME_MAX, lettersOf, trades, views, type Trade, type View } from "@/content/market";
 import { Icon, type IconName } from "./Icon";
 import { useSpoken } from "./Speak";
 
 /* The controls of the redesign. Native inputs do the work, so arrow keys, screen readers and forms need no extra code. */
 
-export const tradeIcon: Record<Trade, IconName> = { restaurant: "table", clinic: "calendar", coaching: "book", property: "plan", shop: "cart" };
+const tradeIcon: Record<Trade, IconName> = { restaurant: "table", clinic: "calendar", coaching: "book", property: "plan", shop: "cart" };
 
 type FieldProps = { id: string; label: string; value: string; placeholder: string; onType: (v: string) => void; onDone?: () => void; className?: string; error?: string; disabled?: boolean };
 
 /** E3. The name of the shop, in any script. The count shows when eight letters are left. */
 export function NameField({ id, label, value, placeholder, onType, onDone, className = "", error, disabled }: FieldProps) {
-  const left = NAME_MAX - value.length;
+  const left = NAME_MAX - lettersOf(value).length;
+  // At the limit a new letter is not taken. A long name that was pasted is cut.
+  const take = (next: string) => {
+    const letters = lettersOf(next);
+    onType(letters.length <= NAME_MAX ? next : left <= 0 ? value : letters.slice(0, NAME_MAX).join(""));
+  };
   const t = useSpoken();
   return (
     <div className={className}>
@@ -23,7 +28,7 @@ export function NameField({ id, label, value, placeholder, onType, onDone, class
           id={id}
           type="text"
           value={value}
-          maxLength={NAME_MAX}
+          maxLength={NAME_MAX * 6}
           autoComplete="off"
           autoCapitalize="words"
           spellCheck={false}
@@ -32,7 +37,7 @@ export function NameField({ id, label, value, placeholder, onType, onDone, class
           disabled={disabled}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-count ${id}-error` : `${id}-count`}
-          onChange={(e) => onType(e.target.value)}
+          onChange={(e) => take(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.currentTarget.blur(); onDone?.(); } }}
         />
         <span id={`${id}-count`} className="mk-count" data-near={left < 8 ? "" : undefined}>{left}<span className="sr-only"> {t.left}</span></span>

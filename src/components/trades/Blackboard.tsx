@@ -37,7 +37,7 @@ export function Blackboard({ ours }: { ours: string }) {
 }
 
 /** Drawn stroke by stroke when the subject changes. */
-export function Chalk({ subject }: { subject: Subject }) {
+function Chalk({ subject }: { subject: Subject }) {
   return (
     <svg className="chalk" viewBox="20 6 262 126" aria-hidden="true">
       {subject === "Maths" && <><path pathLength="1" d="M40 112H176" /><path pathLength="1" d="M106 122V22" /><path pathLength="1" className="key" d="M62 32Q106 192 150 32" /><path pathLength="1" className="thin" d="M114 117.500 156 41" /><text x="196" y="52">y = x²</text><text x="196" y="84">dy/dx = 2x</text></>}

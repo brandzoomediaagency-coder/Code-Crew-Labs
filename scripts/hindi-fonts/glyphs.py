@@ -1,5 +1,5 @@
 # Which glyphs the Hindi page really needs: its own words, plus the joins common in shop names.
-import os,re,sys,uharfbuzz as hb
+import glob,os,re,sys,uharfbuzz as hb
 from fontTools.ttLib import TTFont
 src=open(os.path.join(os.path.dirname(__file__),'../../src/content/hindi.ts'),encoding='utf8').read()
 words=set(re.findall(r'[\u0900-\u097f\u200c\u200d]+',src))
@@ -24,7 +24,11 @@ def used(path,loc):
     return out,bad
 def h1words():
     m=re.search(r'h1: \[(.*?)\]',src).group(1); return set(re.findall(r'[\u0900-\u097f]+',m))
+def signwords():
+    here=os.path.dirname(__file__); files=glob.glob(os.path.join(here,'../../src/components/market/*.tsx'))+[os.path.join(here,'../../src/content/elements.ts')]
+    return set(w for f in files for w in re.findall(r'[\u0900-\u097f]+',open(f,encoding='utf8').read()))
 if __name__=='__main__':
     path=sys.argv[1]
     if len(sys.argv)>2 and sys.argv[2]=='h1': words=h1words(); corpus=words
+    if len(sys.argv)>2 and sys.argv[2]=='signs': words=signwords(); corpus=words; print(' '.join(sorted(words)),file=sys.stderr)
     g,bad=used(path,None); names=TTFont(path).getGlyphOrder(); print(len(g),"glyphs; missing",len(bad),bad[:5],file=sys.stderr); print(','.join(names[i] for i in sorted(g)))

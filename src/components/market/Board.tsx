@@ -1,7 +1,7 @@
 import { Painted, type Fit } from "./Painted";
 
 /** How the letters fit each painted thing, and the width of the sample name before the page can measure it. */
-export const boardFit: Fit = { ratio: 4.3, one: 0.7, two: 0.4 };
+const boardFit: Fit = { ratio: 4.3, one: 0.7, two: 0.4 };
 export const headFit: Fit = { ratio: 5, one: 0.62, two: 0.37 };
 export const SEED = 6.25;
 

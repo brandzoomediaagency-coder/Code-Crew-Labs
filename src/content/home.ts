@@ -17,7 +17,7 @@ export const home = {
   apps: {
     h2: "We build our own apps too.",
     text: "Both are still in development.",
-    bhakti: { line: "A daily prayer app for Android, in Hindi and English.", link: "See BhaktiNagari", missing: "Real screens of BhaktiNagari go here" },
+    bhakti: { line: "A daily prayer app for Android, in Hindi and English.", link: "See BhaktiNagari", missing: "Real screens of BhaktiNagari go here", wallpaper: "A phone with a lit lamp from BhaktiNagari as its wallpaper" },
     clip: { line: "Cross out words in the transcript, and the video is cut to match.", link: "See ClipGenius AI", editor: "The ClipGenius AI editor: the transcript of a video on the left with some words crossed out, the vertical clip in the middle, and the timeline below", video: "A short vertical clip about the three hearts of an octopus, with captions, made with ClipGenius AI" },
   },
   process: "How your project comes together.",
@@ -26,12 +26,6 @@ export const home = {
     ready: "is ready to go online.",
     h2: "Three taps, and your message is ready to send.",
   },
-} as const;
-
-export const closing = {
-  h2: "Tell us what you want to build.",
-  text: "One message is enough to start. We ask the rest on a call.",
-  form: "Use the form",
 } as const;
 
 export const quoteLabel = "Get a quote on WhatsApp";

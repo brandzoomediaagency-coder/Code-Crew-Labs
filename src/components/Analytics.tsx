@@ -11,7 +11,7 @@ const GTM: string = site.tagManager;
 const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
 const KEY = "ccl-consent";
 const CHANGED = "ccl-consent-changed";
-export const analyticsInUse = Boolean(GTM || PIXEL);
+const analyticsInUse = Boolean(GTM || PIXEL);
 
 type Choice = "yes" | "no" | "ask";
 
@@ -113,7 +113,7 @@ export function Analytics() {
 }
 
 /** Two equal choices. Its own component so the kit page can show it without asking anybody. */
-export function CookieNotice({ onChoose }: { onChoose: (v: "yes" | "no") => void }) {
+function CookieNotice({ onChoose }: { onChoose: (v: "yes" | "no") => void }) {
   const { cookies } = useSpoken();
   return (
     <section className="consent" aria-label={cookies.label}>

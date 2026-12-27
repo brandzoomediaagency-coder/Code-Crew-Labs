@@ -9,6 +9,7 @@ import { SiteHead } from "@/components/market/SiteHead";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { contact } from "@/content/pages";
 import { phoneText, site } from "@/content/site";
+import { showGaps } from "@/lib/gaps";
 import { pageMeta, studioData } from "@/lib/seo";
 import "@/styles/company.css";
 
@@ -25,7 +26,7 @@ export default function Contact() {
         <div className="wrap reach-words">
           <Crumbs items={[["/", "Home"], ["/contact", "Contact"]]} />
           <h1>{contact.h1}</h1>
-          <div><p className="lead">{contact.answer}</p><p className="reach-reply" data-missing={contact.reply ? undefined : ""}>{contact.reply || contact.replyMissing}</p></div>
+          <div><p className="lead">{contact.answer}</p>{(contact.reply || showGaps) && <p className="reach-reply" data-missing={contact.reply ? undefined : ""}>{contact.reply || contact.replyMissing}</p>}</div>
         </div>
         <div className="ways">
           <Wood />

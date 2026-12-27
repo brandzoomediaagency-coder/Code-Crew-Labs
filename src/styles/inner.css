@@ -1,6 +1,6 @@
 /* What the inner pages share. Phone first. The shapes of each kind of page are in services.css, trades.css and company.css. */
 .crumbs { font-size: 15.5px; } .crumbs ol { display: flex; flex-wrap: wrap; } .crumbs li + li::before { content: "/"; padding: 0 8px; opacity: 0.55; }
-.crumbs a { display: inline-block; padding: 9px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } .crumbs span { display: inline-block; padding: 9px 0; font-weight: 600; }
+.crumbs a { display: inline-block; min-height: 44px; margin: 0 -4px; padding: 9px 4px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } .crumbs span { display: inline-block; padding: 9px 0; font-weight: 600; }
 .quote { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
 .tag { white-space: nowrap; }
 .two-heads { display: grid; gap: 10px; } .two-heads p { max-width: 32em; font-size: 18px; line-height: 1.5; }

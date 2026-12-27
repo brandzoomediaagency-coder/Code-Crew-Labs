@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { EditorShot } from "@/components/company/EditorShot";
 import { Clip } from "@/components/home/Clip";
 import { Crumbs } from "@/components/inner/Crumbs";
 import { LastWord } from "@/components/inner/parts";
@@ -39,7 +40,7 @@ export default function Work() {
           <div className="side-row">
             {exampleWork.map((w, i) => (
               <WorkCard key={w.trade} trade={w.trade} name={tradeInfo[w.trade].example} title={tradeInfo[w.trade].name} need={w.need} href={w.href} link={card.link} example="Example" open={i < 2 || undefined}>
-                <SiteWide trade={w.trade} sizes="(min-width: 900px) 700px, 90vw" />
+                <SiteWide trade={w.trade} sizes="(min-width: 900px) 700px, 82vw" first={i === 0} />
               </WorkCard>
             ))}
           </div>
@@ -52,8 +53,7 @@ export default function Work() {
           <div className="wrap"><h3>{bhakti.name}</h3><p>{bhakti.answer}</p><p className="status">{bhakti.kind}. {bhakti.status}.</p><Link href={`/products/${bhakti.slug}`} className="go">{work.see} {bhakti.name}<Icon name="arrow" size={20} /></Link></div>
         </article>
         <article className="wrap ours-clip">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="film-screens"><img src="/clipgenius/editor-1440.webp" alt={ownProducts.editor} width={1440} height={900} loading="lazy" decoding="async" /><Clip label={ownProducts.clip} /></div>
+          <div className="film-screens"><EditorShot alt={ownProducts.editor} sizes="(min-width: 900px) 55vw, (min-width: 600px) 92vw, 132vw" /><Clip label={ownProducts.clip} /></div>
           <div><h3>{clip.name}</h3><p>{clip.answer}</p><p className="status">{clip.kind}. {clip.status}.</p><Link href={`/products/${clip.slug}`} className="go">{work.see} {clip.name}<Icon name="arrow" size={20} /></Link></div>
         </article>
       </section>

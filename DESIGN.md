@@ -1,7 +1,7 @@
 # Design
 
 The visual rules for the redesign. The owner's words are in `docs/redesign-brief.md`; this file holds what we decided from them.
-Updated: 27 December 2026, Phase 5. The owner chose hero version C, with the board of version B that stays at the top of a phone. All parts are on the private page `/lab/kit`.
+Updated: 27 December 2026, Phase 6. The owner chose hero version C, with the board of version B that stays at the top of a phone. The test pages are gone.
 
 ## Idea
 
@@ -117,12 +117,12 @@ Versions A and B were removed after the choice. They are in the git history, com
 |---|---|---|
 | E1 header, slim after the hero | `SiteHead.tsx` | On a phone it hides behind the board until the hero has passed |
 | E2 phone bar | `ActionBar.tsx` | Appears after the hero, never over the cookie notice |
-| E3 to E7 field, chips, button, switch, bubble | `controls.tsx`, `market.css` | At least 44 px high. Every state is on the kit page |
+| E3 to E7 field, chips, button, switch, bubble | `controls.tsx`, `market.css` | At least 44 px high. A name may have 28 letters, counted as a reader counts them, so a Hindi vowel mark is not a letter of its own |
 | E8 work card | `WorkCard.tsx` | A shop with a shutter that opens once. Open without a script. "Example" on our own demos; a real client gets a real capture |
-| E9 product stage | `ProductStage.tsx` | The old object on the counter, the screen it becomes beside it. On a phone the old object lies on the shelf below |
+| E9 product stage | `../home/Counter.tsx`, `things.tsx` | The old object on the counter, the screen it becomes beside it. On a phone the old object lies on the shelf below |
 | E10 rate board | `RateBoard.tsx` | Lists what decides the cost. The whole row can be tapped. No price until the owner gives one |
 | E11 steps, E13 questions | `StepList.tsx`, `FaqRow.tsx` | Lines and space, no cards |
-| E12 founder card | `FounderCard.tsx` | Shows marked spaces until the owner sends a name, a line and a photo. Not to be published like that |
+| E12 founder card | `FounderCard.tsx` | Until the owner sends a name, a line and a photo, the keys stand alone. A build with `SHOW_GAPS=1` marks the spaces that wait |
 | E14 message builder | `MessageBuilder.tsx` | Three choices write one WhatsApp message |
 | E15 footer | `EveningFooter.tsx` | The same lane at night. One lit board: "Your shop here" |
 | E16 form, E17 cookie notice | `EnquiryForm.tsx`, `Analytics.tsx` | Same behaviour as today, new clothes. Both cookie buttons look the same |
@@ -186,7 +186,7 @@ Every page has the same header, crumbs, closing lane and phone bar (`src/app/(en
 
 - Written the way a Delhi shopkeeper speaks: दुकान, दाम, मैसेज, फ़ोन, कोटेशन. English words he uses himself stay.
 - The switch is in the header on every width, on the two homepages only, because only they exist in both languages.
-- Boards paint Hindi a little smaller, and letters that hang low (ड्डू, ट्टू) shrink the name until it stays inside the border (`Painted.tsx`).
+- Boards paint Hindi a little smaller, and a name with letters that hang low (ड्डू, ट्टू) is centred by its painted height, so it stays inside the border (`Painted.tsx`, and `save-board.ts` for the saved picture).
 - The English pages do not carry the Hindi words. They load Hindi letters only when a visitor types them.
 
 ## Scores after Phase 5, the inner pages and Hindi
@@ -214,6 +214,39 @@ Every page has the same header, crumbs, closing lane and phone bar (`src/app/(en
 
 11 to 33 KB more JavaScript follows later, for the pages a visitor may open next.
 
-## Later
+## Phase 6, the finished site
 
-- `/lab` is removed before the redesign goes live.
+| Part | Score | Why |
+|---|---|---|
+| Idea | 9 | The visitor's own board becomes his website, and every page keeps to that street |
+| Typography | 9 | One system in two scripts. A name of 28 letters fills the board on one line or two, and hanging Hindi letters stay inside the border |
+| Composition | 9 | No two neighbouring sections share a layout, and with the missing details left out no hole remains |
+| Drawing | 8 | One hand, one light. The keypad phone is still the simplest object |
+| Image craft | 8 | Real screens of ClipGenius AI, real wallpapers of BhaktiNagari. A founder photo and client sites would lift it |
+| Motion | 8 | One scene at a time, finished pictures for reduced motion |
+| Phone experience | 8 | Works from 320 px, 44 px targets, nothing hides behind the bar. Not yet tried on a real phone |
+| Speed | 9 | Every page scores 97 to 100 on a phone |
+| Clarity of offer | 8 | The name is on a website within 7 seconds. Price and client proof still wait for the owner |
+
+### Measured on the final build, 27 December 2026
+
+Slow phone: 390 x 844, 1.6 Mbps, processor slowed four times. The LCP and the weight of the slowest other page are from Lighthouse, which slows a phone in much the same way.
+
+| | Homepage | Hindi homepage | The slowest other page | Limit |
+|---|---|---|---|---|
+| Main content visible (LCP) | 1.4 s | 1.9 s | 1.7 s | 2.5 s |
+| Slowest answer to a tap or a key (INP) | 160 ms | same code | 88 ms | 200 ms |
+| Layout shift (CLS) | 0.01 | 0.01 | 0.02 | 0.1 |
+| Loaded in the first seconds | 528 KB | 680 KB | 623 KB | 1.2 MB |
+| JavaScript of the page itself | 165 KB | 165 KB | 169 KB | 180 KB |
+| All drawings on the page, compressed | 14 KB | 14 KB | not measured | 120 KB |
+
+INP was measured by a script that types, taps the choices and opens the questions on four pages. It is not data from real visitors.
+
+Lighthouse, 21 pages: phone 97 to 100 for speed, desktop 100. Accessibility, best practices and SEO are 100 on every page, except SEO on `/contact/sent`, which search engines are told to leave out on purpose.
+
+A name typed at 300 ms a letter, after 1.5 s of reading: on the board after 4.9 s, on the website in the phone after 6.5 s. On `/hi` 5.7 s and 7.2 s.
+
+## Details that wait for the owner
+
+`src/lib/gaps.ts`. A normal build, and so the live site, leaves an unknown detail out: no founder photo or name, no reply time, and a wallpaper of the app on the BhaktiNagari phones. `SHOW_GAPS=1 npm run build` shows a marked space for each, for the owner only.

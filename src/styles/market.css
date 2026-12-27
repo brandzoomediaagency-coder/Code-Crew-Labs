@@ -1,4 +1,3 @@
-.lab { background: #fff; color: #0b1b2a; }
 .draw { display: block; width: 100%; height: auto; }
 .word-hindi { font-family: var(--font-words), sans-serif; }
 .word { font-family: var(--font-anek), sans-serif; font-weight: 700; font-stretch: 100%; }
@@ -86,7 +85,7 @@
 .mk-save { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 58px; padding: 0 18px; border-radius: 4px; box-shadow: inset 0 0 0 2.5px var(--ink); font-size: 18px; font-weight: 600; cursor: pointer; transition: background-color 0.16s, transform 0.12s; }
 .mk-save:hover { background: var(--mist); }
 .mk-save:active { transform: translateY(2px); }
-.say { position: relative; max-width: 460px; padding: 9px 14px 10px; border-radius: 0 8px 8px 8px; background: #d9f3dc; font-size: 15.5px; line-height: 1.4; }
+.say { position: relative; min-width: 0; overflow-wrap: anywhere; max-width: 460px; padding: 9px 14px 10px; border-radius: 0 8px 8px 8px; background: #d9f3dc; font-size: 15.5px; line-height: 1.4; }
 .say::before { content: ""; position: absolute; top: 0; right: 100%; border: 6px solid; border-color: #d9f3dc #d9f3dc #0000 #0000; }
 
 /* ---------- hero layout, phone first ---------- */
@@ -181,6 +180,8 @@
 .pv-pick { display: flex; align-items: center; gap: 0.4em; min-width: 0; margin: 0; padding: 0; border: 0; font-size: 0.95em; }
 .pv-pick legend { float: left; margin-right: auto; padding: 0; }
 .pv-pick label { position: relative; } .pv-pick input, .pv-switch input, .pv-goods input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* A finger needs more room than the small screen shows. */
+.pv-pick input { inset: -10px 0 -3px; height: calc(100% + 13px); } .pv-switch input { inset: -15px -4px; width: calc(100% + 8px); height: calc(100% + 30px); } .pv-ask .pv-btn { position: relative; } .pv-ask .pv-btn::after { content: ""; position: absolute; inset: -3px 0 -11px; }
 .pv-pick span { display: grid; place-items: center; min-width: 2.6em; min-height: 2.05em; padding: 0 0.55em; border-radius: 4px; background: var(--mist); font-weight: 650; }
 .pv-pick input:checked + span { background: var(--ink); color: #fff; }
 .pv-switch { position: relative; display: flex; align-items: center; gap: 0.35em; font-size: 0.92em; }

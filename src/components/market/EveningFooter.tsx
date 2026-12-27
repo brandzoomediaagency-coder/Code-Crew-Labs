@@ -9,7 +9,7 @@ import { Board } from "./Board";
 import { NightBefore, NightBehind, NightShop } from "./scenes";
 
 /** D5 in the evening with the only lit board on it. */
-export function EveningLane({ name = evening.board, trade = "shop" }: { name?: string; trade?: Trade }) {
+function EveningLane({ name = evening.board, trade = "shop" }: { name?: string; trade?: Trade }) {
   return <div className="evening"><div className="evening-in"><svg viewBox="0 0 1760 584" className="draw night-lane" aria-hidden="true"><NightBehind /><NightShop trade={trade} /><NightBefore /></svg><Board text={name} lit /></div></div>;
 }
 

@@ -104,7 +104,7 @@ export const hindi: Words = {
     apps: {
       h2: "हम अपने ऐप भी बनाते हैं।",
       text: "दोनों पर अभी काम चल रहा है।",
-      bhakti: { line: "रोज़ की पूजा का ऐंड्रॉयड ऐप, हिंदी और अंग्रेज़ी में।", link: "BhaktiNagari देखिए", missing: "BhaktiNagari की असली स्क्रीन यहाँ आएगी" },
+      bhakti: { line: "रोज़ की पूजा का ऐंड्रॉयड ऐप, हिंदी और अंग्रेज़ी में।", link: "BhaktiNagari देखिए", wallpaper: "फ़ोन पर BhaktiNagari का जलते दीये वाला वॉलपेपर", missing: "BhaktiNagari की असली स्क्रीन यहाँ आएगी" },
       clip: {
         line: "लिखे हुए शब्द काटिए, वीडियो भी वहीं से कट जाता है।",
         link: "ClipGenius AI देखिए",

@@ -17,6 +17,10 @@ export const tradeInfo: Record<Trade, { name: string; example: string; accent: s
 
 export const NAME_MAX = 28;
 
+const split = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter("hi", { granularity: "grapheme" }) : undefined;
+/** The letters as a reader counts them: "गुड्डू" is two, not six, because its vowel marks belong to the letters. */
+export const lettersOf = (name: string): string[] => (split ? Array.from(split.segment(name), (s) => s.segment) : Array.from(name));
+
 export const copy = {
   h1: ["Your shop has a signboard.", "Now put one online."],
   lead: "We build websites, online stores, Android apps and CRMs. Type your name and see yours.",

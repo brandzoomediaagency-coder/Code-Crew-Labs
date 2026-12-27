@@ -1,7 +1,7 @@
 /* The homepage, scene by scene. One day in the market: the ground moves from cool morning to warm evening. Phone first. */
 .home h2 { font-size: clamp(34px, 4.5vw, 66px); line-height: 1; font-stretch: 100%; letter-spacing: -0.022em; }
 .home h3 { font-size: clamp(25px, 2.1vw, 31px); line-height: 1.12; }
-.home section[id] { scroll-margin-top: 54px; }
+.home section[id] { scroll-margin-top: 6px; }
 
 /* ---------- 2. the street ---------- */
 .street { padding: 56px 0 44px; overflow-x: clip; background: linear-gradient(#e3edf1, #f3f8f9); }
@@ -80,6 +80,7 @@
 .own-in { display: grid; gap: 34px 48px; } .own-head { display: grid; gap: 8px; align-content: start; } .own-head p { font-size: 19px; }
 .own-bhakti { display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: end; }
 .own-phone { position: relative; aspect-ratio: 9 / 19; border-radius: 18px; background: var(--mist); outline-offset: 0; } .own-phone p { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; font-size: 15px; line-height: 1.3; font-weight: 600; }
+.own-phone img { border-radius: inherit; object-fit: cover; } .own-phone:not([data-missing]) { box-shadow: 0 0 0 6px #0b1b2a, 8px 12px 0 6px #0b1b2a26; }
 .own-words p { margin: 4px 0 2px; max-width: 26em; }
 .own-pictures { position: relative; margin-bottom: 18px; padding: 0 0 34px; } .own-pictures img { width: 100%; height: auto; aspect-ratio: 1 / 0.92; object-fit: cover; object-position: 0 0; border-radius: 4px; box-shadow: 0 0 0 5px #0b1b2a, 14px 20px 0 5px #0b1b2a33; }
 .own-video { position: absolute; right: 14px; bottom: 0; width: 36%; height: auto; border-radius: 9px; background: #321917; box-shadow: 0 0 0 5px #0b1b2a, 9px 14px 0 5px #0b1b2a33; }
@@ -108,6 +109,7 @@
   .keys .founder { grid-template-columns: 6fr 5fr; gap: 0; } .keys .founder-photo { grid-area: 1 / 2; } .keys .founder-keys { grid-area: 1 / 2; align-self: end; justify-self: start; margin: 0 0 -58px -60px; width: 250px; } .keys .founder-words { grid-area: 1 / 1; margin: 0; padding: 0 40px 0 0; align-content: center; }
 }
 @media (min-width: 900px) { .keys { padding: 68px 0 96px; } .keys .founder-photo { aspect-ratio: 1 / 0.9; } .keys .founder-words { padding-right: 60px; } .keys .founder-keys { margin-left: -120px; width: 320px; } }
+@media (min-width: 700px) { .keys .founder[data-keys] { align-items: center; } .keys .founder[data-keys] .founder-keys { grid-area: 1 / 2; align-self: center; justify-self: center; width: min(100%, 470px); margin: 0; } }
 
 /* ---------- 8. questions ---------- */
 .ask-us { padding: 60px 0; background: #fbf1df; } .ask-in { margin-top: 22px; }

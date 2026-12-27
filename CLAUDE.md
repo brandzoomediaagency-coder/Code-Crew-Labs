@@ -42,7 +42,8 @@ The plan is in `docs/design-plan.md`.
 - Text lives in `src/content/`, typed. Components hold no copy that the owner may want to change often.
 - GSAP is for the two scroll scenes of the homepage only and loads near them (`src/lib/scroll-motion.ts`).
 - English pages live in `src/app/(en)`, the Hindi homepage in `src/app/(hi)`. Both homepages are one component, `src/components/home/Home.tsx`, with words from `src/content/words.ts` or `hindi.ts`. Change a line in both.
-- The Hindi headline has its own font file. After changing it, run `scripts/hindi-fonts/build.sh`.
+- The letters of the Hindi headline are in `src/styles/hindi-headline.css`, and those of the painted shop signs in `src/fonts/shop-words.woff2`. After changing either text, run `scripts/hindi-fonts/build.sh`.
+- `showGaps` in `src/lib/gaps.ts` marks details the owner still has to send. Never set `SHOW_GAPS` on Hostinger.
 - Titles, canonical addresses and share pictures come from `pageMeta` in `src/lib/seo.ts`. A new page also goes in `src/lib/routes.ts` (sitemap).
 - `src/content/for-ai.ts` writes `/llms.txt` and the Markdown homepage from the same text as the pages. Do not type facts there that no page shows.
 - When a page's text changes, add its date in `src/lib/routes.ts` (`changed`). It is the sitemap date.
