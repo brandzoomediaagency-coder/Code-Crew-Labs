@@ -1,7 +1,7 @@
 type Colours = { ground: string; letters: string; shade: string; line: string };
 
 /** Draws the visitor's board as a picture, on the device, and offers it to the phone's share sheet. Nothing is uploaded. */
-export async function saveBoard(face: HTMLElement, name: string): Promise<"shared" | "saved" | "closed"> {
+export async function saveBoard(face: HTMLElement, name: string, credit: string): Promise<"shared" | "saved" | "closed"> {
   const css = getComputedStyle(face);
   const c: Colours = { ground: css.backgroundColor, letters: css.getPropertyValue("--letters").trim(), shade: css.getPropertyValue("--shade").trim(), line: css.getPropertyValue("--line").trim() };
   const letters = face.querySelector(".painted")!;
@@ -30,7 +30,7 @@ export async function saveBoard(face: HTMLElement, name: string): Promise<"share
     g.fillText(l, 600, y);
   });
   g.fillStyle = "#0b1b2a"; g.font = `600 26px ${getComputedStyle(document.body).fontFamily}`;
-  g.fillText("Preview by Code Crew Labs", 600, 588);
+  g.fillText(credit, 600, 588);
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
   if (!blob) return "closed";
   const file = new File([blob], "my-board.png", { type: "image/png" });

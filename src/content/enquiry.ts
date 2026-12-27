@@ -12,19 +12,15 @@ export const sizes: Record<Need, readonly string[]> = {
 export const times = ["This month", "In 1 to 3 months", "No rush"] as const;
 export type Time = (typeof times)[number];
 
-const phrase: Record<Need, string> = {
+export const phrase: Record<Need, string> = {
   "Business website": "a business website",
   "Online store": "an online store",
   "Android app": "an Android app",
   "Web app or CRM": "a web app or CRM",
   "Support or changes": "support for my website or app",
 };
-const when: Record<Time, string> = {
+export const when: Record<Time, string> = {
   "This month": "I want to start this month.",
   "In 1 to 3 months": "I want to start in 1 to 3 months.",
   "No rush": "There is no rush.",
 };
-
-export function writeMessage(need: Need, size: string, time: Time): string {
-  return `Hello, I need ${phrase[need]}. ${size}. ${when[time]}`;
-}

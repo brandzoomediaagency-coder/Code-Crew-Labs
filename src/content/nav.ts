@@ -3,15 +3,9 @@ import { products } from "./products";
 import { servicePages } from "./service-pages";
 import { tradePages, tradePath } from "./trade-pages";
 
-export const mainNav = [
-  ["/#services", "What we build"],
-  ["/work", "Our work"],
-  ["/#process", "How it works"],
-  ["/about", "About"],
-  ["/contact", "Contact"],
-] as const;
+export type NavGroup = { title: string; links: readonly (readonly [href: string, label: string])[] };
 
-export const footerNav = [
+export const footerNav: readonly NavGroup[] = [
   { title: "What we build", links: servicePages.map((s) => [`/services/${s.slug}`, s.name] as const) },
   { title: "Websites for", links: tradePages.map((t) => [tradePath(t.slug), t.name] as const) },
   { title: "Our work", links: [["/work", "All work"] as const, ...products.map((p) => [`/products/${p.slug}`, p.name] as const)] },

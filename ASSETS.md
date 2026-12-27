@@ -1,7 +1,7 @@
 # Assets
 
 Every drawing, photo and screenshot for the redesign, with its source. IDs come from `docs/redesign-brief.md`.
-Updated: 27 December 2026, Phase 4.
+Updated: 27 December 2026, Phase 5.
 
 **Status**
 
@@ -36,7 +36,7 @@ Updated: 27 December 2026, Phase 4.
 | P3 | Client at the shop | Owner | Needs the client's written permission |
 | P4 | Client sites | Owner | Needs permission, then we capture them at 390 and 1440 px. Candidates are in `docs/portfolio.md` |
 | P5 | BhaktiNagari screens | Owner | Mala, panchang, darshan and diary, Hindi and English. The project has no phone screenshots. Wallpapers are ready but are not screens |
-| P6 | ClipGenius AI | Ready | Editor: `editor-1440.webp`, from `docs/screenshots/editor.png` in the product's own project, 1440 x 900. Clip: `clip-5s.mp4`, five seconds without sound, first frame in `clip-5s.webp` |
+| P6 | ClipGenius AI | Ready | Editor: `editor-1440.webp`, from `docs/screenshots/editor.png` in the product's own project, 1440 x 900. Clip: `clip-5s.mp4`, five seconds without sound, first frame in `clip-5s.webp`. Finished clips: `results-1192.webp`, from `docs/screenshots/results.png` |
 
 ## Example images, inside previews only
 
@@ -57,20 +57,20 @@ Made on 26 December 2026 with Canva's image generator from the brief's prompts, 
 | Files | Source | In the redesign |
 |---|---|---|
 | `public/brand/*.svg`, `src/content/mark.ts` | Logo files from the owner | Stay |
-| `public/bhaktinagari/*.webp` | Wallpapers from the owner's BhaktiNagari project | Product page only |
-| `public/clipgenius/editor.webp` | The product's own screenshot | Product page only. The homepage uses `editor-1440.webp` |
-| `public/clipgenius/clip.mp4`, `clip-poster.webp` | Made with ClipGenius AI | Product page only |
-| `public/clipgenius/desk-wide.webp`, `desk-tall.webp` | Rendered by us around the real screens | Go |
-| `public/hero/temple.webp`, `wall-light.webp` | Rendered by us. The temple is a BhaktiNagari wallpaper | Go with the inner pages in Phase 5. The pictures of the old 3D hero are deleted |
+| `public/brand/share-hindi.png` | Drawn in code, 1200 x 630 | Share picture of `/hi`. The tool behind `/share/*` cannot join Hindi letters, so this one is a file |
+| `public/bhaktinagari/` `dawn-temple`, `dawn-arghya`, `dusk-tulsi`, `night-diya`, `night-ghat` | Wallpapers from the owner's BhaktiNagari project, from morning to night | App page, work lane and Android page. Always called wallpapers, never screens |
 | Share pictures at `/share/*` | Drawn in code | E19 is ready on this branch, same addresses |
 
-## Fonts for painted objects
+## Fonts
 
 All under the SIL Open Font License, from Google Fonts, cut down to the letters needed. In `src/fonts/`.
 
 | Files | Face |
 |---|---|
-| `board-baloo-2-*` | Board lettering, Latin and Hindi |
+| `board-baloo-2-latin`, `board-baloo-2-hindi-800` | Board lettering. The Hindi file has the one weight the boards use |
+| `anek-devanagari-text`, `anek-devanagari-bold` | Anek Devanagari, all of Hindi. Used on `/hi`, and elsewhere only when a visitor types Hindi |
+| `anek-devanagari-headline` | Only the letters of the Hindi headline, narrow. Made again with `scripts/hindi-fonts/build.sh` when that headline changes |
+| `anek-devanagari-name` | Only the letters of भक्तिनगरी and हिन्दी |
 | `board-share.ttf` | Baloo 2 as a plain file, for the share pictures |
 | `shop-words` | Yatra One, only the words painted on the drawn shops |
 | `anek-narrow` | Anek Latin, narrow cut, for the hero headline |

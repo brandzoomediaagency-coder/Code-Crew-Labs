@@ -1,9 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { home } from "@/content/home";
-import { tradeInfo } from "@/content/market";
-import { services } from "@/content/services";
-import { stages } from "@/content/stages";
+import { en, type Words } from "@/content/words";
 import { Handset } from "../market/frames";
 import { Icon } from "../market/Icon";
 import { Box, paint, SHADE } from "../market/ink";
@@ -12,7 +9,8 @@ import { things } from "../market/ProductStage";
 import { CounterMotion } from "./CounterMotion";
 
 /** Scene 3. One counter and one phone. What lies on the counter today goes under the phone and comes up on its screen (M5). */
-export function Counter() {
+export function Counter({ t = en }: { t?: Words }) {
+  const { home, services, stages, spoken } = t;
   return (
     <section id="services" className="ct">
       <div className="wrap ct-head"><h2>{home.build.h2}</h2></div>
@@ -26,7 +24,7 @@ export function Counter() {
                 <div className="ct-thing" data-thing="">
                   <svg viewBox={`${-thing.x} -262 ${thing.w} 278`} style={{ "--w": thing.w } as CSSProperties} className="draw" aria-hidden="true">{thing.draw(s.says)}</svg>
                 </div>
-                <Handset name={tradeInfo[s.trade].example} trade={s.trade}><Preview trade={s.trade} view={s.view} id={`counter-${s.id}`} /></Handset>
+                <Handset name={spoken.names[s.trade].example} trade={s.trade} example={spoken.example}><Preview w={t.previews} trade={s.trade} view={s.view} id={`counter-${s.id}`} /></Handset>
                 <dl className="ct-swap"><div><dt>{home.build.today}</dt><dd>{s.today}</dd></div><div><dt>{home.build.then}</dt><dd>{s.then}</dd></div></dl>
               </div>
               <div className="ct-words">

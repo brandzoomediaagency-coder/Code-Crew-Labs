@@ -2,8 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Hostinger's build server blocks the local connection that the CSS step uses by default.
-  experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
+  experimental: {
+    // Hostinger's build server blocks the local connection that the CSS step uses by default.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+    // The site has two root layouts, English and Hindi, so the 404 page is `src/app/global-not-found.tsx`.
+    globalNotFound: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -38,7 +42,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Link", value: '</llms.txt>; rel="alternate"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"' }],
       },
       {
-        source: "/:folder(hero|bhaktinagari|clipgenius|brand)/:file*",
+        source: "/:folder(market|bhaktinagari|clipgenius|brand)/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=2592000" }],
       },
     ];

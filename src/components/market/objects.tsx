@@ -131,7 +131,7 @@ function Key({ word, c, turn, i }: { word: string; c: readonly [string, string];
   );
 }
 
-export function KeyRing({ words = ["Code", "Domain", "Accounts"] }: { words?: readonly [string, string, string] }) {
+export function KeyRing({ words = ["Code", "Domain", "Accounts"] }: { words?: readonly string[] }) {
   return (
     <svg viewBox="-212 -86 424 340" className="draw key-ring" role="img" aria-label={`Three keys on a ring: ${words.join(", ")}`}>
       <g opacity=".2" fill="#0b1b2a" transform="translate(7 12)">

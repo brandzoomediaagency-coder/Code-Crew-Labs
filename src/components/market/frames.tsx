@@ -12,11 +12,11 @@ export function Head({ name }: { name: string }) {
   return <div className="phone-head" data-head=""><i className="board-line" /><Painted text={name} seed={SEED} fit={headFit} /></div>;
 }
 
-export function Handset({ name, children, trade, example = true }: { name: string; children: ReactNode; trade?: Trade; example?: boolean }) {
+export function Handset({ name, children, trade, example = "Example" }: { name: string; children: ReactNode; trade?: Trade; example?: string | false }) {
   return (
     <div className="phone-stand" style={trade && accentOf(trade)}>
       <div className="handset" data-phone=""><div className="phone-in"><Head name={name} /><div className="phone-screen">{children}</div></div></div>
-      {example && <p className="mk-example">Example</p>}
+      {example && <p className="mk-example">{example}</p>}
     </div>
   );
 }

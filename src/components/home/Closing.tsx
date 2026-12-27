@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { home } from "@/content/home";
-import { copy, heroMessage, type Trade } from "@/content/market";
-import { evening } from "@/content/elements";
+import type { Trade } from "@/content/market";
+import { helloFrom } from "@/content/spoken";
 import { WhatsAppDraft } from "../WhatsAppDraft";
 import { Board } from "../market/Board";
 import { Bubble } from "../market/controls";
 import { MessageBuilder } from "../market/MessageBuilder";
+import { useSpoken } from "../market/Speak";
 import { useVisitor } from "../market/visitor";
 
 type Props = { back: ReactNode; front: ReactNode; shops: Record<Trade, ReactNode> };
@@ -18,7 +18,8 @@ type Props = { back: ReactNode; front: ReactNode; shops: Record<Trade, ReactNode
  */
 export function Closing({ back, front, shops }: Props) {
   const { name, trade } = useVisitor();
-  const message = heroMessage(name, trade);
+  const t = useSpoken();
+  const message = helloFrom(t, name, trade);
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -34,17 +35,17 @@ export function Closing({ back, front, shops }: Props) {
       <div className="wrap dusk-in" data-cta="">
         {name ? (
           <div className="dusk-own">
-            <h2>{name} {home.evening.ready}</h2>
-            <div><Bubble note={copy.note}>{message}</Bubble><WhatsAppDraft message={message}>{copy.send}</WhatsAppDraft></div>
+            <h2>{name} {t.evening.ready}</h2>
+            <div><Bubble note={t.copy.note}>{message}</Bubble><WhatsAppDraft message={message}>{t.copy.send}</WhatsAppDraft></div>
           </div>
         ) : (
-          <><h2>{home.evening.h2}</h2><MessageBuilder /></>
+          <><h2>{t.evening.h2}</h2><MessageBuilder /></>
         )}
       </div>
       <div className="evening">
         <div className="evening-in">
           <svg viewBox="0 0 1760 584" className="draw night-lane" aria-hidden="true">{back}{shops[trade]}{front}</svg>
-          <Board text={name || evening.board} lit />
+          <Board text={name || t.evening.board} says={t.board} lit />
         </div>
       </div>
     </section>

@@ -7,6 +7,12 @@ import type { Trade } from "./market";
 /** What the customer's message to the shop would say. Shown when someone taps the main button in an example website. */
 export const sentNote = "This message would reach you on WhatsApp.";
 
+/** Words of the example screens that are the same for every trade, and what their pictures show. */
+export const previewWords = {
+  call: "Call", way: "Directions", chat: "WhatsApp", menu: "Menu", sitting: "Sitting", class: "Class", veg: "Veg", nonveg: "Non-veg",
+  plan: { label: "Floor plan with three bedrooms, a hall, a kitchen and a balcony", hall: "Hall", bed: "Bed", kitchen: "Kitchen", balcony: "Balcony" },
+} as const;
+
 export const sites = {
   restaurant: {
     open: "Open now, until 11 pm",
@@ -78,7 +84,7 @@ export const wides: Record<Trade, { photo: string; alt: string; title: string; t
   shop: { photo: "shop-shelf", alt: "Wooden shelves with brass lamps, clay cups and steel boxes", title: "Brass, clay and cotton.", text: "Things for the home, packed the same day and sent within 3 km.", facts: ["Open until 9 pm", "Same day", "Pay on delivery"] },
 };
 
-type AppScreen = {
+export type AppScreen = {
   hello: string;
   card: { title: string; big: string; text: string; action: string };
   rows: readonly (readonly [icon: IconName, title: string, text: string])[];
@@ -118,7 +124,7 @@ export const apps: Record<Trade, AppScreen> = {
   },
 };
 
-type CrmScreen = { title: string; action: string; stages: readonly (readonly [string, number])[]; rows: readonly (readonly [name: string, need: string, when: string, stage: 0 | 1 | 2])[] };
+export type CrmScreen = { title: string; action: string; stages: readonly (readonly [string, number])[]; rows: readonly (readonly [name: string, need: string, when: string, stage: 0 | 1 | 2])[] };
 
 export const crms: Record<Trade, CrmScreen> = {
   restaurant: {

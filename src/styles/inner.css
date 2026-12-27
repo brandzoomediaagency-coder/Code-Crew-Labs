@@ -1,0 +1,82 @@
+/* What the inner pages share. Phone first. The shapes of each kind of page are in services.css, trades.css and company.css. */
+.crumbs { font-size: 15.5px; } .crumbs ol { display: flex; flex-wrap: wrap; } .crumbs li + li::before { content: "/"; padding: 0 8px; opacity: 0.55; }
+.crumbs a { display: inline-block; padding: 9px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } .crumbs span { display: inline-block; padding: 9px 0; font-weight: 600; }
+.quote { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.tag { white-space: nowrap; }
+.two-heads { display: grid; gap: 10px; } .two-heads p { max-width: 32em; font-size: 18px; line-height: 1.5; }
+.btn-pale { background: #fff; color: #0b1b2a; } .btn-pale:hover { background: var(--mist); }
+.status { font-weight: 650; }
+
+/* ---------- opening ---------- */
+/* Above every later section, so that nothing passes over the header that sticks out of it. */
+.op { position: relative; isolation: isolate; z-index: 18; overflow-x: clip; }
+.op-in { position: relative; display: grid; gap: 26px; }
+.op-words { position: relative; z-index: 3; display: grid; justify-items: start; gap: 16px; } .op-words .crumbs { margin-bottom: -4px; } .op-words .lead { max-width: 33em; } .op-words .quote { margin-top: 4px; }
+.wood { position: absolute; z-index: -1; bottom: 0; left: calc(50% - 50vw); width: 100vw; height: 64px; }
+
+/* The old thing and the screen it becomes. Its natural place is the end of the movement: partly under the screen. */
+.turn { position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.thing { position: relative; z-index: 1; flex: none; width: calc(var(--w) * var(--unit, 0.62) * 1px); }
+.turn .phone-stand, .turn .tablet, .turn .laptop { z-index: 3; }
+.turn :is(.phone-screen, .tablet-screen, .laptop-screen) { background: repeating-linear-gradient(#d3ded9 0 5px, #c3d0ca 5px 8px, #93a69e 8px 9px); }
+.turn :is(.phone-screen, .tablet-screen, .laptop-screen) > * { background-color: #fff; } .turn .phone-screen > .pv-app, .turn .laptop-screen > .crm-wide { background-color: #eef3f1; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .turn .thing { animation: go-under 0.75s 0.35s cubic-bezier(0.65, 0, 0.35, 1) backwards paused; }
+  .turn :is(.phone-screen, .tablet-screen, .laptop-screen) > * { animation: page-on 0.16s 0.8s backwards paused; }
+  .turn :is(.phone-screen, .tablet-screen, .laptop-screen) > * > * { animation: row-on 0.34s calc(0.88s + var(--row, 0) * 0.07s) cubic-bezier(0.22, 1, 0.36, 1) backwards paused; }
+  .turn[data-go] :is(.thing, .phone-screen > *, .phone-screen > * > *, .tablet-screen > *, .tablet-screen > * > *, .laptop-screen > *, .laptop-screen > * > *) { animation-play-state: running; }
+}
+.turn :is(.phone-screen, .tablet-screen, .laptop-screen) > * > :nth-child(2) { --row: 1; } .turn :is(.phone-screen, .tablet-screen, .laptop-screen) > * > :nth-child(3) { --row: 2; } .turn .phone-screen > * > :nth-child(4) { --row: 3; } .turn .phone-screen > * > :nth-child(n + 5) { --row: 4; }
+@keyframes go-under { from { transform: translateX(calc(var(--from, 60px) * -1)); } }
+@keyframes page-on { from { opacity: 0; } }
+@keyframes row-on { from { opacity: 0; transform: translateY(14px); } }
+
+/* A shopfront with its real board on it. */
+.front { position: relative; } .front .board { left: 10.9%; width: 75%; top: 25.7%; height: 15.4%; } .front .board::before { transform: translate(5px, 9px); }
+
+/* ---------- pairs ---------- */
+.pairs dt { font-size: 21px; line-height: 1.22; font-weight: 700; letter-spacing: -0.008em; } .pairs dd { margin-top: 4px; max-width: 34em; }
+
+/* ---------- cost ---------- */
+.rates-in { display: grid; gap: 30px; } .rates-words { display: grid; align-content: center; justify-items: start; gap: 14px; } .rates-words > p { max-width: 31em; font-size: 18px; line-height: 1.5; } .rates-words .quote { margin-top: 6px; }
+.built h3 { font-size: 21px; } .built p { margin-top: 4px; max-width: 34em; }
+
+/* ---------- questions ---------- */
+.faqs { padding: 56px 0; } .faqs-in { display: grid; gap: 24px; } .faqs-in > div:first-child { display: grid; align-content: start; gap: 22px; }
+.skip-note h2 { max-width: 13em; } .skip-note p { margin-top: 12px; max-width: 30em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.42; }
+.faqs .skip-note h2 { font-size: 24px; } .faqs .skip-note p { font-size: 17px; line-height: 1.5; }
+
+/* ---------- the other things on the counter ---------- */
+.others { padding: 52px 0 0; background: #fff; overflow-x: clip; }
+.others ul { position: relative; display: flex; gap: 14px; margin-top: 10px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+.others li { flex: none; width: min(74vw, 300px); scroll-snap-align: start; } .others li > a { display: grid; grid-template-rows: 178px auto; height: 100%; }
+.others .thing { --unit: 0.68; align-self: end; justify-self: start; margin: 0 0 -8px 14px; transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); } .others a:hover .thing { transform: translateY(-6px); }
+.others li > a > span { position: relative; z-index: 0; display: block; padding: 34px 20px 30px; color: #fff; line-height: 1.4; } .others li > a > span::before { content: ""; position: absolute; z-index: -1; inset: 0 -14px 0 0; background: linear-gradient(#b57a45 9px, #8a5629 0 14px, #3a2010 0 22px, #5b3519 0); }
+.others li:first-child > a > span::before { left: -20px; } .others li:last-child > a > span::before { right: -20px; }
+.others b { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; font-size: 21px; font-weight: 700; } .others b svg { color: #ffb31a; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); } .others a:hover b svg { transform: translateX(5px); }
+.others a:focus-visible { outline-offset: -4px; outline-color: #ffb31a; }
+
+/* ---------- last word ---------- */
+.last { position: relative; isolation: isolate; overflow: hidden; background: #0b1b2a; color: #fff; --ring: #ffb31a; }
+.last-in { display: grid; gap: 16px; padding-block: 56px 4px; } .last-in > div { display: grid; gap: 16px; } .last-in > div > div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; } .last-in p { font-size: 18px; }
+.last .evening { margin-top: 8px; background: none; } .last .evening::before { content: ""; position: absolute; inset: 0 0 -1px; z-index: 2; background: linear-gradient(#0b1b2a, #0b1b2a00 16% 80%, #0b1b2a); }
+.last ~ * .end { padding-top: 0; } .last .btn-pale:hover { background: #dbe6e2; }
+
+@media (max-width: 599px) { .quote .btn, .last-in .btn { flex: 1 1 100%; } }
+@media (max-width: 899px) { .faqs-in > div:first-child { display: contents; } .faqs-in > div:first-child > :not(h2) { order: 2; } }
+@media (min-width: 900px) {
+  .two-heads { grid-template-columns: 7fr 5fr; gap: 40px; align-items: end; }
+  .op-words { gap: 20px; } .wood { height: 92px; }
+  .faqs { padding: 92px 0; } .faqs-in { grid-template-columns: 4.4fr 7fr; gap: 72px; }
+  .faqs-below .faqs-in { grid-template-columns: 7fr 4.4fr; } .faqs-below .faqs-in > div:first-child { order: 2; } .faqs-below .faqs-in > div:only-child { order: 0; }
+  .others { padding-top: 84px; } .others ul { gap: 0; max-width: 1280px; margin-inline: auto; overflow: visible; } .others li { flex: 1; } .others li > a { grid-template-rows: 262px auto; } .others .thing { --unit: 0.94; }
+  .others li > a > span { padding: 42px 30px 44px 24px; } .others li > a > span::before { right: 0; } .others li:first-child > a > span::before { left: -50vw; } .others li:last-child > a > span::before { right: -50vw; }
+  .last-in { grid-template-columns: 7fr 5fr; gap: 60px; align-items: end; padding-block: 84px 0; } .last .evening { height: 25vw; margin-top: 18px; }
+  .others[data-count="2"] { position: relative; padding-top: 60px; } .others[data-count="2"] > .wrap { position: absolute; z-index: 1; inset: 84px 0 auto; pointer-events: none; } .others[data-count="2"] h2 { max-width: 6em; } .others[data-count="2"] ul { margin-top: 0; padding-left: 40%; } .others[data-count="2"] li:first-child > a > span::before { left: -70vw; }
+}
+
+/* Where a rule we quote can be read. */
+.sources { margin-top: 34px; padding-top: 18px; border-top: 1.5px solid; font-size: 16px; line-height: 1.5; } .sources > p { max-width: 44em; } .sources ul { display: flex; flex-wrap: wrap; gap: 2px 28px; margin-top: 6px; } .sources a { display: inline-block; padding: 9px 0; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+
+/* A drawn screen keeps ink text on whatever ground it stands. */
+.phone-in, .tablet-in, .laptop-in { color: #0b1b2a; }

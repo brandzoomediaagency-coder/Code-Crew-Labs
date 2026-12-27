@@ -140,3 +140,22 @@ The homepage is on the branch: `src/app/page.tsx`, nine scenes. `DESIGN.md` has 
 - Inner pages still wear the old header, footer and closing scene. `OldFrame.tsx` keeps the old footer off the homepage and goes away with them.
 - Tablet and laptop frames, `ClosedShop` for the 404 page, `/hi`.
 - Before going live: set the homepage's date in `src/lib/routes.ts`, and no marked space may be left (founder's name, line and photo, BhaktiNagari screen).
+
+## Phase 5, 27 December 2026
+
+All inner pages and the Hindi homepage are on the branch. `DESIGN.md` lists what each page opens on, the Hindi rules, the scores and the measurements. Titles, descriptions, addresses and structured data types of the 20 pages that are live today are the same.
+
+**How it is built**
+
+- Two root layouts: `src/app/(en)` and `src/app/(hi)`. So `/hi` says `lang="hi"` from its first line. Going from one to the other loads the page anew.
+- The 404 page is `src/app/global-not-found.tsx`, as the Next.js guide asks for two root layouts. It needs `globalNotFound` in `next.config.ts`. The first attempt with a catch-all page sent an empty page to visitors without JavaScript.
+- The Hindi headline has its own small font. After changing that headline, run `scripts/hindi-fonts/build.sh`, and draw `public/brand/share-hindi.png` again under a new name.
+- Two fonts of one name on a page make a browser fetch both. Names in `fonts-hindi.ts` and `fonts.ts` must differ.
+
+**Checked on the production build:** 24 addresses at 390 and 1440 px with the automatic accessibility check, no problem found; no sideways scrolling at 320, 390, 768 and 1440 px; every page without JavaScript; with reduced motion nothing moves; every inner link and jump link; the 28 homepage checks and the hero checks from Phase 4 again; hard Hindi names on the board and in the field (कृष्णा ज्वेलर्स, गुड्डू टी स्टॉल, राष्ट्रीय विद्यार्थी केंद्र); each Hindi line on phone and desktop for cut vowel marks.
+
+**Not checked yet:** a real phone, a real screen reader, Safari. The Hindi has not been read by the owner.
+
+**Removed:** the old header, footer, closing scene, page parts and their styles and pictures.
+
+**Waiting for the owner:** the yes for Phase 6, corrections to the Hindi, and the marked spaces: founder's name, line and photo, BhaktiNagari screens, reply time. Also client sites with permission, price or no price, and delivery time.

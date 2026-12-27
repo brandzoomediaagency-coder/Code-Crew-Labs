@@ -1,8 +1,10 @@
 /** Words on the shared elements of the redesign: header, bars, cards, footer and the closed shop. */
 export const head = {
   links: [["/#services", "What we build"], ["/work", "Our work"], ["/#process", "How it works"], ["/about", "About"]],
-  /** Shown once the Hindi homepage exists (Phase 5). */
-  language: { label: "हिन्दी", href: "/hi", lang: "hi", say: "Read this site in Hindi" },
+  contact: ["/contact", "Contact"],
+  main: "Main",
+  /** Only on the homepage, the one page that exists in both languages. */
+  language: { label: "हिन्दी", href: "/hi", lang: "hi" },
   quote: "Get a quote",
   menu: "Menu",
   close: "Close",
@@ -22,6 +24,7 @@ export const exampleWork = [
   { trade: "coaching", need: "A batch table parents can read, and demo class requests", href: "/websites-for/coaching-centres" },
   { trade: "clinic", need: "Sitting hours that are always right, and visit requests without phone calls", href: "/websites-for/clinics" },
   { trade: "restaurant", need: "A menu that opens on any phone, and table requests on WhatsApp", href: "/websites-for/restaurants" },
+  { trade: "property", need: "The real carpet area, a floor plan, and visits asked for in one message", href: "/websites-for/property-dealers" },
 ] as const;
 
 /** Owner's details. Empty until the owner sends them, and then the card shows a marked space. Never guess these. */

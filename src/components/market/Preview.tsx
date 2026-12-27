@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import type { Trade, View } from "@/content/market";
-import { apps, crms, sentNote, sites, wides } from "@/content/previews";
+import { apps, crms, previewWords, sentNote, sites, wides } from "@/content/previews";
+import type { PreviewWords } from "@/content/words";
 import { accentOf } from "./frames";
-import { Icon } from "./Icon";
+import { Icon, type IconName } from "./Icon";
 
 /* The five example websites, apps and CRMs. They render on the server and need no script: filters and choices are real
    form controls, and CSS (`:has`) shows the result. `id` keeps two previews on one page apart. */
+
+/** The English words. The Hindi homepage passes its own. */
+const english = { sentNote, sites, wides, apps, crms, ui: previewWords } as PreviewWords;
+type P = { id: string; w: PreviewWords };
 
 type Size = "wide" | "small" | "crop";
 const widths: Record<Size, readonly [number, number]> = { wide: [640, 960], small: [160, 320], crop: [160, 240] };
@@ -22,17 +27,17 @@ export function Photo({ name, alt, size = "wide", sizes = size === "wide" ? "300
 }
 
 /** Green square with a dot: veg. Brown square with a triangle: non-veg. The marks Indian law asks for. */
-export function Diet({ veg }: { veg: boolean }) {
+export function Diet({ veg, ui = previewWords }: { veg: boolean; ui?: { veg: string; nonveg: string } }) {
   return (
-    <svg viewBox="0 0 14 14" className="diet" role="img" aria-label={veg ? "Veg" : "Non-veg"}>
+    <svg viewBox="0 0 14 14" className="diet" role="img" aria-label={veg ? ui.veg : ui.nonveg}>
       <path fill="#fff" stroke={veg ? "#0a7a34" : "#8a3b12"} strokeWidth="1.6" d="M1 1h12v12H1z" />
       {veg ? <circle cx="7" cy="7" r="3" fill="#0a7a34" /> : <path fill="#8a3b12" d="M7 3.600l3.600 6.400H3.400z" />}
     </svg>
   );
 }
 
-function Foot() {
-  return <ul className="pv-bar" data-settle=""><li><Icon name="call" size="1.500em" />Call</li><li><Icon name="pin" size="1.500em" />Directions</li><li><Icon name="chat" size="1.500em" />WhatsApp</li></ul>;
+function Foot({ ui }: { ui: PreviewWords["ui"] }) {
+  return <ul className="pv-bar" data-settle=""><li><Icon name="call" size="1.500em" />{ui.call}</li><li><Icon name="pin" size="1.500em" />{ui.way}</li><li><Icon name="chat" size="1.500em" />{ui.chat}</li></ul>;
 }
 
 /** A row of choices inside a preview. `hide` keeps the question for screen readers only. */
@@ -46,11 +51,11 @@ function Pick({ id, legend, options, first = 0, hide = false, className = "", fa
 }
 
 /** The main button of an example website. It opens the message the shop would get. */
-function Ask({ action, children }: { action: ReactNode; children: ReactNode }) {
+function Ask({ action, note, children }: { action: ReactNode; note: string; children: ReactNode }) {
   return (
     <details className="pv-ask" data-settle="">
       <summary className="pv-btn">{action}</summary>
-      <div className="pv-sent"><p>{children}</p><p>{sentNote}</p></div>
+      <div className="pv-sent"><p>{children}</p><p>{note}</p></div>
     </details>
   );
 }
@@ -58,104 +63,104 @@ function Ask({ action, children }: { action: ReactNode; children: ReactNode }) {
 /** One word for each choice; CSS shows the chosen one. */
 const Chosen = ({ of }: { of: readonly string[] }) => of.map((w, i) => <b key={w} data-pick={i}>{w}</b>);
 
-function RestaurantSite({ id }: { id: string }) {
-  const s = sites.restaurant;
+function RestaurantSite({ id, w }: P) {
+  const s = w.sites.restaurant;
   return (
     <div className="pv-site pv-food">
-      <div className="pv-photo" data-settle=""><Photo eager name="restaurant-thali" alt="Thali with dal makhani, paneer, rice and rotis on a steel plate" /><p className="pv-flag">{s.open}</p></div>
-      <div className="pv-row" data-settle=""><b>Menu</b><label className="pv-switch"><input type="checkbox" name={`${id}-veg`} /><i /><Diet veg /> {s.vegOnly}</label></div>
+      <div className="pv-photo" data-settle=""><Photo eager name="restaurant-thali" alt={w.wides.restaurant.alt} /><p className="pv-flag">{s.open}</p></div>
+      <div className="pv-row" data-settle=""><b>{w.ui.menu}</b><label className="pv-switch"><input type="checkbox" name={`${id}-veg`} /><i /><Diet veg ui={w.ui} /> {s.vegOnly}</label></div>
       <ul className="pv-dishes" data-settle="">
-        {s.dishes.map(([img, n, p, veg]) => <li key={n} data-veg={veg}><Photo size={/[456]$/.test(img) ? "crop" : "small"} name={img} alt="" /><span>{n}</span><b><Diet veg={veg} /> {p}</b></li>)}
+        {s.dishes.map(([img, n, p, veg]) => <li key={n} data-veg={veg}><Photo size={/[456]$/.test(img) ? "crop" : "small"} name={img} alt="" /><span>{n}</span><b><Diet veg={veg} ui={w.ui} /> {p}</b></li>)}
       </ul>
       <div className="pv-pad" data-settle=""><Pick id={`${id}-table`} legend={s.table} options={s.guests} first={1} /></div>
-      <Ask action={s.action}>{s.message[0]}<Chosen of={s.guests} />{s.message[1]}</Ask>
+      <Ask action={s.action} note={w.sentNote}>{s.message[0]}<Chosen of={s.guests} />{s.message[1]}</Ask>
       <p className="pv-fine" data-settle="">{s.fine}</p>
-      <Foot />
+      <Foot ui={w.ui} />
     </div>
   );
 }
 
-function ClinicSite({ id }: { id: string }) {
-  const s = sites.clinic;
+function ClinicSite({ id, w }: P) {
+  const s = w.sites.clinic;
   return (
     <div className="pv-site">
-      <div className="pv-photo" data-settle=""><Photo name="clinic-reception" alt="Waiting area with steel chairs, a plant and a wooden desk" /></div>
+      <div className="pv-photo" data-settle=""><Photo name="clinic-reception" alt={w.wides.clinic.alt} /></div>
       <div className="pv-pad" data-settle=""><p className="pv-title">{s.doctor}</p><p className="pv-sub">{s.degree}</p></div>
-      <div data-settle=""><Pick className="pv-hours" hide id={`${id}-sitting`} legend="Sitting" options={s.sittings.map(([n]) => n)} first={1} face={(o, i) => <>{o}<b>{s.sittings[i][1]}</b></>} /></div>
+      <div data-settle=""><Pick className="pv-hours" hide id={`${id}-sitting`} legend={w.ui.sitting} options={s.sittings.map(([n]) => n)} first={1} face={(o, i) => <>{o}<b>{s.sittings[i][1]}</b></>} /></div>
       <div className="pv-pad" data-settle=""><ul className="pv-ticks">{s.services.map((t) => <li key={t}>{t}</li>)}</ul><p className="pv-note">{s.bring}</p></div>
-      <Ask action={s.action}>{s.message[0]}<Chosen of={s.sittings.map(([n]) => n.toLowerCase())} />{s.message[1]}</Ask>
+      <Ask action={s.action} note={w.sentNote}>{s.message[0]}<Chosen of={s.sittings.map(([n]) => n.toLowerCase())} />{s.message[1]}</Ask>
       <p className="pv-fine" data-settle="">{s.fine}</p>
-      <Foot />
+      <Foot ui={w.ui} />
     </div>
   );
 }
 
-function CoachingSite({ id }: { id: string }) {
-  const s = sites.coaching;
+function CoachingSite({ id, w }: P) {
+  const s = w.sites.coaching;
   return (
     <div className="pv-site pv-class">
       <div className="pv-pad pv-chalk" data-settle=""><p className="pv-title">{s.title}</p><p className="pv-sub">{s.sub}</p></div>
-      <div className="pv-photo" data-settle=""><Photo name="coaching-room" alt="Classroom with a green board, wooden benches and a ceiling fan" /></div>
-      <div className="pv-pad" data-settle=""><Pick id={`${id}-class`} legend="Class" options={s.filter} /></div>
+      <div className="pv-photo" data-settle=""><Photo name="coaching-room" alt={w.wides.coaching.alt} /></div>
+      <div className="pv-pad" data-settle=""><Pick id={`${id}-class`} legend={w.ui.class} options={s.filter} /></div>
       <table className="pv-table" data-settle="">
         <thead><tr>{s.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{s.batches.map((b) => <tr key={b.join()} data-class={b[0]}>{b.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>
       </table>
       <p className="pv-note pv-pad" data-settle="">{s.teachers}</p>
-      <Ask action={s.action}>{s.message[0]}<Chosen of={["11", "10", "11", "12"].map((c, i) => (i ? c : `${c} `))} />{s.message[1]}</Ask>
+      <Ask action={s.action} note={w.sentNote}>{s.message[0]}<Chosen of={["11", "10", "11", "12"].map((c, i) => (i ? c : `${c} `))} />{s.message[1]}</Ask>
       <p className="pv-fine" data-settle="">{s.fine}</p>
-      <Foot />
+      <Foot ui={w.ui} />
     </div>
   );
 }
 
-export function FlatPlan() {
+export function FlatPlan({ plan = previewWords.plan }: { plan?: PreviewWords["ui"]["plan"] }) {
   return (
-    <svg viewBox="0 0 260 104" role="img" aria-label="Floor plan with three bedrooms, a hall, a kitchen and a balcony">
+    <svg viewBox="0 0 260 104" role="img" aria-label={plan.label}>
       <path fill="#fff" d="M2 2h256v100H2z" /><path fill="#ffe3a8" d="M4 4h88v60H4z" /><path fill="#dcebe7" d="M92 4h62v44H92zM154 4h52v44h-52z" /><path fill="#f3d3c4" d="M206 4h50v44h-50z" /><path fill="#eef3f1" d="M4 64h60v36H4zM190 60h66v40h-66z" />
       <path fill="none" stroke="#0b1b2a" strokeWidth="4" d="M3 3h254v98H3zM92 3v24M92 48h20M126 48h42M154 3v45M206 3v45M182 48h75M3 64h46M64 64v37M190 60v41M190 60h24" />
-      <g className="pv-plan-t"><text x="48" y="38">Hall</text><text x="123" y="30">Bed</text><text x="180" y="30">Bed</text><text x="231" y="30">Bed</text><text x="34" y="86">Kitchen</text><text x="224" y="86">Balcony</text></g>
+      <g className="pv-plan-t"><text x="48" y="38">{plan.hall}</text><text x="123" y="30">{plan.bed}</text><text x="180" y="30">{plan.bed}</text><text x="231" y="30">{plan.bed}</text><text x="34" y="86">{plan.kitchen}</text><text x="224" y="86">{plan.balcony}</text></g>
     </svg>
   );
 }
 
-function PropertySite({ id }: { id: string }) {
-  const s = sites.property;
+function PropertySite({ id, w }: P) {
+  const s = w.sites.property;
   return (
     <div className="pv-site">
-      <div className="pv-photo" data-settle=""><Photo name="flat-living-room" alt="Living room with a grey sofa, tiled floor and an open balcony door" /><p className="pv-flag">{s.photos}</p></div>
+      <div className="pv-photo" data-settle=""><Photo name="flat-living-room" alt={w.wides.property.alt} /><p className="pv-flag">{s.photos}</p></div>
       <div className="pv-pad" data-settle=""><p className="pv-title">{s.title}</p><p className="pv-sub">{s.sub}</p><p className="pv-line"><Icon name="pin" size="1.200em" /> {s.place}</p><p className="pv-price">{s.price}</p></div>
-      <div className="pv-plan" data-settle=""><FlatPlan /></div>
+      <div className="pv-plan" data-settle=""><FlatPlan plan={w.ui.plan} /></div>
       <div className="pv-pad" data-settle=""><Pick id={`${id}-day`} legend={s.visit} options={s.days} /></div>
-      <Ask action={s.action}>{s.message[0]}<Chosen of={s.days.map((d) => s.full[d])} />{s.message[1]}</Ask>
+      <Ask action={s.action} note={w.sentNote}>{s.message[0]}<Chosen of={s.days.map((_, i) => Object.values(s.full)[i])} />{s.message[1]}</Ask>
       <p className="pv-fine" data-settle="">{s.fine}</p>
-      <Foot />
+      <Foot ui={w.ui} />
     </div>
   );
 }
 
-function ShopSite({ id }: { id: string }) {
-  const s = sites.shop;
+function ShopSite({ id, w }: P) {
+  const s = w.sites.shop;
   return (
     <div className="pv-site pv-shop">
-      <div className="pv-photo" data-settle=""><Photo name="shop-shelf" alt="Wooden shelves with brass lamps, clay cups and steel boxes" /><p className="pv-flag">{s.open}</p></div>
+      <div className="pv-photo" data-settle=""><Photo name="shop-shelf" alt={w.wides.shop.alt} /><p className="pv-flag">{s.open}</p></div>
       <p className="pv-pad pv-title" data-settle="">{s.title}</p>
       <ul className="pv-goods" data-settle="">
         {s.goods.map(([img, n, p], i) => (
           <li key={n}><label><Photo size="small" name={img} alt="" /><span>{n}</span><b>{p}</b><input type="checkbox" name={`${id}-item-${i}`} defaultChecked={i < 2} aria-label={`${n}, ${p}`} /><i className="pv-add" /></label></li>
         ))}
       </ul>
-      <div className="pv-pad" data-settle="">{s.lines.map(([icon, t]) => <p key={t} className="pv-line"><Icon name={icon} size="1.300em" /> {t}</p>)}</div>
-      <Ask action={<><span className="pv-count" />{s.action}</>}>{s.message[0]}{s.goods.map(([, n], i) => <b key={n} data-item={i}>{n}</b>)}{s.message[1]}</Ask>
-      <Foot />
+      <div className="pv-pad" data-settle="">{s.lines.map(([icon, t]) => <p key={t} className="pv-line"><Icon name={icon as IconName} size="1.300em" /> {t}</p>)}</div>
+      <Ask action={<><span className="pv-count" />{s.action}</>} note={w.sentNote}>{s.message[0]}{s.goods.map(([, n], i) => <b key={n} data-item={i}>{n}</b>)}{s.message[1]}</Ask>
+      <Foot ui={w.ui} />
     </div>
   );
 }
 
-const websites: Record<Trade, (p: { id: string }) => React.JSX.Element> = { restaurant: RestaurantSite, clinic: ClinicSite, coaching: CoachingSite, property: PropertySite, shop: ShopSite };
+const websites: Record<Trade, (p: P) => React.JSX.Element> = { restaurant: RestaurantSite, clinic: ClinicSite, coaching: CoachingSite, property: PropertySite, shop: ShopSite };
 
-function AppScreen({ trade }: { trade: Trade }) {
-  const a = apps[trade];
+function AppScreen({ trade, w }: { trade: Trade; w: PreviewWords }) {
+  const a = w.apps[trade];
   return (
     <div className="pv-app">
       <p className="pv-hello" data-settle="">{a.hello}</p>
@@ -166,8 +171,8 @@ function AppScreen({ trade }: { trade: Trade }) {
   );
 }
 
-function CrmScreen({ trade }: { trade: Trade }) {
-  const c = crms[trade];
+function CrmScreen({ trade, w }: { trade: Trade; w: PreviewWords }) {
+  const c = w.crms[trade];
   return (
     <div className="pv-crm">
       <p className="pv-title" data-settle="">{c.title}</p>
@@ -179,11 +184,11 @@ function CrmScreen({ trade }: { trade: Trade }) {
 }
 
 /** What the phone shows under the painted header. */
-export function Preview({ trade, view, id = "pv" }: { trade: Trade; view: View; id?: string }) {
-  if (view === "app") return <AppScreen trade={trade} />;
-  if (view === "crm") return <CrmScreen trade={trade} />;
+export function Preview({ trade, view, id = "pv", w = english }: { trade: Trade; view: View; id?: string; w?: PreviewWords }) {
+  if (view === "app") return <AppScreen trade={trade} w={w} />;
+  if (view === "crm") return <CrmScreen trade={trade} w={w} />;
   const Site = websites[trade];
-  return <Site id={`${id}-${trade}`} />;
+  return <Site id={`${id}-${trade}`} w={w} />;
 }
 
 /** The CRM on a laptop: the same people, as cards in three columns. */
@@ -224,12 +229,12 @@ export function StoreWide() {
 }
 
 /** An example website on a wide screen, for the laptop frame and the work cards. */
-export function SiteWide({ trade, sizes = "420px" }: { trade: Trade; sizes?: string }) {
-  const w = wides[trade];
+export function SiteWide({ trade, sizes = "420px", w: words = english }: { trade: Trade; sizes?: string; w?: PreviewWords }) {
+  const w = words.wides[trade];
   return (
     <div className="site-wide" style={accentOf(trade)}>
       <div className="site-photo"><Photo name={w.photo} alt={w.alt} sizes={sizes} /></div>
-      <div className="site-words"><p><b>{w.title}</b></p><p>{w.text}</p><p className="pv-btn">{sites[trade].action}</p></div>
+      <div className="site-words"><p><b>{w.title}</b></p><p>{w.text}</p><p className="pv-btn">{words.sites[trade].action}</p></div>
       <ul>{w.facts.map((f) => <li key={f}>{f}</li>)}</ul>
     </div>
   );

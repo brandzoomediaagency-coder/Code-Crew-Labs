@@ -4,7 +4,10 @@ export const work = {
   title: "Our work",
   description: "The apps we are building ourselves: BhaktiNagari for Android and ClipGenius AI for video. Client work appears once the client agrees to be shown.",
   h1: "Work we can show you.",
-  answer: "We start with our own apps, because we can open them up and tell you everything. Client work appears here only when the client has agreed.",
+  answer: "Four example shops you can try, and two apps of our own. Client work appears here only when the client has agreed.",
+  clients: "Built for our clients",
+  own: { h2: "Two apps of our own", text: "Nobody asked us to build these. We wanted them to exist, and we can open them up and tell you everything." },
+  see: "See",
 } as const;
 
 export const about = {
@@ -16,6 +19,8 @@ export const about = {
     "We started in August 2025. The logo is three equal parts that lock into one shape: a crew, a pair of code brackets, and a finished build.",
     "Between client projects we build our own products. That keeps us honest. When a screen is confusing or an app is slow, we are the ones who have to live with it.",
   ],
+  why: { mark: "Three equal parts, one shape", own: "Why we build our own apps", links: [["/products/bhaktinagari", "BhaktiNagari"], ["/products/clipgenius-ai", "ClipGenius AI"]] },
+  factsTitle: "The facts",
   promises: {
     title: "How we work with you",
     items: [
@@ -40,6 +45,16 @@ export const contact = {
   description: "Tell us what you want to build. Send a WhatsApp message or use the form, and we reply to arrange a short call.",
   h1: "Tell us what you want to build.",
   answer: "A few lines are enough. We read every message ourselves and reply to arrange a short call.",
+  ways: {
+    whatsapp: { name: "WhatsApp", text: "Write in Hindi or English. One line is enough.", action: "Message us on WhatsApp" },
+    call: { name: "Call", text: "Tell us in your own words. No technical terms needed.", action: "Call us" },
+    form: { name: "Form", text: "Good for a longer note. It reaches our mailbox.", action: "Use the form" },
+  },
+  /** The owner's real reply time. Empty until the owner gives it, and then the page shows a marked space. */
+  reply: "",
+  replyMissing: "Our usual reply time goes here",
+  mail: "Or write to",
+  form: "Write to us here",
   next: {
     title: "What happens next",
     steps: ["We read your message and reply on WhatsApp or by phone.", "We have a short call about what you need.", "You get a written scope and quote. No work starts until you approve it."],

@@ -3,21 +3,25 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /** One painted line and its width, in units of its own font size. */
-type Line = { text: string; w: number };
+type Line = { text: string; w: number; /** How far the lowest mark hangs below the letters. */ deep?: number };
 /** `ratio`: the sign's painted width divided by its height. `one` and `two`: the tallest letters on one line and on two, as a share of its height. */
 export type Fit = { ratio: number; one: number; two: number };
 
 let brush: CanvasRenderingContext2D | null = null;
-function widthOf(text: string, font: string): number {
+function measure(text: string, font: string): Line {
   brush ??= document.createElement("canvas").getContext("2d");
-  if (!brush) return text.length * 0.55;
+  if (!brush) return { text, w: text.length * 0.55 };
   brush.font = font;
-  return brush.measureText(text).width / 100;
+  const m = brush.measureText(text);
+  return { text, w: Math.max(0.5, m.width / 100), deep: m.actualBoundingBoxDescent / 100 };
 }
+
+/** Hindi letters carry marks above and below, so they are painted a little smaller to stay inside the border. */
+const roomFor = (text: string, fit: Fit): Fit => (/[\u0900-\u097f]/.test(text) ? { ratio: fit.ratio * 0.96, one: fit.one * 0.88, two: fit.two * 0.92 } : fit);
 
 /** One line, or the best split into two: whichever gives the bigger letters. */
 function arrange(text: string, font: string, fit: Fit): Line[] {
-  const line = (t: string): Line => ({ text: t, w: Math.max(0.5, widthOf(t, font)) });
+  const line = (t: string) => measure(t, font);
   const whole = line(text);
   const size = (h: number, w: number) => Math.min(h, fit.ratio / w);
   let best = [whole];
@@ -38,7 +42,8 @@ const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
  * A name in sign-painter's letters that always fills its sign. The new part wipes on from left to right, and its
  * shade follows 60 ms later (M1). The parent must be positioned and have a size.
  */
-export function Painted({ text, seed, fit, className = "" }: { text: string; seed: number; fit: Fit; className?: string }) {
+export function Painted({ text, seed, fit: sign, className = "" }: { text: string; seed: number; fit: Fit; className?: string }) {
+  const fit = roomFor(text, sign);
   const box = useRef<HTMLSpanElement>(null);
   const before = useRef(text);
   const inBrowser = useSyncExternalStore(never, () => true, () => false);
@@ -58,7 +63,9 @@ export function Painted({ text, seed, fit, className = "" }: { text: string; see
   const face = font.split("/*")[0];
   const lines = inBrowser && face ? arrange(text, face, fit) : [{ text, w: seed }];
   const widest = Math.max(...lines.map((l) => l.w));
-  const tall = lines.length > 1 ? fit.two : fit.one;
+  // Stacked letters such as ड्डू hang low: the whole name gets smaller until they clear the border.
+  const deepest = Math.max(...lines.map((l) => l.deep ?? 0));
+  const tall = (lines.length > 1 ? fit.two : fit.one) * Math.min(1, 0.32 / Math.max(0.32, deepest));
 
   useLayoutEffect(() => {
     const old = before.current;

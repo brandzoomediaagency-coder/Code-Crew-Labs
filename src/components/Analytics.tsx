@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { site } from "@/content/site";
 import { track, type EventName } from "@/lib/track";
+import { useSpoken } from "./market/Speak";
 
 const GTM: string = site.tagManager;
 const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
@@ -113,20 +114,22 @@ export function Analytics() {
 
 /** Two equal choices. Its own component so the kit page can show it without asking anybody. */
 export function CookieNotice({ onChoose }: { onChoose: (v: "yes" | "no") => void }) {
+  const { cookies } = useSpoken();
   return (
-    <section className="consent" aria-label="Cookies">
+    <section className="consent" aria-label={cookies.label}>
       <p>
-        May we count visits with cookies? It shows us which pages help. We never send what you type. <Link href="/privacy">Privacy</Link>
+        {cookies.text} <Link href="/privacy">{cookies.privacy}</Link>
       </p>
       <div>
-        <button type="button" className="btn btn-ink" onClick={() => onChoose("no")}>No, thanks</button>
-        <button type="button" className="btn btn-ink" onClick={() => onChoose("yes")}>Yes, allow</button>
+        <button type="button" className="btn btn-ink" onClick={() => onChoose("no")}>{cookies.no}</button>
+        <button type="button" className="btn btn-ink" onClick={() => onChoose("yes")}>{cookies.yes}</button>
       </div>
     </section>
   );
 }
 
 export function CookieChoice() {
+  const { cookies } = useSpoken();
   if (!analyticsInUse) return null;
   const change = () => {
     const wasOn = read() === "yes";
@@ -136,5 +139,5 @@ export function CookieChoice() {
       location.reload(); // the scripts already loaded can only be removed with the page
     }
   };
-  return <button type="button" onClick={change}>Cookie choice</button>;
+  return <button type="button" onClick={change}>{cookies.change}</button>;
 }

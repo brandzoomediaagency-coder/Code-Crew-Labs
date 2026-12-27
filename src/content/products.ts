@@ -1,15 +1,12 @@
 /** Facts checked in each product's code. See docs/portfolio.md before changing a claim. */
+/** Wallpapers from the app itself, in the order of a day. 600 x 1067. */
 export const wallpapers = [
-  { src: "/bhaktinagari/ganga-ghat.webp", alt: "Lamps floating on the Ganga at a ghat, at night" },
-  { src: "/bhaktinagari/diya.webp", alt: "A lit diya with marigold petals" },
-  { src: "/bhaktinagari/surya-arghya.webp", alt: "A person offering water to the rising sun" },
-  { src: "/bhaktinagari/lotus.webp", alt: "A pink lotus on dark water" },
-  { src: "/bhaktinagari/tulsi.webp", alt: "A tulsi plant with a lamp at dusk" },
-  { src: "/bhaktinagari/mandala.webp", alt: "A gold mandala on maroon" },
+  { src: "/bhaktinagari/dawn-temple.webp", alt: "A temple with a red flag, in the first light of the morning" },
+  { src: "/bhaktinagari/dawn-arghya.webp", alt: "A person offering water to the rising sun" },
+  { src: "/bhaktinagari/dusk-tulsi.webp", alt: "A tulsi plant with a lamp at dusk" },
+  { src: "/bhaktinagari/night-diya.webp", alt: "A lit diya with marigold petals" },
+  { src: "/bhaktinagari/night-ghat.webp", alt: "Lamps floating on the Ganga at a ghat, at night" },
 ] as const;
-
-export const bhaktiTools = ["Mala counter", "Panchang", "Rashifal", "Darshan", "Wallpapers", "Ringtones", "Status maker", "Stories", "Private diary"] as const;
-
 
 export type ProductPage = {
   slug: string;
@@ -24,6 +21,9 @@ export type ProductPage = {
   answer: string;
   message: string;
   facts: readonly (readonly [string, string])[];
+  /** Checked in the code. `works` can be tried today, `open` cannot. */
+  works: readonly string[];
+  open: readonly string[];
   lessons: { title: string; items: readonly (readonly [string, string])[] };
   tech: string;
 };
@@ -61,6 +61,15 @@ export const products: readonly ProductPage[] = [
       ["Two languages", "Use the app in Hindi or in English."],
       ["Older phones too", "It runs on Android 8 and newer."],
     ],
+    works: [
+      "Mala counter and darshan",
+      "Panchang and rashifal, without internet",
+      "Stories in two languages",
+      "Wallpapers, ringtones and the status maker",
+      "My Tulsi, Laddu Gopal and Aaj Ki Bhakti",
+      "The private diary",
+    ],
+    open: ["Sung bhajans. The player works, the recordings are still to come.", "Devotional videos. The player is ready, the videos are not.", "The release on the Play Store."],
     lessons: {
       title: "What it means for your app",
       items: [
@@ -87,6 +96,15 @@ export const products: readonly ProductPage[] = [
       ["Keeps the speaker in frame", "It follows faces when it turns a wide video into a tall one."],
       ["What it does not do", "It does not post to social media for you, and it is not on sale yet."],
     ],
+    works: [
+      "Reads MP4, MOV, MKV and WEBM files",
+      "Writes the transcript on your own computer",
+      "Suggests moments, with a score for each",
+      "Cuts the video when you cut the words",
+      "Captions, and a tall frame that follows faces",
+      "Exports the video with a subtitle file",
+    ],
+    open: ["An installer that sets everything up in one go.", "Accounts and activation.", "Better captions in Hindi. Today they need more correcting than English ones."],
     lessons: {
       title: "What it means for your project",
       items: [

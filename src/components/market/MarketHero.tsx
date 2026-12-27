@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { WhatsAppDraft } from "@/components/WhatsAppDraft";
-import { copy, heroMessage, tradeInfo, viewName, type Trade, type View } from "@/content/market";
+import { tradeInfo, type Trade, type View } from "@/content/market";
+import { helloFrom, say } from "@/content/spoken";
 import { fold, settle, wantsStill } from "./fold";
 import { Board } from "./Board";
 import { Head } from "./frames";
 import { Icon } from "./Icon";
 import { saveBoard } from "./save-board";
+import { useSpoken } from "./Speak";
 import { tellVisitor } from "./visitor";
 import { Bubble, NameField, TradeChips, ViewSwitch } from "./controls";
 
@@ -24,6 +26,8 @@ type Props = {
 };
 
 export function MarketHero({ header, back, front, shops, previews }: Props) {
+  const t = useSpoken();
+  const { copy } = t;
   const [typed, setTyped] = useState("");
   const [trade, setTrade] = useState<Trade>("restaurant");
   const [view, setView] = useState<View>("website");
@@ -39,7 +43,7 @@ export function MarketHero({ header, back, front, shops, previews }: Props) {
   const playing = useRef<ReturnType<typeof fold>>(null);
 
   const name = typed.replace(/\s+/g, " ").trim();
-  const shown = name || tradeInfo[trade].example;
+  const shown = name || t.names[trade].example;
 
   useEffect(() => tellVisitor(name, trade), [name, trade]);
 
@@ -112,28 +116,28 @@ export function MarketHero({ header, back, front, shops, previews }: Props) {
     setSaved("");
     if (!value.trim()) { setTyping(false); own.current = false; waiting.current?.disconnect(); delete stage.current?.dataset.waiting; return; }
     if (!own.current) setTyping(true);
-    pause.current = setTimeout(() => { become(); setSaid(`Preview ready for ${value.trim()}`); }, PAUSE);
+    pause.current = setTimeout(() => { become(); setSaid(say(t.ready, { name: value.trim() })); }, PAUSE);
   };
 
-  const pickTrade = (t: Trade) => {
+  const pickTrade = (next: Trade) => {
     stop();
-    setTrade(t);
-    setSaid(`${tradeInfo[t].name} preview`);
+    setTrade(next);
+    setSaid(say(t.preview, { name: t.names[next].name }));
     if (name) become();
     else go("settle");
   };
 
-  const pickView = (v: View) => { stop(); setView(v); setSaid(`${viewName[v]} preview`); };
+  const pickView = (v: View) => { stop(); setView(v); setSaid(say(t.preview, { name: t.views[v] })); };
 
   const save = async () => {
     const face = stage.current?.querySelector<HTMLElement>("[data-face]");
     if (!face) return;
     stop();
-    const result = await saveBoard(face, shown);
-    setSaved(result === "saved" ? "Saved to your downloads" : "");
+    const result = await saveBoard(face, shown, t.credit);
+    setSaved(result === "saved" ? t.saved : "");
   };
 
-  const message = heroMessage(name, trade);
+  const message = helloFrom(t, name, trade);
   const info = tradeInfo[trade];
 
   return (
@@ -145,7 +149,7 @@ export function MarketHero({ header, back, front, shops, previews }: Props) {
         <div className="mk-track"><Board className="mk-roof" text={shown} hidden /></div>
         <div className="mk-scene">
           <svg viewBox="0 0 1760 584" className="draw" aria-hidden="true">{back}{shops[trade]}{front}</svg>
-          <Board text={shown} />
+          <Board text={shown} says={t.board} />
         </div>
 
         <div className="mk-words">
@@ -158,7 +162,7 @@ export function MarketHero({ header, back, front, shops, previews }: Props) {
           id="shop-name"
           label={copy.label}
           value={typed}
-          placeholder={info.example}
+          placeholder={t.names[trade].example}
           onType={type}
           onDone={() => { if (name) { stop(); become(); } }}
         />
@@ -172,7 +176,7 @@ export function MarketHero({ header, back, front, shops, previews }: Props) {
               <div className="phone-screen" key={`${trade}-${view}`}>{previews[trade][view]}</div>
             </div>
           </div>
-          <p className="mk-example">Example</p>
+          <p className="mk-example">{t.example}</p>
           <ViewSwitch className="mk-views" name="view" value={view} onPick={pickView} />
         </div>
 

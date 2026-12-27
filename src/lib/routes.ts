@@ -8,6 +8,7 @@ import { tradePages, tradePath } from "@/content/trade-pages";
 /** Every page a visitor or a search engine should find. */
 export const publicPaths: readonly string[] = [
   "/",
+  "/hi",
   "/work",
   ...projects.map((p) => `/work/${p.slug}`),
   ...products.map((p) => `/products/${p.slug}`),

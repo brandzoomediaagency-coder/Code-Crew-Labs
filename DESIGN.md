@@ -1,7 +1,7 @@
 # Design
 
 The visual rules for the redesign. The owner's words are in `docs/redesign-brief.md`; this file holds what we decided from them.
-Updated: 27 December 2026, Phase 3. The owner chose hero version C, with the board of version B that stays at the top of a phone. All parts are on the private page `/lab/kit`.
+Updated: 27 December 2026, Phase 5. The owner chose hero version C, with the board of version B that stays at the top of a phone. All parts are on the private page `/lab/kit`.
 
 ## Idea
 
@@ -29,7 +29,7 @@ Drawings use two tones of each colour. The full list is `paint` in `src/componen
 | Headlines | Anek Latin 700 | The hero uses the narrow cut, 55 px on a phone and 119 px at 1440. Other headings use the normal width, 27 to 64 px |
 | Body | Anek Latin 400 to 600 | 17 to 20 px, line height 1.45 |
 | Labels and controls | Anek Latin 600 | 16 px or more, sentence case |
-| Hindi text | Anek Devanagari, the same family | Comes with `/hi` in Phase 5. Line height 1.6 or more, so vowel marks are never clipped |
+| Hindi text | Anek Devanagari, the same family | Line height 1.75 for text, 1.3 and more for headings, in `src/styles/hindi.css`, so vowel marks are never clipped |
 | Board lettering | Baloo 2, weight 800 | Painted objects only, never in text or fields |
 
 Rozha One and Yatra One were tried with real shop names and dropped. Baloo 2 is the clearest at small sizes in both scripts. Its Hindi half loads only when someone types Hindi. Yatra One remains for the few fixed Hindi words painted on the drawn shops (39 KB, to be made smaller in Phase 6).
@@ -92,7 +92,7 @@ Versions A and B were removed after the choice. They are in the git history, com
 
 ## The homepage
 
-`src/app/page.tsx`, `src/components/home/`, `src/styles/home.css`. Nine scenes, one day. The ground moves from cool (`#e3edf1`) through white and a trace of warm (`#fffdf8`, `#fdf8ee`, `#fbf1df`) to ink.
+`src/app/(en)/page.tsx`, `src/components/home/Home.tsx`, `src/components/home/`, `src/styles/home.css`. Nine scenes, one day. The ground moves from cool (`#e3edf1`) through white and a trace of warm (`#fffdf8`, `#fdf8ee`, `#fbf1df`) to ink.
 
 | Scene | Composition | The one object |
 |---|---|---|
@@ -109,7 +109,7 @@ Versions A and B were removed after the choice. They are in the git history, com
 - The phone has its own forms: scenes 2 and 3 are swiped with the next one in sight, the logo of scene 6 stays in a thin strip under the header.
 - `src/components/market/visitor.ts` carries the typed name from the first scene to the last. It lives in memory only.
 - The phone bar comes after the first scene and goes away while one of our own WhatsApp buttons is in view. After the hero, `data-cta` sits on the button, not on the section.
-- The tablet and laptop frames wait for the service pages in Phase 5. One phone that stays in its place explains the change better than four different devices.
+- The tablet and laptop frames are on the service pages. One phone that stays in its place explains the change better than four different devices.
 
 ## Parts
 
@@ -158,7 +158,62 @@ The controls inside the example screens (veg only, class, bag, book a table) are
 
 GSAP adds about 46 KB later, near the counter.
 
+## The inner pages
+
+Every page has the same header, crumbs, closing lane and phone bar (`src/app/(en)/(inner)/layout.tsx`, `src/components/inner/`). What differs is the opening and the one object behind it.
+
+| Page | Opens on | The one object |
+|---|---|---|
+| Business websites | Visiting card on the counter, a clinic's site on a laptop beside it | The four pages of a small site, side by side |
+| Online stores | Marigold ground, parcel and tablet | A shop bill that walks through one order |
+| Android apps | Teal ground, keypad phone behind a large phone | Three phones, three reasons to open an app again |
+| Web apps and CRMs | Red register, and the same list on a laptop | One pipeline in the words of three businesses |
+| Restaurants | Its own shopfront, brick | A menu card that takes a table or an order |
+| Clinics | Its own shopfront, teal | The week board beside the door. The switch below it belongs to the reception |
+| Coaching | Its own shopfront, board green | A blackboard with the batch table |
+| Property | Its own shopfront, sand | Three keys on hooks, each opens its own plan |
+| Work | The lane, one shutter for each example | Shutters. Client sites come first once there is permission |
+| BhaktiNagari | A day of the app's own wallpapers | A phone that waits for a real screen |
+| ClipGenius AI | The real editor | A piece of text: cross out a sentence and the video gets shorter |
+| About | Marigold ground, the founder card with marked spaces | Key ring |
+| Contact | Teal ground, three ways side by side at one size | Smartphone, keypad phone and register, one for each way |
+| Delhi pages | Questions to ask any company, with our answers | None |
+| Page not found | Closed shop, "This shop has moved" | `src/app/global-not-found.tsx` |
+
+## Hindi
+
+`/hi` is the homepage in Hindi: the same component (`src/components/home/Home.tsx`) with the words of `src/content/hindi.ts`. English words are in `src/content/words.ts` and `spoken.ts`. A word missing in one language is a type error.
+
+- Written the way a Delhi shopkeeper speaks: दुकान, दाम, मैसेज, फ़ोन, कोटेशन. English words he uses himself stay.
+- The switch is in the header on every width, on the two homepages only, because only they exist in both languages.
+- Boards paint Hindi a little smaller, and letters that hang low (ड्डू, ट्टू) shrink the name until it stays inside the border (`Painted.tsx`).
+- The English pages do not carry the Hindi words. They load Hindi letters only when a visitor types them.
+
+## Scores after Phase 5, the inner pages and Hindi
+
+| Part | Score | Why |
+|---|---|---|
+| Idea | 9 | Each page starts from the thing its owner already has: a visiting card, a menu, a blackboard, a bunch of keys |
+| Typography | 9 | One system in both scripts. Hindi has its own line height and no mark is cut |
+| Composition | 9 | Every opening has its own ground and its own placing. Only the crumbs and the closing are shared |
+| Drawing | 8 | One hand. The keypad phone is still the simplest object |
+| Image craft | 8 | Real screens of ClipGenius AI, wallpapers of BhaktiNagari. Founder and BhaktiNagari screens are still marked spaces |
+| Motion | 8 | Things move only when the visitor taps, except the old thing that turns into a screen once |
+| Phone experience | 8 | 7 to 9 screens for a service, swiped rows, works from 320 px. Not yet tried on a real phone |
+| Speed | 9 | Headline after 1.0 to 1.7 s, the work page 2.1 s because its first photo is large |
+| Clarity of offer | 8 | Each page says what you get, what decides the cost and when you do not need it. Price and client proof still wait |
+
+### Measured, production build, 390 x 844, 1.6 Mbps, processor slowed four times
+
+| | `/` | `/hi` | A service | A trade | `/work` | Limit |
+|---|---|---|---|---|---|---|
+| Main content visible (LCP) | 1.4 s | 1.6 s | 1.0 s | 1.0 s | 2.1 s | 2.5 s |
+| Layout shift | 0.01 | 0.01 | 0.02 | 0.00 | 0.00 | 0.1 |
+| Loaded in the first seconds | 561 KB | 711 KB | 444 KB | 493 KB | 535 KB | 1.2 MB |
+| JavaScript of the page itself | 165 KB | 165 KB | 158 KB | 169 KB | 159 KB | 180 KB |
+
+11 to 33 KB more JavaScript follows later, for the pages a visitor may open next.
+
 ## Later
 
-- The हिन्दी / English switch in the header comes with `/hi` in Phase 5.
 - `/lab` is removed before the redesign goes live.

@@ -17,9 +17,6 @@ export const tradeInfo: Record<Trade, { name: string; example: string; accent: s
 
 export const NAME_MAX = 28;
 
-export const heroMessage = (name: string, trade: Trade) =>
-  name ? `Hello, I made a preview for ${name} (${tradeInfo[trade].name}) on your website. I want to talk about building it.` : "Hello, I saw your website and I want to talk about a project.";
-
 export const copy = {
   h1: ["Your shop has a signboard.", "Now put one online."],
   lead: "We build websites, online stores, Android apps and CRMs. Type your name and see yours.",

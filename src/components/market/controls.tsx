@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
-import { NAME_MAX, trades, tradeInfo, viewName, views, type Trade, type View } from "@/content/market";
+import { NAME_MAX, trades, views, type Trade, type View } from "@/content/market";
 import { Icon, type IconName } from "./Icon";
+import { useSpoken } from "./Speak";
 
 /* The controls of the redesign. Native inputs do the work, so arrow keys, screen readers and forms need no extra code. */
 
@@ -13,6 +14,7 @@ type FieldProps = { id: string; label: string; value: string; placeholder: strin
 /** E3. The name of the shop, in any script. The count shows when eight letters are left. */
 export function NameField({ id, label, value, placeholder, onType, onDone, className = "", error, disabled }: FieldProps) {
   const left = NAME_MAX - value.length;
+  const t = useSpoken();
   return (
     <div className={className}>
       <label htmlFor={id}>{label}</label>
@@ -33,7 +35,7 @@ export function NameField({ id, label, value, placeholder, onType, onDone, class
           onChange={(e) => onType(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.currentTarget.blur(); onDone?.(); } }}
         />
-        <span id={`${id}-count`} className="mk-count" data-near={left < 8 ? "" : undefined}>{left}<span className="sr-only"> letters left</span></span>
+        <span id={`${id}-count`} className="mk-count" data-near={left < 8 ? "" : undefined}>{left}<span className="sr-only"> {t.left}</span></span>
       </div>
       {error && <p id={`${id}-error`} className="field-help">{error}</p>}
     </div>
@@ -47,6 +49,7 @@ export function Bubble({ note, children, className = "" }: { note?: string; chil
 
 /** E4. One tap, or arrow keys. */
 export function TradeChips({ value, onPick, legend, name, className = "", disabled = false }: { value: Trade; onPick: (t: Trade) => void; legend: string; name: string; className?: string; disabled?: boolean }) {
+  const { names } = useSpoken();
   return (
     <fieldset className={`chips ${className}`} disabled={disabled}>
       <legend>{legend}</legend>
@@ -54,7 +57,7 @@ export function TradeChips({ value, onPick, legend, name, className = "", disabl
         {trades.map((t) => (
           <label key={t} className="chip">
             <input type="radio" name={name} value={t} checked={t === value} onChange={() => onPick(t)} />
-            <span><Icon name={tradeIcon[t]} size={20} />{tradeInfo[t].name}</span>
+            <span><Icon name={tradeIcon[t]} size={20} />{names[t].name}</span>
           </label>
         ))}
       </div>
@@ -64,11 +67,12 @@ export function TradeChips({ value, onPick, legend, name, className = "", disabl
 
 /** E6. The chosen part slides like a painted tab. */
 export function ViewSwitch({ value, onPick, name, className = "", disabled = false }: { value: View; onPick: (v: View) => void; name: string; className?: string; disabled?: boolean }) {
+  const t = useSpoken();
   return (
     <fieldset className={`switch ${className}`} disabled={disabled} style={{ "--at": views.indexOf(value) } as CSSProperties}>
-      <legend className="sr-only">Show it as</legend>
+      <legend className="sr-only">{t.as}</legend>
       <i />
-      {views.map((v) => <label key={v}><input type="radio" name={name} value={v} checked={v === value} onChange={() => onPick(v)} /><span>{viewName[v]}</span></label>)}
+      {views.map((v) => <label key={v}><input type="radio" name={name} value={v} checked={v === value} onChange={() => onPick(v)} /><span>{t.views[v]}</span></label>)}
     </fieldset>
   );
 }

@@ -2,15 +2,16 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { bar } from "@/content/elements";
 import { site } from "@/content/site";
 import { WhatsAppLink } from "../WhatsAppLink";
 import { Icon } from "./Icon";
+import { useSpoken } from "./Speak";
 
 /** E2. Phones only. It appears after the first scene and goes away while a main button (`[data-cta]`) is in view, and CSS takes it away while someone types. `still` keeps it in place for the kit. */
 export function ActionBar({ still = false }: { still?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const path = usePathname();
+  const t = useSpoken();
   useEffect(() => {
     if (still) return;
     const seen = new Set<Element>();
@@ -22,9 +23,9 @@ export function ActionBar({ still = false }: { still?: boolean }) {
     return () => io.disconnect();
   }, [path, still]);
   return (
-    <aside ref={ref} aria-label="Quick contact" className="action-bar" data-show={still ? "" : undefined} data-static={still ? "" : undefined}>
-      <WhatsAppLink>{bar.whatsapp}</WhatsAppLink>
-      <a href={`tel:+${site.phone}`} className="btn btn-ink" data-event="call_click"><Icon name="call" size={22} />{bar.call}</a>
+    <aside ref={ref} aria-label={t.bar.label} className="action-bar" data-show={still ? "" : undefined} data-static={still ? "" : undefined}>
+      <WhatsAppLink message={t.hello}>{t.bar.whatsapp}</WhatsAppLink>
+      <a href={`tel:+${site.phone}`} className="btn btn-ink" data-event="call_click"><Icon name="call" size={22} />{t.bar.call}</a>
     </aside>
   );
 }

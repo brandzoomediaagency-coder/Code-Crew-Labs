@@ -9,9 +9,9 @@ export const SEED = 6.25;
  * D1. The painted board: two steel straps, a tube light, a painted border with corner flowers, and live text.
  * It fills its positioned parent or its own CSS size. `lit` is the evening version.
  */
-export function Board({ text, lit = false, hidden = false, className = "" }: { text: string; lit?: boolean; hidden?: boolean; className?: string }) {
+export function Board({ text, lit = false, hidden = false, className = "", says = "Painted signboard" }: { text: string; lit?: boolean; hidden?: boolean; className?: string; /** What a screen reader hears before the name. */ says?: string }) {
   return (
-    <div className={`board ${className}`} data-lit={lit ? "" : undefined} role={hidden ? undefined : "img"} aria-label={hidden ? undefined : `Painted signboard: ${text}`} aria-hidden={hidden || undefined}>
+    <div className={`board ${className}`} data-lit={lit ? "" : undefined} role={hidden ? undefined : "img"} aria-label={hidden ? undefined : `${says}: ${text}`} aria-hidden={hidden || undefined}>
       <i className="board-strap" /><i className="board-strap" />
       <i className="board-tube" />
       <div className="board-face" data-face={hidden ? undefined : ""}>

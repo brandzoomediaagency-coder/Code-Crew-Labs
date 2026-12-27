@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { home } from "@/content/home";
+import { en, type Words } from "@/content/words";
 import { Icon } from "../market/Icon";
 import { Clip } from "./Clip";
 
-const { apps } = home;
-
 /** Scene 5. Our own products, both in development. Real screens only: BhaktiNagari keeps a marked space until the owner sends them. */
-export function OwnApps() {
+export function OwnApps({ t = en }: { t?: Words }) {
+  const { apps } = t.home;
   return (
     <section id="our-apps" className="own">
       <div className="wrap own-in">

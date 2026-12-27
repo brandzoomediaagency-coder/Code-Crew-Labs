@@ -41,6 +41,8 @@ The plan is in `docs/design-plan.md`.
 - Next.js App Router, strict TypeScript, Tailwind. Node 22. Must run with plain `npm run build` and `npm start` (Hostinger), so nothing that only works on one host.
 - Text lives in `src/content/`, typed. Components hold no copy that the owner may want to change often.
 - GSAP is for the two scroll scenes of the homepage only and loads near them (`src/lib/scroll-motion.ts`).
+- English pages live in `src/app/(en)`, the Hindi homepage in `src/app/(hi)`. Both homepages are one component, `src/components/home/Home.tsx`, with words from `src/content/words.ts` or `hindi.ts`. Change a line in both.
+- The Hindi headline has its own font file. After changing it, run `scripts/hindi-fonts/build.sh`.
 - Titles, canonical addresses and share pictures come from `pageMeta` in `src/lib/seo.ts`. A new page also goes in `src/lib/routes.ts` (sitemap).
 - `src/content/for-ai.ts` writes `/llms.txt` and the Markdown homepage from the same text as the pages. Do not type facts there that no page shows.
 - When a page's text changes, add its date in `src/lib/routes.ts` (`changed`). It is the sitemap date.
