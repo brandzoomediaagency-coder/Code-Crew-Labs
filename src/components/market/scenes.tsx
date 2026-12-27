@@ -90,24 +90,27 @@ export function Lane({ trade }: { trade: Trade }) {
 }
 
 /**
- * D5, evening. The same lane with its shutters down, under a dark layer. The page's own board lies above it and is the
- * only lit thing. `.night` is the layer M8 fades out when the tube comes on.
+ * D5, evening, in the same three layers. The lane with its shutters down, under one dark layer that keeps the paint's
+ * colour near the tube. The page's own board lies above it and is the only lit thing.
  */
-export function NightLane({ trade }: { trade: Trade }) {
+export function NightBehind() {
   return (
-    <svg viewBox="0 0 1760 584" className="draw night-lane" aria-hidden="true">
-      <defs>
-        {/* Multiplied over the day: near the tube the paint keeps its colour, further out only night blue is left. */}
-        <radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(880 140) scale(620 430)"><stop offset="0" stopColor="#ffe2a6" /><stop offset=".3" stopColor="#e2a75c" /><stop offset=".55" stopColor="#7c6757" /><stop offset=".8" stopColor="#34435a" /><stop offset="1" stopColor="#22354f" /></radialGradient>
-      </defs>
+    <>
+      <defs><radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(880 140) scale(620 430)"><stop offset="0" stopColor="#ffe2a6" /><stop offset=".3" stopColor="#e2a75c" /><stop offset=".55" stopColor="#7c6757" /><stop offset=".8" stopColor="#34435a" /><stop offset="1" stopColor="#22354f" /></radialGradient></defs>
       <g transform="translate(0 500)"><LaneBack shut /></g>
       <path fill="#cfd8d4" d="M0 500h1760v90H0z" /><path fill="#b4c2bc" d="M0 500h1760v6H0z" />
-      <g transform="translate(630 24)"><Front trade={trade} shut /></g>
+    </>
+  );
+}
+export const NightShop = ({ trade }: { trade: Trade }) => <g transform="translate(630 24)"><Front trade={trade} shut /></g>;
+export function NightBefore() {
+  return (
+    <>
       <g transform="translate(1142 512)"><Pole x={0} top={500} /></g>
       <Wires w={1760} y={36} sag={34} /><Scooter x={1400} y={530} s={0.78} c="teal" />
       <g transform="translate(1012 516)"><Dog x={0} y={0} s={0.72} /></g>
-      <path className="lit" fill="url(#lamp)" d="M0 0h1760v584H0z" /><path className="night" fill="#22354f" d="M0 0h1760v584H0z" />
-    </svg>
+      <path className="lit" fill="url(#lamp)" d="M0 0h1760v584H0z" />
+    </>
   );
 }
 

@@ -1,7 +1,7 @@
 # Assets
 
 Every drawing, photo and screenshot for the redesign, with its source. IDs come from `docs/redesign-brief.md`.
-Updated: 27 December 2026, Phase 3.
+Updated: 27 December 2026, Phase 4.
 
 **Status**
 
@@ -36,7 +36,7 @@ Updated: 27 December 2026, Phase 3.
 | P3 | Client at the shop | Owner | Needs the client's written permission |
 | P4 | Client sites | Owner | Needs permission, then we capture them at 390 and 1440 px. Candidates are in `docs/portfolio.md` |
 | P5 | BhaktiNagari screens | Owner | Mala, panchang, darshan and diary, Hindi and English. The project has no phone screenshots. Wallpapers are ready but are not screens |
-| P6 | ClipGenius AI | Partly ready | Editor: `docs/screenshots/editor.png` in the product's own project. Clip: 12 seconds, no sound track, 432 x 768. To be cut to 6 seconds with a still first frame |
+| P6 | ClipGenius AI | Ready | Editor: `editor-1440.webp`, from `docs/screenshots/editor.png` in the product's own project, 1440 x 900. Clip: `clip-5s.mp4`, five seconds without sound, first frame in `clip-5s.webp` |
 
 ## Example images, inside previews only
 
@@ -58,10 +58,10 @@ Made on 26 December 2026 with Canva's image generator from the brief's prompts, 
 |---|---|---|
 | `public/brand/*.svg`, `src/content/mark.ts` | Logo files from the owner | Stay |
 | `public/bhaktinagari/*.webp` | Wallpapers from the owner's BhaktiNagari project | Product page only |
-| `public/clipgenius/editor.webp` | The product's own screenshot | Stays, captured again at double density |
-| `public/clipgenius/clip.mp4`, `clip-poster.webp` | Made with ClipGenius AI | Stay, shorter |
+| `public/clipgenius/editor.webp` | The product's own screenshot | Product page only. The homepage uses `editor-1440.webp` |
+| `public/clipgenius/clip.mp4`, `clip-poster.webp` | Made with ClipGenius AI | Product page only |
 | `public/clipgenius/desk-wide.webp`, `desk-tall.webp` | Rendered by us around the real screens | Go |
-| `public/hero/*` | Rendered by us. The temple is a BhaktiNagari wallpaper | Go |
+| `public/hero/temple.webp`, `wall-light.webp` | Rendered by us. The temple is a BhaktiNagari wallpaper | Go with the inner pages in Phase 5. The pictures of the old 3D hero are deleted |
 | Share pictures at `/share/*` | Drawn in code | E19 is ready on this branch, same addresses |
 
 ## Fonts for painted objects
@@ -74,3 +74,9 @@ All under the SIL Open Font License, from Google Fonts, cut down to the letters 
 | `board-share.ttf` | Baloo 2 as a plain file, for the share pictures |
 | `shop-words` | Yatra One, only the words painted on the drawn shops |
 | `anek-narrow` | Anek Latin, narrow cut, for the hero headline |
+
+## Code from others
+
+| What | Licence | Used for |
+|---|---|---|
+| GSAP 3.15 with ScrollTrigger | GSAP standard licence, free for commercial use | M5 and M7 only |

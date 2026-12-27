@@ -53,9 +53,13 @@ Rozha One and Yatra One were tried with real shop names and dropped. Baloo 2 is 
 | M1 | A letter is painted | The new part wipes on left to right in 140 ms, its shade 60 ms later. A new letter replaces the stroke still running, so typing never queues |
 | M2 | Board becomes website | 1150 ms in the four steps of the brief. Runs once for a visitor's own name, after 900 ms without typing or when he picks a trade. After that only the last step |
 | M3 | Website, App, CRM | The marker slides in 320 ms; name and frame stay still |
-| M4 | Shutter opens | The door moves up behind the board in 480 ms, or as far as the page is scrolled |
-| M7 | Logo parts lock | Three folded parts slide in and lie flat, 900 ms. Used once, never as a loop |
-| M8 | Evening | Night and tube light fade in over the lane. Opacity only |
+| M4 | Shutter opens | When the shutter first reaches the middle of the screen, or when a shut one is tapped. One pull of 480 ms that goes a little too high and settles. In the row, one after the other, 140 ms apart |
+| M5 | Counter to screen | GSAP, tied to the scroll bar on wide screens: the old thing slides under the phone, its content comes up as rows, and it runs backwards too. On a phone the same happens once when a card is swiped into view, with CSS |
+| M6 | Rate board | 200 ms. A stroke of paint is drawn under the row and one line opens. Pointer, tap or keyboard |
+| M7 | Logo parts lock | GSAP, tied to the scroll bar: one part for every two steps. The last one pushes the other two a little, then all three lie still |
+| M8 | Evening | Once, when the lane is in view: the sky darkens in 300 ms, then the light on the board comes up in two steps, 700 ms in all. Opacity only, no flashing |
+
+GSAP and ScrollTrigger (`src/lib/scroll-motion.ts`) load only when one of the two scenes is about one screen away. Everything is sent to the browser in its finished state, so nothing is lost without a script.
 
 - Things that arrive use `cubic-bezier(0.22, 1, 0.36, 1)`; things that move use `cubic-bezier(0.65, 0, 0.35, 1)`.
 - Only `transform` and `opacity` move. `clip-path` is for M1 and M6.
@@ -78,13 +82,34 @@ The typed name stays in the browser. It is not stored, not in our addresses, and
 
 ## The hero
 
-One component, `MarketHero.tsx`, on the private page `/lab/hero`.
+One component, `MarketHero.tsx`.
 
 - **Wide screens:** headline across the page, a dark strip with every control in one row, then the market lane. The visitor's board hangs on the middle shop and folds into the phone beside it.
 - **Phones:** the visitor's board is the roof of the page and stays at the top while he types. The field comes straight after the headline. When he scrolls on, a second copy waits in the shop doorway and folds into the phone in front of him.
 - The board keeps the marigold paint of version C in both places, so it is one object.
 
 Versions A and B were removed after the choice. They are in the git history, commit `ab8968a`.
+
+## The homepage
+
+`src/app/page.tsx`, `src/components/home/`, `src/styles/home.css`. Nine scenes, one day. The ground moves from cool (`#e3edf1`) through white and a trace of warm (`#fffdf8`, `#fdf8ee`, `#fbf1df`) to ink.
+
+| Scene | Composition | The one object |
+|---|---|---|
+| 1 Signboard | Headline across, control strip, lane | The visitor's board |
+| 2 Shutters | Three shops of different width and height on one pavement | Shutters |
+| 3 Counter | Text passes on the left, one phone stands still on the right, a counter from edge to edge | The old thing that becomes a screen |
+| 4 Rate board | Board on the left, over the edge of the only teal ground; text on the right | Rate board |
+| 5 Own apps | A small phone on the left, a large editor that leaves the page on the right | Real screens |
+| 6 Steps | The logo stands still on the left, the list passes | Three folded parts |
+| 7 Keys | Text on the left, portrait on the right | Key ring |
+| 8 Questions | Two columns of lines | None |
+| 9 Evening | Words, then the dark lane across the page | The lit board |
+
+- The phone has its own forms: scenes 2 and 3 are swiped with the next one in sight, the logo of scene 6 stays in a thin strip under the header.
+- `src/components/market/visitor.ts` carries the typed name from the first scene to the last. It lives in memory only.
+- The phone bar goes away only while one of our own WhatsApp buttons is in view (`data-cta` sits on the button, not on the section).
+- The tablet and laptop frames wait for the service pages in Phase 5. One phone that stays in its place explains the change better than four different devices.
 
 ## Parts
 
@@ -93,9 +118,9 @@ Versions A and B were removed after the choice. They are in the git history, com
 | E1 header, slim after the hero | `SiteHead.tsx` | On a phone it hides behind the board until the hero has passed |
 | E2 phone bar | `ActionBar.tsx` | Appears after the hero, never over the cookie notice |
 | E3 to E7 field, chips, button, switch, bubble | `controls.tsx`, `market.css` | At least 44 px high. Every state is on the kit page |
-| E8 work card | `WorkCard.tsx` | A shop with a shutter. Open without a script. "Example" on our own demos; a real client gets a real capture |
+| E8 work card | `WorkCard.tsx` | A shop with a shutter that opens once. Open without a script. "Example" on our own demos; a real client gets a real capture |
 | E9 product stage | `ProductStage.tsx` | The old object on the counter, the screen it becomes beside it. On a phone the old object lies on the shelf below |
-| E10 rate board | `RateBoard.tsx` | Lists what decides the cost. No price until the owner gives one |
+| E10 rate board | `RateBoard.tsx` | Lists what decides the cost. The whole row can be tapped. No price until the owner gives one |
 | E11 steps, E13 questions | `StepList.tsx`, `FaqRow.tsx` | Lines and space, no cards |
 | E12 founder card | `FounderCard.tsx` | Shows marked spaces until the owner sends a name, a line and a photo. Not to be published like that |
 | E14 message builder | `MessageBuilder.tsx` | Three choices write one WhatsApp message |
@@ -106,32 +131,32 @@ Versions A and B were removed after the choice. They are in the git history, com
 
 The controls inside the example screens (veg only, class, bag, book a table) are plain form controls and CSS. They work without a script.
 
-## Scores after Phase 3
+## Scores after Phase 4, the homepage
 
 | Part | Score | Why |
 |---|---|---|
-| Idea | 9 | One lane from the first screen to the footer, and every object is one a shop owner knows |
-| Typography | 9 | Three clear voices: narrow headline, calm text, painted board |
-| Composition | 8 | Each part has its own shape. How they follow each other is Phase 4's work |
-| Drawing | 8 | One hand in all scenes and objects. The calculator and the keypad phone are the simplest |
-| Image craft | 8 | Real photos in every screen, sharp and small. The clinic photo is still the plainest |
-| Motion | 8 | Fold, shutter and evening light read clearly. Not yet tried on a real, slow phone |
-| Phone experience | 9 | The board stays in sight while typing, and the fold now happens in view |
-| Speed | 9 | Headline after 1.2 s on a slow 4G profile, 454 KB in all |
-| Clarity of offer | 8 | Four objects, four products. Price and proof still wait for the owner |
+| Idea | 9 | The day runs from the open lane to the visitor's own lit board, and it carries his name |
+| Typography | 9 | One heading size for all scenes, the narrow cut only in the hero, painted letters only on painted things |
+| Composition | 9 | No two neighbours share a form, and only one ground is teal |
+| Drawing | 8 | One hand throughout. The keypad phone is still the simplest object |
+| Image craft | 8 | Real photos and a sharper editor picture. Founder and BhaktiNagari are still marked spaces |
+| Motion | 9 | Each movement explains something. The two scroll scenes also run backwards |
+| Phone experience | 8 | Swiped cards, a thin strip for the logo, whole rows to tap. Still 12 screens long |
+| Speed | 9 | Headline after 1.5 to 1.9 s on a slow 4G profile, no frame over 50 ms on a wide screen |
+| Clarity of offer | 8 | Four products with what they replace, cost and time in one scene. Price and client proof still wait for the owner |
 
-### Measured, `/lab/hero`, production build, 390 x 844, 1.6 Mbps, processor slowed four times
+### Measured, homepage, production build, 390 x 844, 1.6 Mbps, processor slowed four times
 
 | | Now | Limit |
 |---|---|---|
-| Main content visible (LCP) | 1.2 s | 2.5 s |
+| Main content visible (LCP) | 1.5 to 1.9 s | 2.5 s |
 | Layout shift | 0.01 | 0.1 |
-| First load | 454 KB | 1.2 MB |
-| JavaScript | 180 KB | 180 KB |
-| Page with all its drawings | 49 KB | 120 KB for drawings |
-| Largest preview picture | 40 KB | 40 KB |
+| First load | 554 KB | 1.2 MB |
+| JavaScript | 177 KB | 180 KB |
+| Page with all its drawings | 76 KB, of which the drawings are 14 KB | 120 KB for drawings |
+| Length at 1440 x 900 | 8.99 screens with the footer (15.6 before) | 9 |
 
-JavaScript is exactly at the limit. Phase 4 must not add a library to the first load.
+GSAP adds about 46 KB later, near the counter.
 
 ## Later
 

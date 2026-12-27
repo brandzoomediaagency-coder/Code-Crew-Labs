@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
+import { OldFrame } from "@/components/OldFrame";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -27,8 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" className={`${anek.variable} ${anekHindi.variable}`}>
       <body>
         {children}
-        <Footer />
-        <MobileBar />
+        <OldFrame>
+          <Footer />
+          <MobileBar />
+        </OldFrame>
         <Analytics />
       </body>
     </html>

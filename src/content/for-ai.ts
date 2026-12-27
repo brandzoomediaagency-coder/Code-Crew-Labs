@@ -1,13 +1,17 @@
 import { delhiPages } from "./delhi-pages";
+import { exampleWork, founderText } from "./elements";
 import { faqs } from "./faqs";
 import { home } from "./home";
+import { copy, tradeInfo } from "./market";
 import { about, contact, policyNav, work } from "./pages";
 import { steps } from "./process";
 import { products } from "./products";
 import { projects } from "./projects";
+import { rateBoard } from "./rate-board";
 import { servicePages } from "./service-pages";
 import { services } from "./services";
 import { phoneText, site } from "./site";
+import { stages } from "./stages";
 import { tradePages, tradePath } from "./trade-pages";
 
 /**
@@ -60,28 +64,45 @@ ${[link("/index.md", "Homepage as Markdown"), link("/about", about.title, about.
 ${policyNav.map(([path, name]) => link(path, name)).join("\n")}
 `;
 
-/** The homepage as Markdown, for tools that ask for it. */
-export const homeMarkdown = `# ${home.hero.h1}
+/** The homepage as Markdown, for tools that ask for it. Same order and same words as the page. */
+export const homeMarkdown = `# ${copy.h1.join(" ")}
 
-${home.hero.text}
+${copy.lead}
 
 ${summary}
 
-## ${home.services}
+## ${projects.length ? home.work.clients : home.work.h2}
 
-${services.map((s) => `### ${s.name}\n\n${s.line} For: ${s.who}.\n\n${list(s.get)}`).join("\n\n")}
+${projects.length ? projects.map((p) => `- [${p.name}](${p.url}): ${p.problem}`).join("\n") : exampleWork.map((w) => `- [${tradeInfo[w.trade].name}](${site.url}${w.href}): ${w.need}.`).join("\n")}
 
-## Our own apps
+## ${home.build.h2}
+
+${stages.map((st) => {
+  const s = services.find((x) => x.id === st.id)!;
+  return `### [${s.name}](${site.url}${st.href})\n\n${s.line}\n\n${home.build.today}: ${st.today}. ${home.build.then}: ${st.then}.\n\n${list(s.get)}`;
+}).join("\n\n")}
+
+## ${home.cost.h2}
+
+${home.cost.text} ${home.cost.time}
+
+${rateBoard.title}:
+
+${rateBoard.rows.map((r) => `- **${r.item}.** ${r.note}.`).join("\n")}
+
+## ${home.apps.h2}
+
+${home.apps.text}
 
 ${products.map((p) => `### [${p.name}](${site.url}/products/${p.slug})\n\n${p.description}`).join("\n\n")}
 
 ## ${home.process}
 
-${steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.we} Your part: ${s.you}`).join("\n")}
+${steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.we} From you: ${s.you}`).join("\n")}
 
-## ${home.growth.h2}
+## ${founderText.own}
 
-${home.growth.points.map(([name, text]) => `- **${name}.** ${text}`).join("\n")}
+${site.location}. Registered micro enterprise (Udyam): ${site.udyam}.
 
 ## ${home.questions}
 

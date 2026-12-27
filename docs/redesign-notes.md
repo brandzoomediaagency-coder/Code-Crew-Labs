@@ -112,3 +112,31 @@ Three hero versions on private routes `/lab/hero/a`, `/b` and `/c`. The rules, t
 - The share pictures already use the new board on this branch, at the same addresses. Social networks may show the old picture for some days after going live.
 
 **Waiting for the owner:** the yes for Phase 4, and the open answers from section 1: client sites with permission, price or no price, delivery time, reply time, founder name, line and photo, BhaktiNagari screens.
+
+## Phase 4, 27 December 2026
+
+The homepage is on the branch: `src/app/page.tsx`, nine scenes. `DESIGN.md` has the scenes, the movements, the scores and the measurements. Title, description, address, structured data, sitemap and robots file are the same as on the live site.
+
+**The weakest point of each scene, and what was done**
+
+| Scene | Weakest point when first seen | Now |
+|---|---|---|
+| 2 | The shop's name stood on the board and again below it; on a phone the same restaurant followed the hero | The kind of business stands below, and the coaching centre comes first |
+| 3 | Things and phones lay in one heap, and text ran under the counter | One phone in one place, closed until the old thing slides under it |
+| 4 | Empty lines were kept free on the board; only half a row could be tapped | One short line that moves into place, and the whole row works |
+| 5 | The editor was too small to read on a phone | Cropped to the transcript, the clip larger |
+| 6 | The heading took a third of a phone screen while it stayed in place | A strip of 108 px |
+| 7 | The photo space filled a whole tablet | Two columns from 700 px |
+| 9 | Light controls outshone the lit board | Dark controls. Only the board, the chosen answers and the button are bright |
+
+**Removed:** the old homepage parts, the 3D hero with its three packages, and their styles and pictures.
+
+**Checked on the production build:** 28 visitor checks (counter forwards and backwards, swipe, tap on a shut shutter, rate board by keyboard, clip plays once, logo locks, name and light in the last scene, links to every scene, reduced motion, no script), 24 checks of the hero and the kit, no sideways scrolling from 320 to 2560 px, automatic accessibility check without problems at 390, 768 and 1440 px, all 20 pages and 22 inner links. The typed name is in no request.
+
+**Not checked yet:** a real phone, a real screen reader, Safari.
+
+**For Phase 5**
+
+- Inner pages still wear the old header, footer and closing scene. `OldFrame.tsx` keeps the old footer off the homepage and goes away with them.
+- Tablet and laptop frames, `ClosedShop` for the 404 page, `/hi`.
+- Before going live: set the homepage's date in `src/lib/routes.ts`, and no marked space may be left (founder's name, line and photo, BhaktiNagari screen).

@@ -23,9 +23,7 @@
 
 /* ---------- D5 evening ---------- */
 .night-lane { isolation: isolate; }
-.night-lane .night, .night-lane .lit { mix-blend-mode: multiply; }
-.night-lane .night { opacity: 0; }
-[data-dark] .night-lane .night { opacity: 1; }
+.night-lane .lit { mix-blend-mode: multiply; }
 
 /* ---------- shared ---------- */
 /* `data-state` shows a state on the kit page that otherwise needs a finger, a mouse or a slow network. */
@@ -99,7 +97,8 @@ body:has(:is(input:not([type="radio"], [type="checkbox"]), textarea, select):foc
 .work-door { position: relative; container-type: inline-size; } .work-door .roller { height: 268px; }
 .work-step { position: absolute; inset: auto -8px 0; height: 12px; background: linear-gradient(#c7d3ce 7px, #9fb0a9 0); }
 .work h3 { font-size: 27px; line-height: 1.12; } .work-words p { margin: 4px 0 6px; max-width: 30em; }
-.work[data-on] .roller-door { transform: translateY(calc(-100% + 13px)); transition-delay: 0.2s; }
+.work[data-on] .roller-door { transform: translateY(calc(-100% + 13px)); transition: none; animation: roll-up 0.48s backwards; }
+@keyframes roll-up { from { transform: none; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 84% { transform: translateY(calc(-100% + 4px)); animation-timing-function: ease-out; } }
 .site-wide { position: relative; height: 100%; background: #fff; font-size: 13px; line-height: 1.35; }
 .site-photo { position: absolute; inset: 0; } .site-photo img { width: 100%; height: 100%; object-fit: cover; }
 .site-words { position: absolute; left: 0; top: 0; bottom: 34px; display: flex; flex-direction: column; justify-content: center; gap: 0.6em; width: 47%; padding: 0 1.3em; background: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%); padding-right: 2.8em; }
@@ -151,6 +150,26 @@ body:has(:is(input:not([type="radio"], [type="checkbox"]), textarea, select):foc
 .rate tbody tr { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='5' preserveAspectRatio='none' viewBox='0 0 600 5'%3E%3Cpath fill='none' stroke='%23ffb31a' stroke-width='2' d='M8 2.600q90-1.500 190 .3t210-.6 184 .7'/%3E%3C/svg%3E") 0 0 / 100% 5px no-repeat; }
 .rate th[scope="row"], .rate td { padding: 14px 20px 13px; text-align: left; vertical-align: baseline; line-height: 1.3; }
 .rate th[scope="row"] { width: 42%; font-family: var(--board-latin), var(--board-hindi), sans-serif; font-size: clamp(18px, 1.65vw, 22px); font-weight: 700; } .rate td { font-size: 17px; color: #e4eeea; } .rate td + td { text-align: right; font-weight: 700; white-space: nowrap; }
+/* M6. A stroke of paint under the row, and what to tell us. Wide screens keep the room for it, so nothing moves under the pointer. */
+.rate tbody tr { position: relative; }
+.rate tbody tr::after { content: ""; position: absolute; inset: auto 12px -5px; height: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 9' preserveAspectRatio='none'%3E%3Cpath fill='%23ffb31a' d='M2 4.500Q40 1 150 2.200t210-.5 236 1.200l-3 3.600q-90 1.400-228 .9T140 8 2 7z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path 0.2s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
+.rate button { display: block; width: 100%; min-height: 44px; margin: -11px 0; padding: 11px 0; text-align: left; font: inherit; cursor: pointer; }
+/* The whole row can be tapped. On a phone a painted plus says so. */
+.rate button::before { content: ""; position: absolute; inset: 0; }
+@media (max-width: 899px) and (scripting: enabled) {
+  .rate td { padding-right: 34px !important; } .rate button::after { content: ""; position: absolute; top: 20px; right: 13px; width: 13px; height: 13px; background: linear-gradient(#ffb31a, #ffb31a) 50% / 100% 3px no-repeat, linear-gradient(#ffb31a, #ffb31a) 50% / 3px 100% no-repeat; }
+  .rate tr[data-open] button::after { background-size: 100% 3px, 3px 0; }
+}
+.rate button:focus-visible { outline: 3px solid #ffb31a; outline-offset: 4px; border-radius: 4px; }
+.rate-note { display: block; } .rate-tell { display: none; margin-top: 3px; color: #ffcf73; }
+.rate tr[data-open] .rate-tell { display: block; } .rate tr[data-open]::after { clip-path: inset(0); }
+@media (min-width: 900px) {
+  .rate tbody :is(th[scope="row"], td) { padding-block: 9px 8px; vertical-align: middle; }
+  .rate-tell { display: block; margin-top: 0; opacity: 0; transition: opacity 0.2s ease-out; } .rate-note { transform: translateY(0.65em); transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .rate tr:is([data-open], :focus-within) .rate-tell { opacity: 1; } .rate tr:is([data-open], :focus-within) .rate-note { transform: none; } .rate tr:focus-within::after { clip-path: inset(0); }
+}
+@media (min-width: 900px) and (hover: hover) { .rate tr:hover .rate-tell { opacity: 1; } .rate tr:hover .rate-note { transform: none; } .rate tr:hover::after { clip-path: inset(0); } }
+@media (scripting: none) { .rate-tell { display: block; opacity: 1; } .rate-note { transform: none; } }
 .rate-nail { position: absolute; top: -13px; left: 22%; width: 7px; height: 19px; background: linear-gradient(90deg, #c3ced2 60%, #8d9da5 0); } .rate-nail + .rate-nail { left: auto; right: 22%; }
 
 /* ---------- E11 steps ---------- */
@@ -163,7 +182,7 @@ body:has(:is(input:not([type="radio"], [type="checkbox"]), textarea, select):foc
 .founder { position: relative; display: grid; gap: 0 48px; }
 .founder-photo { position: relative; aspect-ratio: 4 / 4.6; overflow: hidden; background: var(--mist); } .founder-photo img { object-fit: cover; }
 [data-missing] { outline: 2.5px dashed #c8321f; outline-offset: -2.5px; } .founder-photo[data-missing] p { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 20px 90px; text-align: center; font-weight: 600; } .founder-words [data-missing] { padding: 4px 10px; justify-self: start; }
-.founder-keys { position: relative; z-index: 2; width: min(300px, 74%); margin: -128px 0 0 auto; } .founder-words { display: grid; align-content: end; justify-items: start; gap: 10px; margin-top: 12px; } .founder-words h3 { font-size: 31px; } .founder-words .btn { margin-top: 8px; }
+.founder-keys { position: relative; z-index: 2; width: min(300px, 74%); margin: -128px 0 0 auto; } .founder-words { display: grid; align-content: end; justify-items: start; gap: 10px; margin-top: 12px; } .founder-words h3 { font-size: 31px; } .founder-words [data-cta] { margin-top: 8px; }
 
 /* ---------- E13 question ---------- */
 .faq-row { border-top: 2px solid #dbe6e2; } .faq-row:last-of-type { border-bottom: 2px solid #dbe6e2; }

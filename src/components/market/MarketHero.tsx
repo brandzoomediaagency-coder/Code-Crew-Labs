@@ -8,6 +8,7 @@ import { Board } from "./Board";
 import { Head } from "./frames";
 import { Icon } from "./Icon";
 import { saveBoard } from "./save-board";
+import { tellVisitor } from "./visitor";
 import { Bubble, NameField, TradeChips, ViewSwitch } from "./controls";
 
 const PAUSE = 900;
@@ -39,6 +40,8 @@ export function MarketHero({ header, back, front, shops, previews }: Props) {
 
   const name = typed.replace(/\s+/g, " ").trim();
   const shown = name || tradeInfo[trade].example;
+
+  useEffect(() => tellVisitor(name, trade), [name, trade]);
 
   /** Ends any movement at once. */
   const stop = useCallback(() => {

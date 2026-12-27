@@ -17,11 +17,11 @@ export const work = {
   link: "Open the example",
 } as const;
 
-/** The two example shops shown until real client sites may be named. */
+/** The example shops shown until real client sites may be named. */
 export const exampleWork = [
-  { trade: "restaurant", need: "A menu that opens on any phone, and table requests on WhatsApp", href: "/websites-for/restaurants" },
-  { trade: "clinic", need: "Sitting hours that are always right, and visit requests without phone calls", href: "/websites-for/clinics" },
   { trade: "coaching", need: "A batch table parents can read, and demo class requests", href: "/websites-for/coaching-centres" },
+  { trade: "clinic", need: "Sitting hours that are always right, and visit requests without phone calls", href: "/websites-for/clinics" },
+  { trade: "restaurant", need: "A menu that opens on any phone, and table requests on WhatsApp", href: "/websites-for/restaurants" },
 ] as const;
 
 /** Owner's details. Empty until the owner sends them, and then the card shows a marked space. Never guess these. */

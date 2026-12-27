@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { NAME_MAX, trades, tradeInfo, viewName, views, type Trade, type View } from "@/content/market";
 import { Icon, type IconName } from "./Icon";
 
@@ -73,16 +73,17 @@ export function ViewSwitch({ value, onPick, name, className = "", disabled = fal
   );
 }
 
-/** Adds `data-on` the first time it is well in view. The shutter (M4) and the folded logo (M7) wait for it. */
+/** M4. Adds `data-on` when the shutter first reaches the middle of the screen, or when a shut one is tapped. That first tap only opens it. */
 export function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.35 });
-    io.observe(el);
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { rootMargin: "0px 0px -25% 0px", threshold: 0.5 });
+    io.observe(el.querySelector(".work-door") ?? el);
     return () => io.disconnect();
   }, []);
-  return <div ref={ref} className={className} data-on={on ? "" : undefined}>{children}</div>;
+  const tap = (e: MouseEvent) => { if (!on && (e.target as Element).closest(".work-door")) { e.preventDefault(); setOn(true); } };
+  return <div ref={ref} className={className} data-on={on ? "" : undefined} onClickCapture={tap}>{children}</div>;
 }

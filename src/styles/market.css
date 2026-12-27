@@ -1,5 +1,4 @@
 .lab { background: #fff; color: #0b1b2a; }
-body:has(.lab) > .footer, body:has(.lab) > .mobile-bar { display: none; }
 .draw { display: block; width: 100%; height: auto; }
 .word-hindi { font-family: var(--font-words), sans-serif; }
 .word { font-family: var(--font-anek), sans-serif; font-weight: 700; font-stretch: 100%; }

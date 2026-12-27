@@ -1,35 +1,31 @@
-/** Homepage text that is not a list of its own. A Hindi version needs a second copy of the files in this folder. */
+/** Homepage headings and short texts. The lists come from their own files. `/llms.txt` and the Markdown homepage use the same words. */
 export const home = {
-  hero: {
-    h1: "Websites and apps that grow with your business.",
-    text: "Business websites, online stores, Android apps and CRMs. Built in New Delhi, and you own the code.",
-    second: "See our apps",
+  work: {
+    h2: "Examples we built to show you",
+    text: "Go in and try the website of each shop. The names, photos and prices inside are samples.",
+    /** Used once a client has agreed in writing. */
+    clients: "Client websites you can open",
+    clientsText: "Each one is live. Open it on your own phone.",
+    all: "See all our work",
   },
-  bhaktiIntro: {
-    h2: "We build our own apps too. You are looking into one.",
-    text: "Our Android app for daily prayer, in Hindi and English. The sunrise behind these words is one of its wallpapers.",
+  build: { h2: "What we build, and what it replaces", today: "Today", then: "On the screen" },
+  cost: {
+    h2: "You know the cost before we start.",
+    text: "We talk once, then write down what will be built, what will not, and the cost. Work starts only after you say yes.",
+    time: "The same document has the timeline. It depends mostly on the number of screens and on how soon your text and photos are ready.",
   },
-  bhakti: {
-    h3: "One app for the whole day of prayer.",
-    text: "Panchang and rashifal are worked out on the phone itself, so they need no internet. Diary pages are encrypted before they are saved.",
+  apps: {
+    h2: "We build our own apps too.",
+    text: "Both are still in development.",
+    bhakti: { line: "A daily prayer app for Android, in Hindi and English.", link: "See BhaktiNagari", missing: "Real screens of BhaktiNagari go here" },
+    clip: { line: "Cross out words in the transcript, and the video is cut to match.", link: "See ClipGenius AI", editor: "The ClipGenius AI editor: the transcript of a video on the left with some words crossed out, the vertical clip in the middle, and the timeline below", video: "A short vertical clip about the three hearts of an octopus, with captions, made with ClipGenius AI" },
   },
-  clip: {
-    h3: "ClipGenius AI cuts long videos into short ones.",
-    text: "Cross out words in the transcript and the video is cut to match. It adds the captions, and it runs on your own computer.",
-    status: "In development. The clip on the phone was made with it.",
-  },
-  services: "Five things we build, and what each one does for you.",
   process: "How your project comes together.",
-  growth: {
-    h2: "Start with one page. Add the rest when you need it.",
-    points: [
-      ["It is yours", "You own the code and the domain. Nothing is locked to us."],
-      ["Any developer can take it over", "We use widely known tools, not a private system."],
-      ["It grows without a restart", "Add pages, products and users later. The base stays the same."],
-    ],
-  },
-  enquiry: "Three taps, and your message is ready to send.",
   questions: "Questions people ask first.",
+  evening: {
+    ready: "is ready to go online.",
+    h2: "Three taps, and your message is ready to send.",
+  },
 } as const;
 
 export const closing = {

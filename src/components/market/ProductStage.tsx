@@ -9,7 +9,7 @@ import { Box, paint, SHADE } from "./ink";
 import { KeypadPhone, PackedParcel, Register, Spike, VisitingCard } from "./objects";
 import { CrmWide, Preview, StoreWide } from "./Preview";
 
-const things: Record<Stage["object"], { w: number; x: number; draw: (says: Stage["says"]) => ReactNode }> = {
+export const things: Record<Stage["object"], { w: number; x: number; draw: (says: Stage["says"]) => ReactNode }> = {
   card: { w: 230, x: 24, draw: ([name, line] = ["", ""]) => <VisitingCard name={name} line={line} /> },
   parcel: { w: 250, x: 24, draw: () => <PackedParcel /> },
   keypad: { w: 140, x: 28, draw: (says) => <KeypadPhone lines={says} /> },

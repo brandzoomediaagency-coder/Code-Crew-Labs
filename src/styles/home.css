@@ -1,0 +1,137 @@
+/* The homepage, scene by scene. One day in the market: the ground moves from cool morning to warm evening. Phone first. */
+.home h2 { font-size: clamp(34px, 4.5vw, 66px); line-height: 1; font-stretch: 100%; letter-spacing: -0.022em; }
+.home h3 { font-size: clamp(25px, 2.1vw, 31px); line-height: 1.12; }
+.home section[id] { scroll-margin-top: 54px; }
+
+/* ---------- 2. the street ---------- */
+.street { padding: 56px 0 44px; overflow-x: clip; background: linear-gradient(#e3edf1, #f3f8f9); }
+.street-head { display: grid; gap: 12px; } .street-head p { max-width: 30em; } .street-head .go { margin-top: 2px; }
+.street-row { position: relative; display: flex; gap: 22px; margin-top: 14px; padding: 12px 20px 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; background: linear-gradient(#b4c2bc 5px, #cfd8d4 0) 0 412px / 100% 34px no-repeat; }
+.street .work { flex: none; width: min(84vw, 460px); scroll-snap-align: start; gap: 34px; }
+.street .work-door { display: block; } .street .work-door .roller { height: 318px; }
+
+@media (min-width: 900px) {
+  .street { padding: 62px 0 46px; }
+  .street-head { grid-template-columns: 7fr 4fr; justify-content: space-between; align-items: end; }
+  .street-row { display: grid; grid-template-columns: 5.2fr 3.5fr 4.3fr; grid-template-rows: auto auto; gap: 0 26px; width: 100%; max-width: 1280px; margin: 14px auto 0; padding: 12px 20px 0; overflow: visible; background: none; }
+  .street-row::before { content: ""; grid-area: 1 / 1 / 2 / 4; align-self: end; height: 40px; margin: 0 calc(50% - 50vw) -26px; background: linear-gradient(#b4c2bc 5px, #cfd8d4 0); }
+  .street .work { grid-row: 1 / 3; grid-template-rows: subgrid; width: auto; gap: 0; }
+  .street .work:nth-child(1) { grid-column: 1; } .street .work:nth-child(2) { grid-column: 2; } .street .work:nth-child(3) { grid-column: 3; }
+  .street .work-shop { align-self: end; } .street .work-words { padding-top: 48px; }
+  .street .work:nth-child(2) .roller-door { animation-delay: 0.14s; } .street .work:nth-child(3) .roller-door { animation-delay: 0.28s; }
+  .street .work:nth-child(1) .roller { height: 326px; } .street .work:nth-child(2) .roller { height: 232px; } .street .work:nth-child(3) .roller { height: 276px; }
+}
+
+/* ---------- 3. the counter ---------- */
+.ct { padding: 56px 0 0; background: #fff; overflow-x: clip; }
+.ct-row { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding: 0 20px 44px; margin-top: 22px; scrollbar-width: none; }
+.ct-item { flex: none; width: min(80vw, 330px); scroll-snap-align: start; }
+.ct-stage { --pw: 178px; position: relative; height: 448px; }
+.ct-stage .phone-stand { position: absolute; right: 10px; bottom: 74px; }
+.ct-thing { position: absolute; left: 0; bottom: 65px; z-index: 1; } .ct-thing svg { width: calc(var(--w) * 0.55px); }
+/* Before the thing has gone under it, the phone is a closed shop. */
+.ct .phone-screen { background: repeating-linear-gradient(#d3ded9 0 5px, #c3d0ca 5px 8px, #93a69e 8px 9px); } .ct .phone-screen > * { background-color: #fff; } .ct .phone-screen > .pv-app { background-color: #eef3f1; }
+.ct-row[data-swipe] .ct-thing { transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1); }
+.ct-row[data-swipe] .phone-screen > * { opacity: 0; transition: opacity 0.16s; }
+.ct-row[data-swipe] .phone-screen > * > * { opacity: 0; transform: translateY(12px); transition: opacity 0.2s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.ct-row[data-swipe] [data-on] .ct-thing { transform: translateX(52px); }
+.ct-row[data-swipe] [data-on] .phone-screen > * { opacity: 1; transition-delay: 0.36s; }
+.ct-row[data-swipe] [data-on] .phone-screen > * > * { opacity: 1; transform: none; transition-delay: calc(0.42s + var(--row, 0) * 0.06s); }
+.ct .phone-screen > * > :nth-child(2) { --row: 1; } .ct .phone-screen > * > :nth-child(3) { --row: 2; } .ct .phone-screen > * > :nth-child(4) { --row: 3; } .ct .phone-screen > * > :nth-child(n + 5) { --row: 4; }
+.ct-stage .mk-example { left: auto; right: 100%; margin: 0 -5px 0 0; padding: 5px 14px 5px 18px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%); }
+.ct-table { display: none; } .ct-table svg { display: block; width: 100%; height: 100%; }
+.ct-stage::before { content: ""; position: absolute; inset: auto 0 0; height: 76px; background: linear-gradient(#a56d3b 9px, #7d4d2a 0 15px, #3a2010 0 22px, #5b3519 0); }
+.ct-item:first-child .ct-stage::before { left: -20px; } .ct-item:last-child .ct-stage::before { right: -20px; }
+.ct-swap { position: absolute; inset: auto 12px 0 2px; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: 51px; color: #fff; font-size: 14px; line-height: 1.2; } .ct-swap dt { font-weight: 650; color: #ffcf73; }
+.ct-words { padding: 18px 26px 0 0; } .ct-words > p { margin-top: 4px; } .ct-words ul { display: grid; gap: 7px; margin: 14px 0 8px; } .ct-words li { display: flex; gap: 10px; line-height: 1.4; } .ct-words li svg { flex: none; margin-top: 3px; color: #00707b; }
+
+@media (min-width: 900px) {
+  .ct { position: relative; padding: 0; } .ct-head { position: absolute; inset: 88px 0 auto; z-index: 1; } .ct-head h2 { max-width: 8.6em; }
+  .ct-row { display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: repeat(4, auto); width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 20px; overflow: visible; }
+  .ct-item:first-child .ct-words { padding-top: 260px; }
+  .ct-item { display: contents; }
+  .ct-words { grid-column: 1; grid-row: calc(var(--i) + 1); display: grid; align-content: center; justify-items: start; padding: 0; } .ct-words > p { font-size: 19px; }
+  .ct-stage { height: 760px; } .ct-stage, .ct-table { grid-column: 2; }
+  .ct-stage { --pw: clamp(216px, 33svh, 312px); grid-row: calc(var(--i) + 1); z-index: 3; }
+  .ct-stage .phone-stand { right: 104px; bottom: 100px; pointer-events: auto; }
+  .ct-stage .mk-example { right: auto; left: 100%; margin: 0 0 0 -6px; padding: 5px 10px 5px 14px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%); }
+  .ct-thing { left: 10px; bottom: 90px; } .ct-thing svg { width: calc(var(--w) * 1.08px); }
+  .ct-swap { inset: auto 60px 0 10px; grid-template-columns: 1fr 1fr; gap: 40px; height: 72px; font-size: 17px; } .ct .ct-stage::before { left: -20px; right: -20px; height: 110px; }
+}
+/* With a script, all four stages lie on top of each other and stay in place; `data-now` says which one is seen. */
+@media (min-width: 900px) and (scripting: enabled) {
+  .ct-row { grid-template-rows: 27svh max(49svh, 390px) repeat(3, max(37svh, 320px)) 13svh; }
+  .ct-item .ct-words { grid-row: calc(var(--i) + 2); padding-top: 0 !important; }
+  .ct-item .ct-stage { position: sticky; top: 0; grid-row: 1 / -1; height: 100svh; pointer-events: none; visibility: hidden; } .ct .ct-stage::before { display: none; }
+  .ct-row[data-now="0"] .ct-item:nth-child(1) .ct-stage, .ct-row[data-now="1"] .ct-item:nth-child(2) .ct-stage, .ct-row[data-now="2"] .ct-item:nth-child(3) .ct-stage, .ct-row[data-now="3"] .ct-item:nth-child(4) .ct-stage { visibility: visible; }
+  .ct-table { position: sticky; top: 0; display: block; grid-column: 1 / -1; grid-row: 1 / -1; z-index: 2; height: 100svh; margin-inline: calc(50% - 50vw); pointer-events: none; } .ct-table svg { position: absolute; inset: auto 0 0; height: 110px; }
+}
+
+/* ---------- 4. the rate board ---------- */
+.cost { background: #00707b; color: #fff; --ring: #ffb31a; }
+.cost-in { display: grid; gap: 34px; padding-block: 60px 56px; } .cost-words { display: grid; gap: 14px; justify-items: start; } .cost-words p { max-width: 32em; font-size: 18px; line-height: 1.5; } .cost-words [data-cta] { margin-top: 8px; }
+@media (min-width: 900px) {
+  .cost-in { grid-template-columns: 7.6fr 4fr; gap: 72px; align-items: center; padding-block: 76px 0; }
+  .cost .rate { grid-area: 1 / 1; margin-bottom: -56px; } .cost-words { grid-area: 1 / 2; padding-bottom: 40px; }
+}
+
+/* ---------- 5. our own apps ---------- */
+.own { padding: 52px 0 40px; background: #fff; }
+.own-in { display: grid; gap: 34px 48px; } .own-head { display: grid; gap: 8px; align-content: start; } .own-head p { font-size: 19px; }
+.own-bhakti { display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: end; }
+.own-phone { position: relative; aspect-ratio: 9 / 19; border-radius: 18px; background: var(--mist); outline-offset: 0; } .own-phone p { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; font-size: 15px; line-height: 1.3; font-weight: 600; }
+.own-words p { margin: 4px 0 2px; max-width: 26em; }
+.own-pictures { position: relative; margin-bottom: 18px; padding: 0 0 34px; } .own-pictures img { width: 100%; height: auto; aspect-ratio: 1 / 0.92; object-fit: cover; object-position: 0 0; border-radius: 4px; box-shadow: 0 0 0 5px #0b1b2a, 14px 20px 0 5px #0b1b2a33; }
+.own-video { position: absolute; right: 14px; bottom: 0; width: 36%; height: auto; border-radius: 9px; background: #321917; box-shadow: 0 0 0 5px #0b1b2a, 9px 14px 0 5px #0b1b2a33; }
+@media (min-width: 600px) { .own-pictures img { aspect-ratio: 8 / 5; } .own-video { width: 24%; } }
+@media (min-width: 900px) {
+  .own { padding: 104px 0 48px; overflow-x: clip; } .own-video { right: 34px; }
+  .own-in { grid-template-columns: 4.7fr 7.3fr; } .own-head { grid-column: 1; grid-row: 1; }
+  .own-bhakti { grid-column: 1; grid-row: 2; } .own-clip { grid-column: 2; grid-row: 1 / 3; display: grid; grid-template-columns: 1fr; margin-right: calc((min(100vw, 1280px) - 100vw) / 2 - 20px); }
+}
+
+/* ---------- 6. how it goes ---------- */
+.how { --ground: #fffdf8; padding: 60px 0; background: var(--ground); }
+.how-in { display: grid; gap: 22px; }
+.how-mark { display: grid; grid-template-columns: 1fr 92px; align-items: center; gap: 12px; padding: 8px 0; background: var(--ground); } .how-mark h2 { font-size: clamp(26px, 6.9vw, 48px); }
+@media (min-height: 640px) { .how-mark { position: sticky; top: 54px; z-index: 3; } }
+.how .folded { --away: 0; } .how :is(.part, .part-fold, .part-shade) { transition: none; }
+@media (min-width: 900px) {
+  .how { padding: 40px 0 56px; }
+  .how-in { grid-template-columns: 5fr 6.4fr; gap: 80px; } .how-mark h2 { font-size: clamp(34px, 4.5vw, 66px); } .how-mark { top: 84px; align-self: start; grid-template-columns: 1fr; gap: 0; padding: 0; } .how-mark .folded { max-width: 430px; margin-top: 26px; }
+}
+
+/* ---------- 7. the keys ---------- */
+.keys { padding: 60px 0; background: #fdf8ee; }
+.founder h2 { margin-bottom: 10px; } .keys .founder-photo { aspect-ratio: 1 / 1.08; } .home .founder h3 { font-size: 27px; } .founder-words p > span { white-space: nowrap; }
+@media (min-width: 700px) {
+  .keys .founder { grid-template-columns: 6fr 5fr; gap: 0; } .keys .founder-photo { grid-area: 1 / 2; } .keys .founder-keys { grid-area: 1 / 2; align-self: end; justify-self: start; margin: 0 0 -58px -60px; width: 250px; } .keys .founder-words { grid-area: 1 / 1; margin: 0; padding: 0 40px 0 0; align-content: center; }
+}
+@media (min-width: 900px) { .keys { padding: 68px 0 96px; } .keys .founder-photo { aspect-ratio: 1 / 0.9; } .keys .founder-words { padding-right: 60px; } .keys .founder-keys { margin-left: -120px; width: 320px; } }
+
+/* ---------- 8. questions ---------- */
+.ask-us { padding: 60px 0; background: #fbf1df; } .ask-in { margin-top: 22px; }
+.ask-us .faq-row { border-color: #0b1b2a26; } .ask-in > * + * .faq-row:first-child { border-top: 0; }
+@media (min-width: 900px) { .ask-us { padding: 62px 0 64px; } .ask-in { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 34px; } .ask-in > * + * .faq-row:first-child { border-top: 2px solid #0b1b2a26; } }
+
+/* ---------- 9. evening ---------- */
+.dusk { position: relative; isolation: isolate; overflow: hidden; background: #0b1b2a; color: #fff; --ring: #ffb31a; }
+.dusk-in { position: relative; z-index: 2; padding-block: 60px 6px; } .dusk .builder { margin-top: 22px; }
+.dusk .chip span { background: #21394c; color: #fff; } .dusk .chip:hover span { background: #2f4b61; } .dusk .chip input:checked + span { background: #ffb31a; color: var(--ink); } .dusk .chip input:focus-visible + span { outline-color: #fff; }
+.dusk .builder-out { padding: 0; background: none; } .dusk .say { background: #cdeed2; color: var(--ink); }
+.dusk-own { display: grid; gap: 20px; } .dusk-own h2 { overflow-wrap: anywhere; } .dusk-own > div { display: grid; justify-items: start; gap: 16px; } .dusk-own .say::before { display: none; }
+.dusk .evening { background: none; }
+/* The road and the roofs go into the dark, so the drawing has no edge. */
+.dusk .evening::before { content: ""; position: absolute; inset: 0 0 -1px; z-index: 2; background: linear-gradient(#0b1b2a, #0b1b2a00 16% 80%, #0b1b2a); }
+/* M8. Two flat layers that only change their opacity: the last daylight behind the words, and the unlit lane over the light. */
+.dusk::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: linear-gradient(#34495c, #5f4443 44%, #0b1b2a00 60%); }
+.dusk .evening::after { content: ""; position: absolute; inset: 0; z-index: 1; opacity: 0; background: #0b1b2ad9; }
+.dusk[data-light="off"]::before { opacity: 1; } .dusk[data-light="off"] .evening::after { opacity: 1; }
+.dusk[data-light="on"]::before { transition: opacity 0.3s ease-out; } .dusk[data-light="on"] .evening::after { animation: light-up 0.4s 0.3s backwards; }
+@keyframes light-up { from { opacity: 1; animation-timing-function: ease-in-out; } 45%, 60% { opacity: 0.5; animation-timing-function: ease-in-out; } to { opacity: 0; } }
+@media (min-width: 900px) {
+  .dusk-in { padding-block: 62px 0; } .dusk .builder { grid-template-columns: 1.4fr 1fr; gap: 48px; margin-top: 24px; }
+  .dusk-own { grid-template-columns: 7fr 5fr; gap: 60px; align-items: end; padding-bottom: 20px; }
+  .dusk .evening { height: 25vw; margin-top: 10px; }
+}
+.home .end { padding-top: 0; } .home .end-in { padding-top: 14px; }

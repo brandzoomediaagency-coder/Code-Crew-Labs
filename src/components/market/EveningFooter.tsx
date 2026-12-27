@@ -7,18 +7,18 @@ import { phoneText, site } from "@/content/site";
 import type { Trade } from "@/content/market";
 import { CookieChoice } from "../Analytics";
 import { Board } from "./Board";
-import { NightLane } from "./scenes";
+import { NightBefore, NightBehind, NightShop } from "./scenes";
 
 /** D5 in the evening with the only lit board on it. */
 export function EveningLane({ name = evening.board, trade = "shop" }: { name?: string; trade?: Trade }) {
-  return <div className="evening"><div className="evening-in"><NightLane trade={trade} /><Board text={name} lit /></div></div>;
+  return <div className="evening"><div className="evening-in"><svg viewBox="0 0 1760 584" className="draw night-lane" aria-hidden="true"><NightBehind /><NightShop trade={trade} /><NightBefore /></svg><Board text={name} lit /></div></div>;
 }
 
-/** E15. The day ends: the lane is shut, one board is lit, and every way to reach us stands on the road below it. */
-export function EveningFooter({ name, trade }: { name?: string; trade?: Trade }) {
+/** E15. The day ends: the lane is shut, one board is lit, and every way to reach us stands on the road below it. The homepage draws the lane itself, in its closing scene. */
+export function EveningFooter({ lane = true }: { lane?: boolean }) {
   return (
     <footer className="end">
-      <EveningLane name={name} trade={trade} />
+      {lane && <EveningLane />}
       <div className="wrap end-in">
         <div>
           <Image src="/brand/ccl-logo-on-dark.svg" alt="Code Crew Labs" width={1017} height={160} unoptimized />
