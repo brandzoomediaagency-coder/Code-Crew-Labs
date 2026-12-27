@@ -26,13 +26,12 @@ export function settle(stage: HTMLElement, delay = 0): Animation[] {
  */
 export function fold(stage: HTMLElement): { finish: () => void; done: Promise<void> } | null {
   const face = stage.querySelector<HTMLElement>("[data-face]");
-  const crease = stage.querySelector<HTMLElement>("[data-crease]") ?? face;
   const phone = stage.querySelector<HTMLElement>("[data-phone]");
   const head = stage.querySelector<HTMLElement>("[data-head]");
-  if (!face || !crease || !phone || !head) return null;
+  if (!face || !phone || !head) return null;
 
   const box = stage.getBoundingClientRect();
-  const B = rectOf(crease, box);
+  const B = rectOf(face, box);
   const P = rectOf(phone, box);
   const H = rectOf(head, box);
   const paint = getComputedStyle(face);
@@ -96,6 +95,10 @@ export function fold(stage: HTMLElement): { finish: () => void; done: Promise<vo
     { transform: "perspective(1100px) rotateX(0deg)", opacity: 1, offset: at(520) },
     { transform: "perspective(1100px) rotateX(0deg)", opacity: 1, offset: 1 },
   ]);
+
+  // The falling half is in shade until it faces the light.
+  const shade = piece("#0b1b2a", F, { x: P.x, y: headBottom - 1, w: P.w, h: P.y + P.h - headBottom + 1 }, flap);
+  play(shade, [{ opacity: 0.55, offset: 0 }, { opacity: 0.55, easing: ARRIVE, offset: at(121) }, { opacity: 0, offset: at(520) }, { opacity: 0, offset: 1 }]);
 
   // The painted name travels on its own, so it stays readable from start to end.
   const T = B;

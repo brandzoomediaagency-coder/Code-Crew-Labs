@@ -1,7 +1,7 @@
 # Assets
 
 Every drawing, photo and screenshot for the redesign, with its source. IDs come from `docs/redesign-brief.md`.
-Updated: 27 December 2026, Phase 2.
+Updated: 27 December 2026, Phase 3.
 
 **Status**
 
@@ -15,17 +15,17 @@ Updated: 27 December 2026, Phase 2.
 
 | ID | Drawing | Status | Notes |
 |---|---|---|---|
-| D1 | Signboard | Draft | Three styles, live text: `Painted.tsx` and `.board` in `market.css`. One stays after Phase 2 |
-| D2 | Five shopfronts | Draft | `insides.tsx` and `scenes.tsx`. Polish in Phase 3 |
-| D3 | Rolling shutter | To make | Must stretch to any width |
-| D4 | Phone, laptop, tablet frames | Phone ready | Thin ink frame, sized from one number. Laptop and tablet to make |
-| D5 | Market lane, morning and evening | Morning drafted | `Lane` in `scenes.tsx`. Evening to make |
-| D6 | Rate board | To make | Rows depend on the price answer |
-| D7 | Counter objects | To make | Register, slips on a spike, visiting card, calculator, keypad phone, parcel |
-| D8 | Key ring | To make | Code, Domain, Accounts |
-| D9 | Hexagon parts | To make | The three logo shapes are ready in `src/content/mark.ts`. Folding is new. The logo itself is not redrawn |
-| D10 | Icon set, 25 icons | 16 drafted | `Icon.tsx`, 24 px grid |
-| D11 | Painted border and slat tiles | To make | Two places at most |
+| D1 | Signboard | Ready | `Board.tsx`. Marigold paint, live text, any width |
+| D2 | Five shopfronts | Ready | `insides.tsx` and `scenes.tsx` |
+| D3 | Rolling shutter | Ready | `RollingShutter` in `objects.tsx`, `.roller` in `kit.css`. Any width |
+| D4 | Phone, laptop, tablet frames | Ready | `frames.tsx`. Sized from one number |
+| D5 | Market lane, morning and evening | Ready | `scenes.tsx`, `EveningFooter.tsx` |
+| D6 | Rate board | Ready | `RateBoard.tsx`. Shows what decides the cost until there is a price |
+| D7 | Counter objects | Ready | Visiting card, keypad phone, parcel, register, slips on a spike, calculator, in `objects.tsx` |
+| D8 | Key ring | Ready | Code, Domain, Accounts |
+| D9 | Hexagon parts | Ready | `FoldedMark` in `objects.tsx`. Ends as the unchanged logo |
+| D10 | Icon set | Ready | 29 icons, `Icon.tsx`, 24 px grid |
+| D11 | Painted border and slat tiles | Ready | `.painted-strip`, `.slats`. Two places at most |
 
 ## Real photos and screenshots
 
@@ -45,7 +45,7 @@ Made on 26 December 2026 with Canva's image generator from the brief's prompts, 
 | ID | File | Status |
 |---|---|---|
 | G1 | `restaurant-thali` | Ready |
-| G2 | `restaurant-dish-1` to `-3` | Ready |
+| G2 | `restaurant-dish-1` to `-6` | Ready. 4 to 6 are cut from G1 |
 | G3 | `clinic-reception` | Ready |
 | G4 | `coaching-room` | Ready |
 | G5 | `flat-living-room` | Ready |
@@ -62,7 +62,7 @@ Made on 26 December 2026 with Canva's image generator from the brief's prompts, 
 | `public/clipgenius/clip.mp4`, `clip-poster.webp` | Made with ClipGenius AI | Stay, shorter |
 | `public/clipgenius/desk-wide.webp`, `desk-tall.webp` | Rendered by us around the real screens | Go |
 | `public/hero/*` | Rendered by us. The temple is a BhaktiNagari wallpaper | Go |
-| Share pictures at `/share/*` | Drawn in code | Replaced by E19 |
+| Share pictures at `/share/*` | Drawn in code | E19 is ready on this branch, same addresses |
 
 ## Fonts for painted objects
 
@@ -70,6 +70,7 @@ All under the SIL Open Font License, from Google Fonts, cut down to the letters 
 
 | Files | Face |
 |---|---|
-| `board-rozha-one-*`, `board-yatra-one-*`, `board-baloo-2-*` | Board lettering under test. Two of the three go after Phase 2 |
+| `board-baloo-2-*` | Board lettering, Latin and Hindi |
+| `board-share.ttf` | Baloo 2 as a plain file, for the share pictures |
 | `shop-words` | Yatra One, only the words painted on the drawn shops |
-| `anek-narrow` | Anek Latin, narrow cut, for the headline of version C |
+| `anek-narrow` | Anek Latin, narrow cut, for the hero headline |

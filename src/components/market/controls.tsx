@@ -1,0 +1,88 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { NAME_MAX, trades, tradeInfo, viewName, views, type Trade, type View } from "@/content/market";
+import { Icon, type IconName } from "./Icon";
+
+/* The controls of the redesign. Native inputs do the work, so arrow keys, screen readers and forms need no extra code. */
+
+export const tradeIcon: Record<Trade, IconName> = { restaurant: "table", clinic: "calendar", coaching: "book", property: "plan", shop: "cart" };
+
+type FieldProps = { id: string; label: string; value: string; placeholder: string; onType: (v: string) => void; onDone?: () => void; className?: string; error?: string; disabled?: boolean };
+
+/** E3. The name of the shop, in any script. The count shows when eight letters are left. */
+export function NameField({ id, label, value, placeholder, onType, onDone, className = "", error, disabled }: FieldProps) {
+  const left = NAME_MAX - value.length;
+  return (
+    <div className={className}>
+      <label htmlFor={id}>{label}</label>
+      <div className="mk-field">
+        <input
+          id={id}
+          type="text"
+          value={value}
+          maxLength={NAME_MAX}
+          autoComplete="off"
+          autoCapitalize="words"
+          spellCheck={false}
+          enterKeyHint="done"
+          placeholder={placeholder}
+          disabled={disabled}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-count ${id}-error` : `${id}-count`}
+          onChange={(e) => onType(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.currentTarget.blur(); onDone?.(); } }}
+        />
+        <span id={`${id}-count`} className="mk-count" data-near={left < 8 ? "" : undefined}>{left}<span className="sr-only"> letters left</span></span>
+      </div>
+      {error && <p id={`${id}-error`} className="field-help">{error}</p>}
+    </div>
+  );
+}
+
+/** E7. The exact message, before it is sent. */
+export function Bubble({ note, children, className = "" }: { note?: string; children: ReactNode; className?: string }) {
+  return <p className={`say ${className}`}>{note && <span className="sr-only">{note}: </span>}{children}</p>;
+}
+
+/** E4. One tap, or arrow keys. */
+export function TradeChips({ value, onPick, legend, name, className = "", disabled = false }: { value: Trade; onPick: (t: Trade) => void; legend: string; name: string; className?: string; disabled?: boolean }) {
+  return (
+    <fieldset className={`chips ${className}`} disabled={disabled}>
+      <legend>{legend}</legend>
+      <div>
+        {trades.map((t) => (
+          <label key={t} className="chip">
+            <input type="radio" name={name} value={t} checked={t === value} onChange={() => onPick(t)} />
+            <span><Icon name={tradeIcon[t]} size={20} />{tradeInfo[t].name}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** E6. The chosen part slides like a painted tab. */
+export function ViewSwitch({ value, onPick, name, className = "", disabled = false }: { value: View; onPick: (v: View) => void; name: string; className?: string; disabled?: boolean }) {
+  return (
+    <fieldset className={`switch ${className}`} disabled={disabled} style={{ "--at": views.indexOf(value) } as CSSProperties}>
+      <legend className="sr-only">Show it as</legend>
+      <i />
+      {views.map((v) => <label key={v}><input type="radio" name={name} value={v} checked={v === value} onChange={() => onPick(v)} /><span>{viewName[v]}</span></label>)}
+    </fieldset>
+  );
+}
+
+/** Adds `data-on` the first time it is well in view. The shutter (M4) and the folded logo (M7) wait for it. */
+export function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className={className} data-on={on ? "" : undefined}>{children}</div>;
+}

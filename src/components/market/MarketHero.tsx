@@ -2,25 +2,27 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { WhatsAppDraft } from "@/components/WhatsAppDraft";
-import { copy, heroMessage, NAME_MAX, tradeInfo, trades, viewName, views, type Trade, type View } from "@/content/market";
+import { copy, heroMessage, tradeInfo, viewName, type Trade, type View } from "@/content/market";
 import { fold, settle, wantsStill } from "./fold";
-import { Icon, type IconName } from "./Icon";
-import { Painted, type Fit } from "./Painted";
-import { Preview } from "./Preview";
+import { Board } from "./Board";
+import { Head } from "./frames";
+import { Icon } from "./Icon";
 import { saveBoard } from "./save-board";
+import { Bubble, NameField, TradeChips, ViewSwitch } from "./controls";
 
-export type Version = "a" | "b" | "c";
-/** Everything that makes one version's board: how the name fits, and the width of the sample name before the page can measure it. */
-type Setup = { board: Fit; head: Fit; seed: number };
-const setups: Record<Version, Setup> = {
-  a: { board: { ratio: 4.1, one: 0.66, two: 0.385 }, head: { ratio: 5, one: 0.62, two: 0.37 }, seed: 6.55 },
-  b: { board: { ratio: 5.2, one: 0.76, two: 0.4 }, head: { ratio: 5, one: 0.62, two: 0.37 }, seed: 6.85 },
-  c: { board: { ratio: 4.3, one: 0.7, two: 0.4 }, head: { ratio: 5, one: 0.62, two: 0.37 }, seed: 6.25 },
-};
-const chipIcon: Record<Trade, IconName> = { restaurant: "table", clinic: "calendar", coaching: "book", property: "plan", shop: "cart" };
 const PAUSE = 900;
 
-export function HeroLab({ version, scenes, header }: { version: Version; scenes: Record<Trade, ReactNode>; header: ReactNode }) {
+type Props = {
+  header: ReactNode;
+  /** The drawn lane behind and in front of the visitor's shop. Both stay when the trade changes. */
+  back: ReactNode;
+  front: ReactNode;
+  shops: Record<Trade, ReactNode>;
+  /** The finished example screens, made on the server. */
+  previews: Record<Trade, Record<View, ReactNode>>;
+};
+
+export function MarketHero({ header, back, front, shops, previews }: Props) {
   const [typed, setTyped] = useState("");
   const [trade, setTrade] = useState<Trade>("restaurant");
   const [view, setView] = useState<View>("website");
@@ -29,13 +31,12 @@ export function HeroLab({ version, scenes, header }: { version: Version; scenes:
   const [saved, setSaved] = useState("");
   const [run, setRun] = useState<{ kind: "fold" | "settle"; n: number }>({ kind: "settle", n: 0 });
   const stage = useRef<HTMLDivElement>(null);
-  const field = useRef<HTMLInputElement>(null);
   const own = useRef(false); // the visitor has already seen his own board become a website
   const touched = useRef(false);
   const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const waiting = useRef<IntersectionObserver>(null);
   const playing = useRef<ReturnType<typeof fold>>(null);
 
-  const setup = setups[version];
   const name = typed.replace(/\s+/g, " ").trim();
   const shown = name || tradeInfo[trade].example;
 
@@ -76,10 +77,12 @@ export function HeroLab({ version, scenes, header }: { version: Version; scenes:
     const el = stage.current;
     if (!run.n || !el) return;
     playing.current?.finish();
+    waiting.current?.disconnect();
     delete el.dataset.first;
-    if (wantsStill()) return;
-    if (run.kind === "settle") { settle(el); return; }
+    if (wantsStill()) { delete el.dataset.waiting; return; }
+    if (run.kind === "settle") { delete el.dataset.waiting; settle(el); return; }
     const f = fold(el);
+    delete el.dataset.waiting;
     playing.current = f;
     f?.done.then(() => { if (playing.current === f) playing.current = null; });
   }, [run]);
@@ -87,8 +90,16 @@ export function HeroLab({ version, scenes, header }: { version: Version; scenes:
   const become = () => {
     clearTimeout(pause.current);
     setTyping(false);
-    go(own.current ? "settle" : "fold");
+    if (own.current) { go("settle"); return; }
     own.current = true;
+    const el = stage.current;
+    const phone = el?.querySelector("[data-phone]");
+    if (!el || !phone || wantsStill() || phone.getBoundingClientRect().top < innerHeight * 0.6) { go("fold"); return; }
+    // On a phone the website is further down. His board waits there, and folds when he reaches it.
+    el.dataset.waiting = "";
+    waiting.current?.disconnect();
+    waiting.current = new IntersectionObserver(([e]) => { if (e.isIntersecting) go("fold"); }, { rootMargin: "0px 0px -45% 0px" });
+    waiting.current.observe(phone);
   };
 
   const type = (value: string) => {
@@ -96,7 +107,7 @@ export function HeroLab({ version, scenes, header }: { version: Version; scenes:
     clearTimeout(pause.current);
     setTyped(value);
     setSaved("");
-    if (!value.trim()) { setTyping(false); own.current = false; return; }
+    if (!value.trim()) { setTyping(false); own.current = false; waiting.current?.disconnect(); delete stage.current?.dataset.waiting; return; }
     if (!own.current) setTyping(true);
     pause.current = setTimeout(() => { become(); setSaid(`Preview ready for ${value.trim()}`); }, PAUSE);
   };
@@ -123,21 +134,15 @@ export function HeroLab({ version, scenes, header }: { version: Version; scenes:
   const info = tradeInfo[trade];
 
   return (
-    <section className={`mk mk-${version}`} data-typing={typing ? "" : undefined} style={{ "--accent": info.accent, "--on-accent": info.on } as React.CSSProperties}>
+    <section className="mk" data-typing={typing ? "" : undefined} style={{ "--accent": info.accent, "--on-accent": info.on } as React.CSSProperties}>
       {header}
-      <div ref={stage} className="mk-stage" suppressHydrationWarning>
+      <div ref={stage} className="mk-stage" data-hero="" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)').matches)document.currentScript.parentNode.dataset.first=''" }} />
+        {/* On a phone the visitor's board is the roof of the page and stays on top while he types. */}
+        <div className="mk-track"><Board className="mk-roof" text={shown} hidden /></div>
         <div className="mk-scene">
-          {scenes[trade]}
-          <div className="board" role="img" aria-label={`Painted signboard: ${shown}`}>
-            <i className="board-tube" />
-            <div className="board-face" data-face="">
-              <i className="board-line" />
-              <Corner /><Corner /><Corner /><Corner />
-              <Painted text={shown} seed={setup.seed} fit={setup.board} />
-            </div>
-          </div>
-          {version === "b" && <i className="mk-crease" data-crease="" />}
+          <svg viewBox="0 0 1760 584" className="draw" aria-hidden="true">{back}{shops[trade]}{front}</svg>
+          <Board text={shown} />
         </div>
 
         <div className="mk-words">
@@ -145,55 +150,27 @@ export function HeroLab({ version, scenes, header }: { version: Version; scenes:
           <p className="mk-lead">{copy.lead}</p>
         </div>
 
-        <div className="mk-name">
-          <label htmlFor="shop-name">{copy.label}</label>
-          <div className="mk-field">
-            <input
-              ref={field}
-              id="shop-name"
-              type="text"
-              value={typed}
-              maxLength={NAME_MAX}
-              autoComplete="off"
-              autoCapitalize="words"
-              spellCheck={false}
-              enterKeyHint="done"
-              placeholder={info.example}
-              aria-describedby="shop-count"
-              onChange={(e) => type(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.currentTarget.blur(); if (name) { stop(); become(); } } }}
-            />
-            <span id="shop-count" className="mk-count" data-near={typed.length > NAME_MAX - 8 ? "" : undefined}>{NAME_MAX - typed.length}<span className="sr-only"> letters left</span></span>
-          </div>
-        </div>
+        <NameField
+          className="mk-name"
+          id="shop-name"
+          label={copy.label}
+          value={typed}
+          placeholder={info.example}
+          onType={type}
+          onDone={() => { if (name) { stop(); become(); } }}
+        />
 
-        <fieldset className="mk-trades">
-          <legend>{copy.pick}</legend>
-          <div>
-            {trades.map((t) => (
-              <label key={t} className="mk-chip">
-                <input type="radio" name="trade" value={t} checked={t === trade} onChange={() => pickTrade(t)} />
-                <span><Icon name={chipIcon[t]} size={20} />{tradeInfo[t].name}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <TradeChips className="mk-trades" legend={copy.pick} name="trade" value={trade} onPick={pickTrade} />
 
         <div className="mk-device">
           <div className="handset" data-phone="">
             <div className="phone-in">
-              <div className="phone-head" data-head=""><i className="board-line" /><Painted text={shown} seed={setup.seed} fit={setup.head} /></div>
-              <div className="phone-screen" key={`${trade}-${view}`} data-view={view}><Preview trade={trade} view={view} /></div>
+              <Head name={shown} />
+              <div className="phone-screen" key={`${trade}-${view}`}>{previews[trade][view]}</div>
             </div>
           </div>
           <p className="mk-example">Example</p>
-          <fieldset className="mk-views" style={{ "--at": views.indexOf(view) } as React.CSSProperties}>
-            <legend className="sr-only">Show it as</legend>
-            <i />
-            {views.map((v) => (
-              <label key={v}><input type="radio" name="view" value={v} checked={v === view} onChange={() => pickView(v)} /><span>{viewName[v]}</span></label>
-            ))}
-          </fieldset>
+          <ViewSwitch className="mk-views" name="view" value={view} onPick={pickView} />
         </div>
 
         <div className="mk-act" data-cta="">
@@ -201,19 +178,10 @@ export function HeroLab({ version, scenes, header }: { version: Version; scenes:
             <WhatsAppDraft message={message}>{copy.send}</WhatsAppDraft>
             <button type="button" className="mk-save" onClick={save}><Icon name="save" size={20} />{saved || copy.save}</button>
           </div>
-          <p className="mk-bubble"><span className="sr-only">{copy.note}: </span>{message}</p>
+          <Bubble className="mk-bubble" note={copy.note}>{message}</Bubble>
         </div>
         <p className="sr-only" aria-live="polite">{said}</p>
       </div>
     </section>
-  );
-}
-
-/** Painted corner: half a lotus, the way sign-painters fill the space beside the name. */
-function Corner() {
-  return (
-    <svg className="board-corner" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M0 0h34q-2 12-12 13 6 8-2 9-1 8-9 2-1 10-11 10z" /><circle cx="29" cy="24" r="3" /><circle cx="24" cy="29" r="3" />
-    </svg>
   );
 }

@@ -108,14 +108,19 @@ export function Analytics() {
   }, []);
 
   if (!analyticsInUse || choice !== "ask") return null;
+  return <CookieNotice onChoose={save} />;
+}
+
+/** Two equal choices. Its own component so the kit page can show it without asking anybody. */
+export function CookieNotice({ onChoose }: { onChoose: (v: "yes" | "no") => void }) {
   return (
     <section className="consent" aria-label="Cookies">
       <p>
         May we count visits with cookies? It shows us which pages help. We never send what you type. <Link href="/privacy">Privacy</Link>
       </p>
       <div>
-        <button type="button" className="btn btn-ink" onClick={() => save("no")}>No, thanks</button>
-        <button type="button" className="btn btn-ink" onClick={() => save("yes")}>Yes, allow</button>
+        <button type="button" className="btn btn-ink" onClick={() => onChoose("no")}>No, thanks</button>
+        <button type="button" className="btn btn-ink" onClick={() => onChoose("yes")}>Yes, allow</button>
       </div>
     </section>
   );

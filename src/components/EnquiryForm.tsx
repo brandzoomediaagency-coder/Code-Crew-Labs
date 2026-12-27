@@ -7,12 +7,15 @@ import { track } from "@/lib/track";
 import { WhatsAppDraft } from "./WhatsAppDraft";
 
 /** `draft` is the WhatsApp message offered when something broke on our side. */
-type State = { step: "ready" | "sending" | "sent"; errors: EnquiryErrors; notice: string; draft?: string };
+export type FormState = { step: "ready" | "sending" | "sent"; errors: EnquiryErrors; notice: string; draft?: string };
 type Answer = { result: string; errors?: EnquiryErrors };
 
 /** Works as a plain form without JavaScript. With it, errors appear beside the fields and nothing typed is lost. */
-export function EnquiryForm() {
-  const [state, setState] = useState<State>({ step: "ready", errors: {}, notice: "" });
+const empty: FormState = { step: "ready", errors: {}, notice: "" };
+
+/** `initial` shows one state on the private kit page. `id` keeps two forms on that page apart. */
+export function EnquiryForm({ initial = empty, id = "" }: { initial?: FormState; id?: string }) {
+  const [state, setState] = useState<FormState>(initial);
   const form = useRef<HTMLFormElement | null>(null);
 
   function fail(errors: EnquiryErrors, notice: string) {
@@ -54,19 +57,19 @@ export function EnquiryForm() {
 
   if (state.step === "sent")
     return (
-      <div className="form-sent" tabIndex={-1} ref={(el) => el?.focus()}>
+      <div className="form-sent" tabIndex={-1} ref={(el) => { if (initial.step !== "sent") el?.focus(); }}>
         <h2>{formText.sent.title}</h2>
         <p className="lead mt-3">{formText.sent.text}</p>
       </div>
     );
 
   const field = (name: keyof EnquiryValues) => ({
-    id: `f-${name}`,
+    id: `f-${name}${id}`,
     name,
     "aria-invalid": state.errors[name] ? true : undefined,
-    "aria-describedby": state.errors[name] ? `e-${name}` : undefined,
+    "aria-describedby": state.errors[name] ? `e-${name}${id}` : undefined,
   });
-  const error = (name: keyof EnquiryValues) => state.errors[name] && <p id={`e-${name}`} className="field-error">{state.errors[name]}</p>;
+  const error = (name: keyof EnquiryValues) => state.errors[name] && <p id={`e-${name}${id}`} className="field-error">{state.errors[name]}</p>;
 
   return (
     <form
@@ -82,22 +85,22 @@ export function EnquiryForm() {
       onInput={() => state.draft && setState({ ...state, draft: typed() })}
     >
       <div>
-        <label htmlFor="f-name">Your name</label>
+        <label htmlFor={`f-name${id}`}>Your name</label>
         <input {...field("name")} type="text" autoComplete="name" required minLength={2} maxLength={80} />
         {error("name")}
       </div>
       <div>
-        <label htmlFor="f-phone">Phone or WhatsApp number</label>
+        <label htmlFor={`f-phone${id}`}>Phone or WhatsApp number</label>
         <input {...field("phone")} type="tel" inputMode="tel" autoComplete="tel" required maxLength={25} />
         {error("phone")}
       </div>
       <div>
-        <label htmlFor="f-email">Email <span>(optional)</span></label>
+        <label htmlFor={`f-email${id}`}>Email <span>(optional)</span></label>
         <input {...field("email")} type="email" autoComplete="email" maxLength={120} />
         {error("email")}
       </div>
       <div>
-        <label htmlFor="f-need">What do you need?</label>
+        <label htmlFor={`f-need${id}`}>What do you need?</label>
         <select {...field("need")} required defaultValue="">
           <option value="" disabled>Choose one</option>
           {formNeeds.map((n) => (
@@ -107,13 +110,13 @@ export function EnquiryForm() {
         {error("need")}
       </div>
       <div className="wide">
-        <label htmlFor="f-message">Tell us about it</label>
+        <label htmlFor={`f-message${id}`}>Tell us about it</label>
         <textarea {...field("message")} rows={5} required minLength={10} maxLength={2000} />
         {error("message")}
       </div>
       <div className="trap" aria-hidden="true">
-        <label htmlFor="f-company-site">Leave this empty</label>
-        <input id="f-company-site" name="company_site" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={`f-company-site${id}`}>Leave this empty</label>
+        <input id={`f-company-site${id}`} name="company_site" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="wide form-foot">
         <button type="submit" className="btn btn-ink" disabled={state.step === "sending"}>{state.step === "sending" ? "Sending…" : "Send message"}</button>

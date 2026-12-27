@@ -1,7 +1,7 @@
 # Design
 
 The visual rules for the redesign. The owner's words are in `docs/redesign-brief.md`; this file holds what we decided from them.
-Updated: 27 December 2026, Phase 2. The hero version is not chosen yet: see "Three hero versions".
+Updated: 27 December 2026, Phase 3. The owner chose hero version C, with the board of version B that stays at the top of a phone. All parts are on the private page `/lab/kit`.
 
 ## Idea
 
@@ -26,21 +26,13 @@ Drawings use two tones of each colour. The full list is `paint` in `src/componen
 
 | Role | Face | Setting |
 |---|---|---|
-| Headlines | Anek Latin 700 | Width depends on the hero version, 41 to 146 px, line height 0.86 to 1.02, tracking about -0.02em |
+| Headlines | Anek Latin 700 | The hero uses the narrow cut, 55 px on a phone and 119 px at 1440. Other headings use the normal width, 27 to 64 px |
 | Body | Anek Latin 400 to 600 | 17 to 20 px, line height 1.45 |
 | Labels and controls | Anek Latin 600 | 16 px or more, sentence case |
 | Hindi text | Anek Devanagari, the same family | Comes with `/hi` in Phase 5. Line height 1.6 or more, so vowel marks are never clipped |
-| Board lettering | One of the three below | Painted objects only, never in text or fields |
+| Board lettering | Baloo 2, weight 800 | Painted objects only, never in text or fields |
 
-Board fonts, tried with real shop names in both scripts:
-
-| Face | In Hindi | In English | Used in |
-|---|---|---|---|
-| Rozha One | Thick and thin strokes, closest to a sign-painter's poster hand | Elegant; thin strokes get busy with a shade below about 30 px | A |
-| Yatra One | Real brush character | Lively, a little quirky | B |
-| Baloo 2, weight 800 | Heavy and very clear at small sizes | Friendly, sturdy | C |
-
-The Hindi half of a board font (69 to 111 KB) loads only when someone types Hindi.
+Rozha One and Yatra One were tried with real shop names and dropped. Baloo 2 is the clearest at small sizes in both scripts. Its Hindi half loads only when someone types Hindi. Yatra One remains for the few fixed Hindi words painted on the drawn shops (39 KB, to be made smaller in Phase 6).
 
 ## Shape and drawing
 
@@ -61,6 +53,9 @@ The Hindi half of a board font (69 to 111 KB) loads only when someone types Hind
 | M1 | A letter is painted | The new part wipes on left to right in 140 ms, its shade 60 ms later. A new letter replaces the stroke still running, so typing never queues |
 | M2 | Board becomes website | 1150 ms in the four steps of the brief. Runs once for a visitor's own name, after 900 ms without typing or when he picks a trade. After that only the last step |
 | M3 | Website, App, CRM | The marker slides in 320 ms; name and frame stay still |
+| M4 | Shutter opens | The door moves up behind the board in 480 ms, or as far as the page is scrolled |
+| M7 | Logo parts lock | Three folded parts slide in and lie flat, 900 ms. Used once, never as a loop |
+| M8 | Evening | Night and tube light fade in over the lane. Opacity only |
 
 - Things that arrive use `cubic-bezier(0.22, 1, 0.36, 1)`; things that move use `cubic-bezier(0.65, 0, 0.35, 1)`.
 - Only `transform` and `opacity` move. `clip-path` is for M1 and M6.
@@ -81,45 +76,62 @@ How M2 is built (`src/components/market/fold.ts`): flat colour rectangles are st
 
 The typed name stays in the browser. It is not stored, not in our addresses, and not in any request except the WhatsApp message the visitor sends himself, through `WhatsAppDraft`.
 
-## Three hero versions
+## The hero
 
-Private routes, not linked and hidden from search: `/lab/hero/a`, `/lab/hero/b`, `/lab/hero/c`. All share one engine, `HeroLab.tsx`.
+One component, `MarketHero.tsx`, on the private page `/lab/hero`.
 
-| | A. Corner shop | B. The board is the roof | C. Poster and lane |
-|---|---|---|---|
-| Composition | Words left, one large shop right, running off the edge | The visitor's board runs across the whole page; everything stands under it | Headline across the page, a dark strip of controls, then a full market lane |
-| Board | White, red letters, teal shade | Teal, white letters, red shade, marigold border | Marigold, ink letters, red shade |
-| Headline at 1440 x 900 | 85 px, three lines | 66 px, three lines | 119 px, two lines, narrow cut |
-| Headline at 390 | 41 px | 36 px | 55 px |
-| Strongest point | Calm, closest to the layout in the brief | The biggest name. On a phone the board stays on top while typing | Every control in one row, visible even at 1280 x 720 |
-| Weakest point | The least surprising of the three | Tight on a small laptop: the cookie notice covers the name field until it is answered | The visitor's shop is smaller on desktop |
+- **Wide screens:** headline across the page, a dark strip with every control in one row, then the market lane. The visitor's board hangs on the middle shop and folds into the phone beside it.
+- **Phones:** the visitor's board is the roof of the page and stays at the top while he types. The field comes straight after the headline. When he scrolls on, a second copy waits in the shop doorway and folds into the phone in front of him.
+- The board keeps the marigold paint of version C in both places, so it is one object.
 
-**Recommended: C, with B's board that stays at the top of the phone while typing.**
+Versions A and B were removed after the choice. They are in the git history, commit `ab8968a`.
 
-### Scores for C
+## Parts
+
+| Part | File in `src/components/market/` | Rule |
+|---|---|---|
+| E1 header, slim after the hero | `SiteHead.tsx` | On a phone it hides behind the board until the hero has passed |
+| E2 phone bar | `ActionBar.tsx` | Appears after the hero, never over the cookie notice |
+| E3 to E7 field, chips, button, switch, bubble | `controls.tsx`, `market.css` | At least 44 px high. Every state is on the kit page |
+| E8 work card | `WorkCard.tsx` | A shop with a shutter. Open without a script. "Example" on our own demos; a real client gets a real capture |
+| E9 product stage | `ProductStage.tsx` | The old object on the counter, the screen it becomes beside it. On a phone the old object lies on the shelf below |
+| E10 rate board | `RateBoard.tsx` | Lists what decides the cost. No price until the owner gives one |
+| E11 steps, E13 questions | `StepList.tsx`, `FaqRow.tsx` | Lines and space, no cards |
+| E12 founder card | `FounderCard.tsx` | Shows marked spaces until the owner sends a name, a line and a photo. Not to be published like that |
+| E14 message builder | `MessageBuilder.tsx` | Three choices write one WhatsApp message |
+| E15 footer | `EveningFooter.tsx` | The same lane at night. One lit board: "Your shop here" |
+| E16 form, E17 cookie notice | `EnquiryForm.tsx`, `Analytics.tsx` | Same behaviour as today, new clothes. Both cookie buttons look the same |
+| E18 page not found | `ClosedShop.tsx` | A closed shop with a paper notice |
+| E19 share picture | `src/app/share/[name]/route.tsx` | The page's headline on the board |
+
+The controls inside the example screens (veg only, class, bag, book a table) are plain form controls and CSS. They work without a script.
+
+## Scores after Phase 3
 
 | Part | Score | Why |
 |---|---|---|
-| Idea | 9 | His own name on a board in a real market. Nobody else's hero |
-| Typography | 9 | 119 px and 55 px headlines that hold two and three lines; board lettering is clearly a different voice |
-| Composition | 9 | Three clear bands, and the phone breaks out of the lane |
-| Drawing | 8 | One hand throughout. The neighbours still need more variety |
-| Image craft | 8 | Photos are sharp and believable. The clinic photo is the plainest |
-| Motion | 8 | The fold reads clearly in rough form. Shading on the falling half comes in Phase 3 |
-| Phone experience | 8 | Headline, field and board fit the first screen. The fold is partly below it |
-| Speed | 9 | Headline after 1.0 s on a slow 4G profile, 425 KB in all |
-| Clarity of offer | 8 | The line and the Website, App, CRM switch explain it. Price is still open |
+| Idea | 9 | One lane from the first screen to the footer, and every object is one a shop owner knows |
+| Typography | 9 | Three clear voices: narrow headline, calm text, painted board |
+| Composition | 8 | Each part has its own shape. How they follow each other is Phase 4's work |
+| Drawing | 8 | One hand in all scenes and objects. The calculator and the keypad phone are the simplest |
+| Image craft | 8 | Real photos in every screen, sharp and small. The clinic photo is still the plainest |
+| Motion | 8 | Fold, shutter and evening light read clearly. Not yet tried on a real, slow phone |
+| Phone experience | 9 | The board stays in sight while typing, and the fold now happens in view |
+| Speed | 9 | Headline after 1.2 s on a slow 4G profile, 454 KB in all |
+| Clarity of offer | 8 | Four objects, four products. Price and proof still wait for the owner |
 
-### Measured, production build, 390 x 844, 1.6 Mbps, processor slowed four times
+### Measured, `/lab/hero`, production build, 390 x 844, 1.6 Mbps, processor slowed four times
 
-| | A | B | C | Limit |
-|---|---|---|---|---|
-| Main content visible (LCP) | 0.9 s | 1.1 s | 1.0 s | 2.5 s |
-| Layout shift | 0.02 | 0.01 | 0.02 | 0.1 |
-| First load | 406 KB | 400 KB | 425 KB | 1.2 MB |
-| JavaScript | 182 KB | 182 KB | 182 KB | 180 KB |
+| | Now | Limit |
+|---|---|---|
+| Main content visible (LCP) | 1.2 s | 2.5 s |
+| Layout shift | 0.01 | 0.1 |
+| First load | 454 KB | 1.2 MB |
+| JavaScript | 180 KB | 180 KB |
+| Page with all its drawings | 49 KB | 120 KB for drawings |
+| Largest preview picture | 40 KB | 40 KB |
 
-JavaScript is 2 KB over the limit. The app and CRM screens will load only when asked for in Phase 4, which brings it under.
+JavaScript is exactly at the limit. Phase 4 must not add a library to the first load.
 
 ## Later
 

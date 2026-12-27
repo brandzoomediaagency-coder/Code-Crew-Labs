@@ -93,4 +93,22 @@ Three hero versions on private routes `/lab/hero/a`, `/b` and `/c`. The rules, t
 
 **Changed after looking at it:** version B first hid its board when the keyboard opened and its field behind the cookie notice on a 360 x 640 phone. Now the board stays at the top and the field comes straight after the headline.
 
-**Waiting for the owner:** which version, and the open answers from section 1 of the brief.
+**The owner chose** version C, with the board of version B on phones ("C aur B ka board").
+
+## Phase 3, 27 December 2026
+
+`/lab/kit` holds every drawing (D1 to D11), the five examples as website, app and CRM, and every part (E1 to E20) with its states. `/lab/hero` is the chosen hero with the new header, phone bar and evening footer. The rules, the parts, the scores and the measurements are in `DESIGN.md`.
+
+**Redrawn because it did not match:** the lane has its own upper floors and different neighbours; the shops lost their own small signs so the visitor's board is the only name; the tube, straps and shutter use one set of sizes; the slips, register and parcel share one shadow; the CRM on the laptop shows whole cards and "3 more" instead of cut ones.
+
+**Checked on the production build:** name typed on a phone, board stays on top, waits in the doorway and folds in view; all five trades; menu opens and closes with Escape; header and phone bar appear after the hero; veg filter, class filter, table size and bag work without a script; long Latin, long Hindi and two-letter names fit at 390 and 1440 px; the name is in no request and no address; reduced motion shows finished states; shutters are open without a script; no sideways scrolling from 320 to 2560 px; automatic accessibility check without problems on the hero. All 20 pages of today's site still answer and all 23 inner links work.
+
+**Not checked yet:** a real phone, a real screen reader, Safari.
+
+**For Phase 4**
+
+- JavaScript is exactly at 180 KB. The old header, the 3D hero and the old scene code leave when the homepage changes, which makes room.
+- `ClosedShop`, `EveningFooter`, `SiteHead` and `ActionBar` replace the present parts only when the homepage does.
+- The share pictures already use the new board on this branch, at the same addresses. Social networks may show the old picture for some days after going live.
+
+**Waiting for the owner:** the yes for Phase 4, and the open answers from section 1: client sites with permission, price or no price, delivery time, reply time, founder name, line and photo, BhaktiNagari screens.
