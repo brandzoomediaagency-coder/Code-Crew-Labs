@@ -243,7 +243,7 @@ Slow phone: 390 x 844, 1.6 Mbps, processor slowed four times. The LCP and the we
 
 INP was measured by a script that types, taps the choices and opens the questions on four pages. It is not data from real visitors.
 
-Lighthouse, 21 pages: phone 97 to 100 for speed, desktop 100. Accessibility, best practices and SEO are 100 on every page, except SEO on `/contact/sent`, which search engines are told to leave out on purpose.
+Lighthouse, 21 pages: phone 97 to 100 for speed, desktop 100. The homepage gave 99 three times in a row on the last build, and 96 once while a second test ran beside it. Accessibility, best practices and SEO are 100 on every page, except SEO on `/contact/sent`, which search engines are told to leave out on purpose.
 
 A name typed at 300 ms a letter, after 1.5 s of reading: on the board after 4.9 s, on the website in the phone after 6.5 s. On `/hi` 5.7 s and 7.2 s.
 

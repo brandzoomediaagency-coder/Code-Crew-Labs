@@ -167,6 +167,7 @@ The test pages under `/lab` are gone. `DESIGN.md` has the scores and every numbe
 - **Hidden behind the bar.** On a phone the bar with WhatsApp and Call covered "Cookie choice", the last link of every page, and links the Tab key had reached. The page now leaves room for the bar.
 - **Small touch targets.** Links in the footer and the path at the top were about 30 px high. They are 44 px on a phone. Controls inside the example phones are 36 px, because the whole phone is drawn small.
 - **Long and Hindi names.** 28 code units cut "श्री राधे कृष्ण मिष्ठान्न भंडार" in the middle of a word. The field now counts letters as a reader does. A long name splits into two even lines. In the saved picture of the board, letters such as ड्डू ran over the border.
+- **Two lines on a small board.** On boards narrower than 330 px a name on two lines touched the painted border. The border is thinner there now. The corner flowers of the restaurant board were missing, because a rule meant for the building hid them.
 - **An old name in the WhatsApp link.** Changing the name and pressing the button again within one second could put the earlier name back. Only the last tap counts now.
 - **The Hindi headline was late.** It was drawn one frame after the header, which Lighthouse counted as 4 seconds. Now it is in the first picture, after 1.5 s.
 - **Marked spaces.** They can no longer reach the live site by accident: see "Details that wait for the owner" in `DESIGN.md`.
