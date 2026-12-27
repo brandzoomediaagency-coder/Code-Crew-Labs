@@ -1,7 +1,7 @@
 # Assets
 
 Every drawing, photo and screenshot for the redesign, with its source. IDs come from `docs/redesign-brief.md`.
-Updated: 27 December 2026, Phase 1.
+Updated: 27 December 2026, Phase 2.
 
 **Status**
 
@@ -15,16 +15,16 @@ Updated: 27 December 2026, Phase 1.
 
 | ID | Drawing | Status | Notes |
 |---|---|---|---|
-| D1 | Signboard | To make | Three styles in Phase 2. The name is live text |
-| D2 | Five shopfronts | To make | Restaurant, clinic, coaching, property, shop |
+| D1 | Signboard | Draft | Three styles, live text: `Painted.tsx` and `.board` in `market.css`. One stays after Phase 2 |
+| D2 | Five shopfronts | Draft | `insides.tsx` and `scenes.tsx`. Polish in Phase 3 |
 | D3 | Rolling shutter | To make | Must stretch to any width |
-| D4 | Phone, laptop, tablet frames | To make | The current phone frame has a heavy black border and will not be reused |
-| D5 | Market lane, morning and evening | To make | First to be cut if weight runs out |
+| D4 | Phone, laptop, tablet frames | Phone ready | Thin ink frame, sized from one number. Laptop and tablet to make |
+| D5 | Market lane, morning and evening | Morning drafted | `Lane` in `scenes.tsx`. Evening to make |
 | D6 | Rate board | To make | Rows depend on the price answer |
 | D7 | Counter objects | To make | Register, slips on a spike, visiting card, calculator, keypad phone, parcel |
 | D8 | Key ring | To make | Code, Domain, Accounts |
 | D9 | Hexagon parts | To make | The three logo shapes are ready in `src/content/mark.ts`. Folding is new. The logo itself is not redrawn |
-| D10 | Icon set, 25 icons | To make | Only the WhatsApp glyph exists |
+| D10 | Icon set, 25 icons | 16 drafted | `Icon.tsx`, 24 px grid |
 | D11 | Painted border and slat tiles | To make | Two places at most |
 
 ## Real photos and screenshots
@@ -40,17 +40,17 @@ Updated: 27 December 2026, Phase 1.
 
 ## Example images, inside previews only
 
-An image generator is connected (Canva), so these can be made from the brief's prompts in Phase 3. Each one is checked before use.
+Made on 26 December 2026 with Canva's image generator from the brief's prompts, in the owner's account. Each was checked at full size: no lettering, no faces, no brands. The first clinic picture had false lettering and was rejected. Files are in `public/market/`, AVIF and WebP: scenes at 640 and 960 px, small pictures at 160 and 320 px. `shop-shelf` carries a small mark from the generator in its lower right corner.
 
 | ID | File | Status |
 |---|---|---|
-| G1 | `restaurant-thali.avif` | To make |
-| G2 | `restaurant-dish-1` to `-3` | To make |
-| G3 | `clinic-reception.avif` | To make |
-| G4 | `coaching-room.avif` | To make |
-| G5 | `flat-living-room.avif` | To make |
-| G6 | `shop-shelf.avif` | To make |
-| G7 | `product-1` to `-3` | To make |
+| G1 | `restaurant-thali` | Ready |
+| G2 | `restaurant-dish-1` to `-3` | Ready |
+| G3 | `clinic-reception` | Ready |
+| G4 | `coaching-room` | Ready |
+| G5 | `flat-living-room` | Ready |
+| G6 | `shop-shelf` | Ready |
+| G7 | `product-1` to `-3` | Ready |
 
 ## On the site today
 
@@ -63,3 +63,13 @@ An image generator is connected (Canva), so these can be made from the brief's p
 | `public/clipgenius/desk-wide.webp`, `desk-tall.webp` | Rendered by us around the real screens | Go |
 | `public/hero/*` | Rendered by us. The temple is a BhaktiNagari wallpaper | Go |
 | Share pictures at `/share/*` | Drawn in code | Replaced by E19 |
+
+## Fonts for painted objects
+
+All under the SIL Open Font License, from Google Fonts, cut down to the letters needed. In `src/fonts/`.
+
+| Files | Face |
+|---|---|
+| `board-rozha-one-*`, `board-yatra-one-*`, `board-baloo-2-*` | Board lettering under test. Two of the three go after Phase 2 |
+| `shop-words` | Yatra One, only the words painted on the drawn shops |
+| `anek-narrow` | Anek Latin, narrow cut, for the headline of version C |

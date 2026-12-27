@@ -84,3 +84,13 @@ Rate lists on sweet shops still need better photographs before D6 is drawn.
 ### Answers from the owner (section 1)
 
 All still open: client sites, starting price, what it includes, delivery time, founder, reply time, app screenshots.
+
+## Phase 2, 27 December 2026
+
+Three hero versions on private routes `/lab/hero/a`, `/b` and `/c`. The rules, the comparison, the scores and the measurements are in `DESIGN.md`. `/lab/kit` shows all drawings on one page.
+
+**Checked on the production build, all three versions:** the example plays once at most and stops at any touch; a new letter never queues; the fold runs once for the visitor's own name; Hindi, two-letter and 28-letter names fit; the three-way switch works from the keyboard; the board picture is saved; the name is in no request, address or storage of ours; no Google request before consent; no sideways scrolling from 360 to 1920 px; the finished example shows without JavaScript and with reduced motion.
+
+**Changed after looking at it:** version B first hid its board when the keyboard opened and its field behind the cookie notice on a 360 x 640 phone. Now the board stays at the top and the field comes straight after the headline.
+
+**Waiting for the owner:** which version, and the open answers from section 1 of the brief.
