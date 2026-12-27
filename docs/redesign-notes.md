@@ -152,7 +152,7 @@ All inner pages and the Hindi homepage are on the branch. `DESIGN.md` lists what
 - The Hindi headline has its own small font. After changing that headline, run `scripts/hindi-fonts/build.sh`, and draw `public/brand/share-hindi.png` again under a new name.
 - Two fonts of one name on a page make a browser fetch both. Names in `fonts-hindi.ts` and `fonts.ts` must differ.
 
-**Checked on the production build:** 24 addresses at 390 and 1440 px with the automatic accessibility check, no problem found; no sideways scrolling at 320, 390, 768 and 1440 px; every page without JavaScript; with reduced motion nothing moves; every inner link and jump link; the 28 homepage checks and the hero checks from Phase 4 again; hard Hindi names on the board and in the field (कृष्णा ज्वेलर्स, गुड्डू टी स्टॉल, राष्ट्रीय विद्यार्थी केंद्र); each Hindi line on phone and desktop for cut vowel marks.
+**Checked on the production build:** 24 addresses at 390 and 1440 px with the automatic accessibility check, no problem found; no sideways scrolling at twelve widths from 320 to 1440 px; every page without JavaScript; with reduced motion nothing moves; every inner link and jump link; the 28 homepage checks and the hero checks from Phase 4 again; hard Hindi names on the board and in the field (कृष्णा ज्वेलर्स, गुड्डू टी स्टॉल, राष्ट्रीय विद्यार्थी केंद्र); each Hindi line on phone and desktop for cut vowel marks.
 
 **Not checked yet:** a real phone, a real screen reader, Safari. The Hindi has not been read by the owner.
 
