@@ -177,3 +177,25 @@ The test pages under `/lab` are gone. `DESIGN.md` has the scores and every numbe
 **Not checked:** a real phone, Safari, a real screen reader.
 
 **Waiting for the owner:** "make it live". Useful before or after: the founder's name, line and photo, BhaktiNagari screens, usual reply time, client sites with permission, price or no price, delivery time, and someone to read the Hindi. The steps are in `docs/launch.md`.
+
+## A clearer message, 27 December 2026
+
+The owner liked the look and asked for one change: a normal visitor must see at once what we do and how we help. Their order: app, website, web app, dashboard, CRM, workflow automation. A clean banner, and a Services item in the header.
+
+| Before | Now |
+|---|---|
+| The first screen asked for the shop's name | "We build apps, websites and business software.", two sentences on what changes, one button, and the six services in a strip |
+| The name on the board was the first scene | It is the third scene, after the services, and the example starts as an app |
+| Four products on the counter | Six services in the owner's order, each with what is there today, what is on the screen, three points and a link |
+| Header: "What we build" was a link down the page | "Services" opens a panel with the six, each with one line. Our work, How it works and About stay |
+| "Web apps and CRMs" on one page | Web apps, dashboards and workflow automation have their own pages. `/services/web-apps-and-crm` keeps its address and is about the CRM |
+| Message builder started with a website | Starts with an Android app. Dashboard and workflow automation are new choices |
+
+The Hindi homepage says the same. Three new drawings: receipt book, desk calculator, alarm clock. Three new example screens: fees, today's figures, one visit in five steps. All people and numbers in them are samples and marked "Example".
+
+**Found and fixed on the way:**
+
+- On a phone the opening of a service page was as wide as its drawing, so the text ran off the right edge. The page itself did not scroll sideways, so the width check had missed it. This was already so on the business websites page at 320 px. There is now a check that looks for cut text on every page.
+- The word "Example" was cut on narrow phones.
+- The text on the shelf under the counter lost its third line at 320 px.
+- The scroll script loaded with the first screen, because the counter had moved up. It now waits for the first scroll.

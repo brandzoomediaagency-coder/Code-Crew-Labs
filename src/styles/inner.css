@@ -10,7 +10,7 @@
 /* ---------- opening ---------- */
 /* Above every later section, so that nothing passes over the header that sticks out of it. */
 .op { position: relative; isolation: isolate; z-index: 18; overflow-x: clip; }
-.op-in { position: relative; display: grid; gap: 26px; }
+.op-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
 .op-words { position: relative; z-index: 3; display: grid; justify-items: start; gap: 16px; } .op-words .crumbs { margin-bottom: -4px; } .op-words .lead { max-width: 33em; } .op-words .quote { margin-top: 4px; }
 .wood { position: absolute; z-index: -1; bottom: 0; left: calc(50% - 50vw); width: 100vw; height: 64px; }
 

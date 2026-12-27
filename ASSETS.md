@@ -21,10 +21,10 @@ Updated: 27 December 2026, Phase 5.
 | D4 | Phone, laptop, tablet frames | Ready | `frames.tsx`. Sized from one number |
 | D5 | Market lane, morning and evening | Ready | `scenes.tsx`, `EveningFooter.tsx` |
 | D6 | Rate board | Ready | `RateBoard.tsx`. Shows what decides the cost until there is a price |
-| D7 | Counter objects | Ready | Visiting card, keypad phone, parcel, register, slips on a spike, calculator, in `objects.tsx` |
+| D7 | Counter objects | Ready | Visiting card, keypad phone, parcel, register, slips on a spike, receipt book, desk calculator, alarm clock, in `objects.tsx` |
 | D8 | Key ring | Ready | Code, Domain, Accounts |
 | D9 | Hexagon parts | Ready | `FoldedMark` in `objects.tsx`. Ends as the unchanged logo |
-| D10 | Icon set | Ready | 29 icons, `Icon.tsx`, 24 px grid |
+| D10 | Icon set | Ready | 36 icons, `Icon.tsx`. The six service icons are drawn on the same grid, 24 px grid |
 | D11 | Painted border and slat tiles | Ready | `.painted-strip`, `.slats`. Two places at most |
 
 ## Real photos and screenshots

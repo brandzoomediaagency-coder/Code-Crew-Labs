@@ -1,7 +1,7 @@
 /* The seven service pages. Each opens on its own ground, with its own thing and its own screen. */
 
 /* ---------- business websites: a card on a white counter ---------- */
-.op-web .op-in { padding-bottom: 0; } .op-web .turn { --pw: 212px; --unit: 0.86; --from: 30px; min-height: 470px; align-items: flex-end; margin-right: 46px; padding-bottom: 28px; }
+.op-web .op-in { padding-bottom: 0; } .op-web .turn { --pw: 212px; --unit: 0.86; --from: 30px; min-height: 470px; align-items: flex-end; margin-right: 56px; padding-bottom: 28px; }
 .op-web .thing { margin: 0 -96px 0 0; }
 .op-web .turn .mk-example, .op-app .turn .mk-example { top: 34px; }
 .op-web .thing svg { margin-bottom: 4px; }
@@ -175,4 +175,4 @@
 .op-store .head-bar { background: #fff; } .op-store .crumbs { margin-top: 6px; }
 
 /* The narrowest phones. The ribbon beside a phone needs room, so the phone gives some. */
-@media (max-width: 379px) { .try-in .phone-stand, .gets-crm .phone-stand { --pw: 218px; } .buy-words .phone-stand, .flowing-to .phone-stand { --pw: 196px; } .flowing-to::before { width: calc(50% - 98px); } .flowing-to .phone-stand { margin-right: 34px; } .op-tool .turn, .op-flow .turn { --pw: 190px; } .bill { padding-inline: 20px; } .buy-in, .try-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 379px) { .try-in .phone-stand, .gets-crm .phone-stand { --pw: 218px; } .buy-words .phone-stand, .flowing-to .phone-stand { --pw: 196px; } .flowing-to::before { width: calc(50% - 98px); } .flowing-to .phone-stand { margin-right: 34px; } .op-tool .turn, .op-flow .turn { --pw: 190px; } .op-app .turn { padding-top: 34px; } .op .turn .phone-stand .mk-example { left: auto; right: 22px; top: -26px; margin: 0; } .bill { padding-inline: 20px; } .buy-in, .try-in { grid-template-columns: minmax(0, 1fr); } }

@@ -56,7 +56,8 @@ The plan is in `docs/design-plan.md`.
 
 ## Launch
 
-- The owner approved the design and text of all 18 pages on 26 December 2026. Ask before changing them in a way a visitor would notice.
+- The owner approved the design and text of the live 18 pages on 26 December 2026. Ask before changing them in a way a visitor would notice. The redesign on the branch `redesign` has 24 pages and waits for their yes.
+- The order of the services is the owner's: app, website, web app, dashboard, CRM, workflow automation. It comes from `mainServices` in `src/content/services.ts`. Keep it everywhere.
 - `docs/launch.md` has the steps. Nothing goes live on codecrewlabs.online without the owner's yes.
 - Once Hostinger is connected, every push to `main` goes live. From then on, work on a branch and ask before merging.
 - Packages the build needs stay in `dependencies`, because a server may install without `devDependencies`.

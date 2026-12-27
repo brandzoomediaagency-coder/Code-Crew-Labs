@@ -32,7 +32,7 @@ export function CounterMotion({ children }: { children: ReactNode }) {
         const stop = still.matches ? () => {} : scrollMotion(row, (gsap) => {
           parts.forEach(({ words, thing, phone, page, rows }, i) => {
             const under = phone.getBoundingClientRect().left - thing.getBoundingClientRect().left - thing.offsetWidth * 0.3;
-            const [slide, show, rowsEnd] = i ? [0.13, 0.22, 0.44] : [0.42, 0.5, 0.72];
+            const [slide, show, rowsEnd] = i ? [0.13, 0.22, 0.44] : [0.28, 0.36, 0.56];
             const t = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: words, start: "top 55%", end: "bottom 55%", scrub: true } });
             t.set({}, {}, 1);
             if (i) t.fromTo(thing, { y: -46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.1, ease: "power1.in" }, 0);

@@ -44,6 +44,8 @@
 .ct-item:first-child .ct-stage::before { left: -20px; } .ct-item:last-child .ct-stage::before { right: -20px; }
 .ct-swap { position: absolute; inset: auto 12px 0 2px; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: 61px; color: #fff; font-size: 14px; line-height: 1.2; } .ct-swap dt { font-weight: 650; color: #ffcf73; }
 .ct-words { padding: 18px 26px 0 0; } .ct-words > p { margin-top: 4px; } .ct-words ul { display: grid; gap: 7px; margin: 14px 0 8px; } .ct-words li { display: flex; gap: 10px; line-height: 1.4; } .ct-words li svg { flex: none; margin-top: 3px; color: #00707b; }
+/* On a narrow phone the two captions need three lines, so the shelf is higher. */
+@media (max-width: 379px) { .ct-stage { height: 476px; } .ct-stage .phone-stand { bottom: 102px; } .ct-thing { bottom: 93px; } .ct-stage::before { height: 104px; } .ct-swap { height: 79px; } }
 
 @media (min-width: 900px) {
   .ct { position: relative; padding: 0; } .ct-head { position: absolute; inset: 88px 0 auto; z-index: 1; } .ct-head h2 { max-width: 8.6em; }

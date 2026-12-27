@@ -1,11 +1,11 @@
 # Design
 
 The visual rules for the redesign. The owner's words are in `docs/redesign-brief.md`; this file holds what we decided from them.
-Updated: 27 December 2026, Phase 6. The owner chose hero version C, with the board of version B that stays at the top of a phone. The test pages are gone.
+Updated: 27 December 2026, after Phase 6. The owner asked for a clearer message: the first screen now says what we build and how it helps, and the header has a Services menu. The look is the same.
 
 ## Idea
 
-The visitor types his shop's name, and the board on screen becomes his website. Every object on the page is one a shop owner already knows. The hero is the one memorable thing; each later section has one object and quiet space around it.
+A visitor must know within one screen what we build and how it helps him. The words say it, and the lane shows it: one shop, and beside it that shop's app and website. Further down he types his own shop's name, and his board becomes an app. Every object on the page is one a shop owner already knows. Each section has one object and quiet space around it.
 
 The board is copied, not moved: his board stays on the shop, and a copy of it folds into the phone. The finished picture shows both, the board he has and the one he can have.
 
@@ -59,11 +59,11 @@ Rozha One and Yatra One were tried with real shop names and dropped. Baloo 2 is 
 | M7 | Logo parts lock | GSAP, tied to the scroll bar: one part for every two steps. The last one pushes the other two a little, then all three lie still |
 | M8 | Evening | Once, when the lane is in view: the sky darkens in 300 ms, then the light on the board comes up in two steps, 700 ms in all. Opacity only, no flashing |
 
-GSAP and ScrollTrigger (`src/lib/scroll-motion.ts`) load only when one of the two scenes is about one screen away. Everything is sent to the browser in its finished state, so nothing is lost without a script.
+GSAP and ScrollTrigger (`src/lib/scroll-motion.ts`) load only after the visitor has begun to scroll and one of the two scenes is about half a screen away. Everything is sent to the browser in its finished state, so nothing is lost without a script.
 
 - Things that arrive use `cubic-bezier(0.22, 1, 0.36, 1)`; things that move use `cubic-bezier(0.65, 0, 0.35, 1)`.
 - Only `transform` and `opacity` move. `clip-path` is for M1 and M6.
-- The example plays once after loading, on wide screens only. On a phone it is finished from the start, so the photo is not held back. Any touch or key ends whatever is playing.
+- The example plays once when the name scene comes into view, on wide screens only. On a phone it is finished from the start. Any touch or key ends whatever is playing. The first screen does not move.
 - With reduced motion nothing folds or wipes, and every finished state is shown.
 
 How M2 is built (`src/components/market/fold.ts`): flat colour rectangles are stretched with transforms from the board to the phone, the lower half turns down from the crease, and the name travels on its own so it stays readable. No library.
@@ -82,32 +82,42 @@ The typed name stays in the browser. It is not stored, not in our addresses, and
 
 ## The hero
 
-One component, `MarketHero.tsx`.
+`src/components/home/Hero.tsx`, no script. One headline, two sentences, one button, one link.
 
-- **Wide screens:** headline across the page, a dark strip with every control in one row, then the market lane. The visitor's board hangs on the middle shop and folds into the phone beside it.
-- **Phones:** the visitor's board is the roof of the page and stays at the top while he types. The field comes straight after the headline. When he scrolls on, a second copy waits in the shop doorway and folds into the phone in front of him.
+- The headline says what we build. The sentences say what changes for the customer, for the team, and what we do.
+- Under them a dark strip with the six services, each a link to its page. The order is the owner's: app, website, web app, dashboard, CRM, workflow automation. It is the same in the menu, on the counter, in the footer and in the message builder, and comes from `mainServices` in `src/content/services.ts`.
+- Then the lane with one shop, and that shop's website and app in front of it, marked "Example".
+
+## The name scene
+
+`src/components/home/TryIt.tsx`, after the services.
+
+- **Wide screens:** the words, the field and the board on the left, the phone on the right. The example folds once when the scene comes into view.
+- **Phones:** his board is the roof of the scene and stays under the header while he types. When he scrolls on, it folds into the phone in front of him.
+- App comes first, then website and CRM.
 - The board keeps the marigold paint of version C in both places, so it is one object.
 
 Versions A and B were removed after the choice. They are in the git history, commit `ab8968a`.
 
 ## The homepage
 
-`src/app/(en)/page.tsx`, `src/components/home/Home.tsx`, `src/components/home/`, `src/styles/home.css`. Nine scenes, one day. The ground moves from cool (`#e3edf1`) through white and a trace of warm (`#fffdf8`, `#fdf8ee`, `#fbf1df`) to ink.
+`src/app/(en)/page.tsx`, `src/components/home/Home.tsx`, `src/components/home/`, `src/styles/home.css`. Ten scenes, one day. The ground moves from cool (`#e3edf1`) through white and a trace of warm (`#fffdf8`, `#fdf8ee`, `#fbf1df`) to ink.
 
 | Scene | Composition | The one object |
 |---|---|---|
-| 1 Signboard | Headline across, control strip, lane | The visitor's board |
-| 2 Shutters | Three shops of different width and height on one pavement | Shutters |
-| 3 Counter | Text passes on the left, one phone stands still on the right, a counter from edge to edge | The old thing that becomes a screen |
-| 4 Rate board | Board on the left, over the edge of the only teal ground; text on the right | Rate board |
-| 5 Own apps | A small phone on the left, a large editor that leaves the page on the right | Real screens |
-| 6 Steps | The logo stands still on the left, the list passes | Three folded parts |
-| 7 Keys | Text on the left, portrait on the right | Key ring |
-| 8 Questions | Two columns of lines | None |
-| 9 Evening | Words, then the dark lane across the page | The lit board |
+| 1 What we build | Headline across, the six services in a strip, lane | One shop with its app and website |
+| 2 Counter | Six services pass on the left, one phone stands still on the right, a counter from edge to edge | The old thing that becomes a screen |
+| 3 Name | Field and board on the left, a phone on the right, pale ground | The visitor's board |
+| 4 Shutters | Three shops of different width and height on one pavement | Shutters |
+| 5 Rate board | Board on the left, over the edge of the only teal ground; text on the right | Rate board |
+| 6 Own apps | A small phone on the left, a large editor that leaves the page on the right | Real screens |
+| 7 Steps | The logo stands still on the left, the list passes | Three folded parts |
+| 8 Keys | Text on the left, portrait on the right | Key ring |
+| 9 Questions | Two columns of lines | None |
+| 10 Evening | Words, then the dark lane across the page | The lit board |
 
-- The phone has its own forms: scenes 2 and 3 are swiped with the next one in sight, the logo of scene 6 stays in a thin strip under the header.
-- `src/components/market/visitor.ts` carries the typed name from the first scene to the last. It lives in memory only.
+- The phone has its own forms: scenes 2 and 4 are swiped with the next one in sight, the logo of scene 7 stays in a thin strip under the header.
+- `src/components/market/visitor.ts` carries the typed name from the name scene to the last. It lives in memory only.
 - The phone bar comes after the first scene and goes away while one of our own WhatsApp buttons is in view. After the hero, `data-cta` sits on the button, not on the section.
 - The tablet and laptop frames are on the service pages. One phone that stays in its place explains the change better than four different devices.
 
@@ -115,7 +125,7 @@ Versions A and B were removed after the choice. They are in the git history, com
 
 | Part | File in `src/components/market/` | Rule |
 |---|---|---|
-| E1 header, slim after the hero | `SiteHead.tsx` | On a phone it hides behind the board until the hero has passed |
+| E1 header, slim after the hero | `SiteHead.tsx` | Services opens a panel with the six services, each with one line (native popover, works without a script). In the phone menu the six come first |
 | E2 phone bar | `ActionBar.tsx` | Appears after the hero, never over the cookie notice |
 | E3 to E7 field, chips, button, switch, bubble | `controls.tsx`, `market.css` | At least 44 px high. A name may have 28 letters, counted as a reader counts them, so a Hindi vowel mark is not a letter of its own |
 | E8 work card | `WorkCard.tsx` | A shop with a shutter that opens once. Open without a script. "Example" on our own demos; a real client gets a real capture |
@@ -167,7 +177,10 @@ Every page has the same header, crumbs, closing lane and phone bar (`src/app/(en
 | Business websites | Visiting card on the counter, a clinic's site on a laptop beside it | The four pages of a small site, side by side |
 | Online stores | Marigold ground, parcel and tablet | A shop bill that walks through one order |
 | Android apps | Teal ground, keypad phone behind a large phone | Three phones, three reasons to open an app again |
-| Web apps and CRMs | Red register, and the same list on a laptop | One pipeline in the words of three businesses |
+| Web apps | Mist ground, receipt book, one fee list on a laptop and a phone | A table: what the owner, the staff and the customer each see |
+| Dashboards | Ink ground, headline across, desk calculator and laptop | Four sources that flow into one phone |
+| CRM | Red register, and the same list on a laptop | One pipeline in the words of three businesses |
+| Workflow automation | Pale marigold ground, alarm clock, one visit in five steps | Five rules: when this happens, that follows |
 | Restaurants | Its own shopfront, brick | A menu card that takes a table or an order |
 | Clinics | Its own shopfront, teal | The week board beside the door. The switch below it belongs to the reception |
 | Coaching | Its own shopfront, board green | A blackboard with the batch table |
@@ -246,6 +259,20 @@ INP was measured by a script that types, taps the choices and opens the question
 Lighthouse, 21 pages: phone 97 to 100 for speed, desktop 100. The homepage gave 99 three times in a row on the last build, and 96 once while a second test ran beside it. Accessibility, best practices and SEO are 100 on every page, except SEO on `/contact/sent`, which search engines are told to leave out on purpose.
 
 A name typed at 300 ms a letter, after 1.5 s of reading: on the board after 4.9 s, on the website in the phone after 6.5 s. On `/hi` 5.7 s and 7.2 s.
+
+### After the clearer message, measured the same way
+
+| | Homepage | Hindi homepage | The three new pages | Limit |
+|---|---|---|---|---|
+| Lighthouse speed, phone | 97 to 99, three runs | 98 | 100 | |
+| Lighthouse speed, desktop | 100 | 100 | 100 | |
+| Main content visible (LCP) | 1.4 s | 1.5 s | 1.1 s | 2.5 s |
+| Slowest answer to a tap or a key (INP) | 152 ms | same code | not measured | 200 ms |
+| Layout shift (CLS) | 0.001 | 0.002 | 0 | 0.1 |
+| Loaded in the first seconds | 572 KB | 723 KB | 393 KB | 1.2 MB |
+| JavaScript of the page itself | 166 KB | 166 KB | not measured | 180 KB |
+
+A single run gives 94 when something else keeps the computer busy. The Hindi headline and its text keep their space from the first picture on, so nothing moves when the letters arrive.
 
 ## Details that wait for the owner
 

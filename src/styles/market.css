@@ -268,3 +268,6 @@
 
 /* While someone types on a phone, nothing may lie over the board. */
 @media (max-width: 899px) { body:has(#shop-name:focus) .consent { visibility: hidden; } }
+/* On the narrowest phones the drawn phones are smaller, so the word Example stays whole. */
+@media (max-width: 379px) { .mk { --pw: 236px; } }
+@media (max-width: 359px) { .hero-screens { --pw: 184px; } .mk { --pw: 198px; } }
