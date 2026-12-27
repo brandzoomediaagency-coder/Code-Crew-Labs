@@ -108,7 +108,7 @@ Versions A and B were removed after the choice. They are in the git history, com
 
 - The phone has its own forms: scenes 2 and 3 are swiped with the next one in sight, the logo of scene 6 stays in a thin strip under the header.
 - `src/components/market/visitor.ts` carries the typed name from the first scene to the last. It lives in memory only.
-- The phone bar goes away only while one of our own WhatsApp buttons is in view (`data-cta` sits on the button, not on the section).
+- The phone bar comes after the first scene and goes away while one of our own WhatsApp buttons is in view. After the hero, `data-cta` sits on the button, not on the section.
 - The tablet and laptop frames wait for the service pages in Phase 5. One phone that stays in its place explains the change better than four different devices.
 
 ## Parts

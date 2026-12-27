@@ -26,9 +26,9 @@
 .ct { padding: 56px 0 0; background: #fff; overflow-x: clip; }
 .ct-row { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding: 0 20px 44px; margin-top: 22px; scrollbar-width: none; }
 .ct-item { flex: none; width: min(80vw, 330px); scroll-snap-align: start; }
-.ct-stage { --pw: 178px; position: relative; height: 448px; }
-.ct-stage .phone-stand { position: absolute; right: 10px; bottom: 74px; }
-.ct-thing { position: absolute; left: 0; bottom: 65px; z-index: 1; } .ct-thing svg { width: calc(var(--w) * 0.55px); }
+.ct-stage { --pw: 178px; position: relative; height: 458px; }
+.ct-stage .phone-stand { position: absolute; right: 10px; bottom: 84px; }
+.ct-thing { position: absolute; left: 0; bottom: 75px; z-index: 1; } .ct-thing svg { width: calc(var(--w) * 0.55px); }
 /* Before the thing has gone under it, the phone is a closed shop. */
 .ct .phone-screen { background: repeating-linear-gradient(#d3ded9 0 5px, #c3d0ca 5px 8px, #93a69e 8px 9px); } .ct .phone-screen > * { background-color: #fff; } .ct .phone-screen > .pv-app { background-color: #eef3f1; }
 .ct-row[data-swipe] .ct-thing { transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1); }
@@ -40,9 +40,9 @@
 .ct .phone-screen > * > :nth-child(2) { --row: 1; } .ct .phone-screen > * > :nth-child(3) { --row: 2; } .ct .phone-screen > * > :nth-child(4) { --row: 3; } .ct .phone-screen > * > :nth-child(n + 5) { --row: 4; }
 .ct-stage .mk-example { left: auto; right: 100%; margin: 0 -5px 0 0; padding: 5px 14px 5px 18px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%); }
 .ct-table { display: none; } .ct-table svg { display: block; width: 100%; height: 100%; }
-.ct-stage::before { content: ""; position: absolute; inset: auto 0 0; height: 76px; background: linear-gradient(#a56d3b 9px, #7d4d2a 0 15px, #3a2010 0 22px, #5b3519 0); }
+.ct-stage::before { content: ""; position: absolute; inset: auto 0 0; height: 86px; background: linear-gradient(#a56d3b 9px, #7d4d2a 0 15px, #3a2010 0 22px, #5b3519 0); }
 .ct-item:first-child .ct-stage::before { left: -20px; } .ct-item:last-child .ct-stage::before { right: -20px; }
-.ct-swap { position: absolute; inset: auto 12px 0 2px; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: 51px; color: #fff; font-size: 14px; line-height: 1.2; } .ct-swap dt { font-weight: 650; color: #ffcf73; }
+.ct-swap { position: absolute; inset: auto 12px 0 2px; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: 61px; color: #fff; font-size: 14px; line-height: 1.2; } .ct-swap dt { font-weight: 650; color: #ffcf73; }
 .ct-words { padding: 18px 26px 0 0; } .ct-words > p { margin-top: 4px; } .ct-words ul { display: grid; gap: 7px; margin: 14px 0 8px; } .ct-words li { display: flex; gap: 10px; line-height: 1.4; } .ct-words li svg { flex: none; margin-top: 3px; color: #00707b; }
 
 @media (min-width: 900px) {

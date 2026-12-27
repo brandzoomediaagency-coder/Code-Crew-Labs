@@ -137,7 +137,7 @@ export function MarketHero({ header, back, front, shops, previews }: Props) {
   const info = tradeInfo[trade];
 
   return (
-    <section className="mk" data-typing={typing ? "" : undefined} style={{ "--accent": info.accent, "--on-accent": info.on } as React.CSSProperties}>
+    <section className="mk" data-cta="" data-typing={typing ? "" : undefined} style={{ "--accent": info.accent, "--on-accent": info.on } as React.CSSProperties}>
       {header}
       <div ref={stage} className="mk-stage" data-hero="" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)').matches)document.currentScript.parentNode.dataset.first=''" }} />
@@ -176,7 +176,7 @@ export function MarketHero({ header, back, front, shops, previews }: Props) {
           <ViewSwitch className="mk-views" name="view" value={view} onPick={pickView} />
         </div>
 
-        <div className="mk-act" data-cta="">
+        <div className="mk-act">
           <div className="mk-buttons">
             <WhatsAppDraft message={message}>{copy.send}</WhatsAppDraft>
             <button type="button" className="mk-save" onClick={save}><Icon name="save" size={20} />{saved || copy.save}</button>
