@@ -6,7 +6,7 @@
 
 /* restaurant: a brick wall, the shop on the right, on the same road as the menu */
 .top-restaurant { background: #97311c; color: #fff; --ring: #ffb31a; } .top-restaurant::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 34px; background: linear-gradient(#b4c2bc 6px, #cfd8d4 0); }
-.top-restaurant .top-shop svg > path:nth-child(-n + 2) { fill: none; }
+.top-restaurant .top-shop > svg > path:nth-child(-n + 2) { fill: none; }
 /* clinic: the shop first, cut by the left edge */
 .top-clinic { background: linear-gradient(#e2eef0, #f7fbfa 70%); } .top-clinic::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 30px; background: linear-gradient(#b4c2bc 6px, #cfd8d4 0); }
 /* coaching: the shop stands in the middle, the words on both sides */
