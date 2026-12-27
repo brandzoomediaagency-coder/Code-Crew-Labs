@@ -48,9 +48,11 @@
 .op-store .turn { --tw: min(74vw, 330px); --unit: 0.66; --from: 40px; justify-content: flex-end; min-height: 296px; padding-bottom: 30px; } .op-store .thing { margin-right: -84px; margin-left: -20px; } .op-store .turn .mk-example { left: auto; right: 0; top: -26px; margin: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%); padding-left: 18px; }
 @media (min-width: 900px) {
   .op-store .op-in { grid-template-columns: minmax(0, 1fr); gap: 0; } .op-store .op-words { display: contents; } .op-store .crumbs { grid-row: 1; } .op-store h1 { grid-row: 2; font-size: clamp(74px, 8.4vw, 134px); line-height: 0.86; max-width: 9.6em; }
-  .op-store .lead { grid-row: 3; justify-self: end; width: 23%; min-width: 236px; margin-top: 44px; } .op-store .quote { grid-row: 4; justify-self: end; align-self: start; width: 23%; min-width: 236px; margin-top: 20px; padding-bottom: 150px; }
-  .op-store .turn { grid-row: 3 / 5; grid-column: 1; align-self: end; justify-content: flex-start; --tw: min(54vw, 690px); --unit: 1.42; --from: 120px; margin-top: 30px; padding: 0 0 46px; } .op-store .thing { margin: 0 -190px 0 -14px; } .op-store .turn .mk-example { right: auto; left: 100%; top: 34px; margin-left: -6px; padding: 5px 10px 5px 14px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%); }
+  .op-store :is(.lead, .quote) { justify-self: end; width: 288px; } .op-store .lead { grid-row: 2; align-self: end; } .op-store .quote { grid-row: 3; align-self: start; margin-top: 24px; } .op-store .quote .btn { white-space: nowrap; }
+  .op-store .turn { grid-row: 3; grid-column: 1; align-self: end; justify-content: flex-start; --tw: min(54vw, 690px); --unit: 1.42; --from: 120px; margin-top: 30px; padding: 0 0 46px; } .op-store .thing { margin: 0 -190px 0 -14px; } .op-store .turn .mk-example { right: auto; left: 100%; top: 34px; margin-left: -6px; padding: 5px 10px 5px 14px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%); }
 }
+
+@media (min-width: 900px) and (max-width: 1239px) { .op-store .turn { margin-top: 92px; } }
 
 /* the bill */
 .buy { padding: 56px 0; background: #e3ebe8; } .buy-in { display: grid; gap: 34px; }
