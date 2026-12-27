@@ -14,7 +14,7 @@ export const about = {
   title: "About",
   description: "Code Crew Labs is a web and app studio in New Delhi, established in August 2025 and registered with the Government of India as a micro enterprise.",
   h1: "A small studio that builds its own apps, and yours.",
-  answer: "Code Crew Labs designs and builds websites, online stores, Android apps and CRMs in New Delhi. We work with small and growing businesses.",
+  answer: "Code Crew Labs builds apps, websites, web apps, dashboards, CRMs and workflow automation in New Delhi. We work with small and growing businesses.",
   body: [
     "We started in August 2025. The logo is three equal parts that lock into one shape: a crew, a pair of code brackets, and a finished build.",
     "Between client projects we build our own products. That keeps us honest. When a screen is confusing or an app is slow, we are the ones who have to live with it.",

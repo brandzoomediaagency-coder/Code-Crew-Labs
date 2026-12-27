@@ -2,17 +2,17 @@ import type { ReactNode } from "react";
 import { Closing } from "./Closing";
 import { Cost } from "./Cost";
 import { Counter } from "./Counter";
+import { Hero } from "./Hero";
 import { OwnApps } from "./OwnApps";
 import { Questions } from "./Questions";
 import { Steps } from "./Steps";
 import { Street } from "./Street";
+import { TryIt } from "./TryIt";
 import { ActionBar } from "../market/ActionBar";
 import { EveningFooter } from "../market/EveningFooter";
 import { FounderCard } from "../market/FounderCard";
-import { MarketHero } from "../market/MarketHero";
 import { Preview } from "../market/Preview";
-import { LaneBefore, LaneBehind, LaneShop, NightBefore, NightBehind, NightShop } from "../market/scenes";
-import { SiteHead } from "../market/SiteHead";
+import { NightBefore, NightBehind, NightShop } from "../market/scenes";
 import { trades, views, type Trade, type View } from "@/content/market";
 import type { Words } from "@/content/words";
 import "@/styles/home.css";
@@ -23,18 +23,13 @@ const each = <T,>(make: (t: Trade) => T) => Object.fromEntries(trades.map((t) =>
 export function Home({ t, children }: { t: Words; /** Facts for search engines. */ children?: ReactNode }) {
   return (
     <div className="home">
-      {/* The first picture a browser draws includes the headline and the name field, not only the header. */}
-      <link rel="expect" href="#shop-name" blocking="render" />
+      {/* The first picture a browser draws includes the headline and the button under it, not only the header. */}
+      <link rel="expect" href="#start" blocking="render" />
       <main>
-        <MarketHero
-          header={<SiteHead language />}
-          back={<LaneBehind />}
-          front={<LaneBefore />}
-          shops={each((trade) => <LaneShop trade={trade} />)}
-          previews={each((trade) => Object.fromEntries(views.map((v) => [v, <Preview key={v} trade={trade} view={v} id="hero" w={t.previews} />])) as Record<View, ReactNode>)}
-        />
-        <Street t={t} />
+        <Hero t={t} />
         <Counter t={t} />
+        <TryIt previews={each((trade) => Object.fromEntries(views.map((v) => [v, <Preview key={v} trade={trade} view={v} id="try" w={t.previews} />])) as Record<View, ReactNode>)} />
+        <Street t={t} />
         <Cost t={t} />
         <OwnApps t={t} />
         <Steps t={t} />

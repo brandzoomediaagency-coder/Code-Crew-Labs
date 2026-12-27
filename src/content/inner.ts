@@ -12,14 +12,22 @@ export const inner = {
   last: { h2: "Tell us what you want to build.", text: "One message is enough to start. We ask the rest on a call.", form: "Use the form" },
 } as const;
 
-const oldData: Rate = { item: "Your old data", note: "One clean sheet, or lists in many places", tell: "Tell us where your lists are now." };
-const rows = (...items: string[]) => items.map((i) => (i === oldData.item ? oldData : rateBoard.rows.find((r) => r.item === i)!));
+/** Rows that only some services need. The others are on the board of the homepage. */
+const more: readonly Rate[] = [
+  { item: "Your old data", note: "One clean sheet, or lists in many places", tell: "Tell us where your lists are now." },
+  { item: "Tools to connect", note: "One sheet, or several programs", tell: "Tell us which programs you use today." },
+  { item: "Steps", note: "One reminder, or a whole chain", tell: "Tell us what happens first, and what last." },
+];
+const rows = (...items: string[]) => items.map((i) => [...more, ...rateBoard.rows].find((r) => r.item === i)!);
 
 /** What decides the cost of each service. */
 export const ratesFor: Record<string, readonly Rate[]> = {
   "business-websites": rows("Pages and screens", "Languages", "Text and photos", "Hosting and domain"),
   "online-stores": rows("Selling online", "Pages and screens", "Text and photos", "Hosting and domain"),
   "android-apps": rows("Pages and screens", "Logins and stages", "Languages", "Text and photos"),
+  "web-apps": rows("Logins and stages", "Pages and screens", "Your old data", "Hosting and domain"),
+  "dashboards": rows("Tools to connect", "Pages and screens", "Logins and stages", "Your old data"),
+  "workflow-automation": rows("Tools to connect", "Steps", "Logins and stages", "Text and photos"),
   "web-apps-and-crm": rows("Logins and stages", "Pages and screens", "Your old data", "Hosting and domain"),
 };
 
@@ -64,4 +72,21 @@ export const ownProducts = {
   editor: "The ClipGenius editor: transcript on the left, the vertical clip in the middle, clip settings on the right and a timeline below",
   clip: "A finished clip, playing",
   missing: "A real screen of BhaktiNagari goes here",
+} as const;
+
+/** Web apps: the same tool, opened by three people of the example coaching centre. */
+export const logins = {
+  h2: "One tool, three logins",
+  text: "A coaching centre as an example. Everyone opens the same address and sees a different part of it.",
+  head: ["What is in it", "Owner", "Teacher", "Parent"],
+  rows: [["Students", "All", "Own batches", "Own child"], ["Fees and receipts", "All", "", "Own child"], ["Timetable", "Can change it", "Can see it", "Can see it"], ["Reports", "All", "Own batches", ""]],
+  no: "Not shown",
+} as const;
+
+/** Dashboards: what the numbers are read from. */
+export const sources = {
+  h2: "Where the numbers come from",
+  text: "We connect what allows it. If one of your tools cannot share its data, we tell you before any work starts.",
+  items: [["Billing software", "Sales, bills and dues"], ["Excel or Google Sheets", "Lists you already keep"], ["Your website or store", "Orders and enquiries"], ["Your app or CRM", "Bookings and follow-ups"], ["You", "One short form a day, for what sits only in your head"]],
+  to: "One screen",
 } as const;

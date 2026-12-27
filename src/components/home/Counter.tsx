@@ -8,7 +8,7 @@ import { Preview } from "../market/Preview";
 import { things } from "../market/things";
 import { CounterMotion } from "./CounterMotion";
 
-/** Scene 3. One counter and one phone. What lies on the counter today goes under the phone and comes up on its screen (M5). */
+/** Scene 2. The six services in the order of the menu. One counter and one phone. What lies on the counter today goes under the phone and comes up on its screen (M5). */
 export function Counter({ t = en }: { t?: Words }) {
   const { home, services, stages, spoken } = t;
   return (
@@ -31,7 +31,7 @@ export function Counter({ t = en }: { t?: Words }) {
                 <h3>{service.name}</h3>
                 <p>{service.line}</p>
                 <ul>{service.get.map((g) => <li key={g}><Icon name="tick" size={20} />{g}</li>)}</ul>
-                <Link href={s.href} className="go">{s.link}<Icon name="arrow" size={20} /></Link>
+                <p className="ct-links"><Link href={service.href} className="go">{s.link}<Icon name="arrow" size={20} /></Link>{s.also && <Link href={s.also[0]} className="go">{s.also[1]}</Link>}</p>
               </div>
             </article>
           );

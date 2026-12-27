@@ -81,6 +81,62 @@ export function PackedParcel() {
   );
 }
 
+/** A pad of receipts with its pink and yellow copies, and the pen that writes them. */
+export function ReceiptBook() {
+  return (
+    <g>
+      <path fill={SHADE} d="M4 0h156l18 14H20z" />
+      <path fill="#efcf74" d="M12-206h152V-4H12z" /><path fill="#e9a99c" d="M6-211h152V-2H6z" /><path fill="#fffdf4" d="M0-216h152V0H26L0-22z" /><path fill="#dcd5bd" d="M0-22h26V0z" />
+      <path fill={paint.teal[0]} d="M0-238h152v30H0z" /><path fill={paint.teal[1]} d="M118-238h34v30h-34z" /><path fill={paint.steel[0]} d="M30-242h18v8H30zM104-242h18v8h-18z" />
+      <path fill="none" stroke="#a5b4ae" strokeWidth="1.600" strokeDasharray="3 3" d="M0-201h152" />
+      <Word x={14} y={-172} s={24} c="#0b1b2a" anchor="start">Receipt</Word><text x="138" y="-172" fontSize="16" fill="#97200f" textAnchor="end" className="word">214</text>
+      <path fill="none" stroke="#0b1b2a" strokeOpacity=".4" strokeWidth="1.600" d="M14-143h124M14-115h124M14-87h124M14-59h52" />
+      <path fill="none" stroke="#1f4a8a" strokeWidth="2.800" strokeLinecap="round" d="M20-149q6-12 11-2t9-3 9 1 10-4 10 5M20-121q8-11 13-1t12-3 8 3M20-93q5-11 11-1t10-3 11 2 9-3" />
+      <path fill="#fff" stroke="#0b1b2a" strokeWidth="2.400" d="M80-73h58v28H80z" /><path fill="none" stroke="#1f4a8a" strokeWidth="2.800" strokeLinecap="round" d="M90-52q3-13 9-13t0 11M108-65v13M118-65h9l-6 13" />
+      <path fill="none" stroke="#1f4a8a" strokeWidth="2.200" strokeLinecap="round" d="M92-18q10-20 16-8t-10 6q16-4 22-8t12 6" />
+      <g transform="translate(172 0) rotate(9)"><path fill={SHADE} d="M6-4l10 6h-8z" /><path fill={paint.red[0]} d="M-6-142H6V-16H-6z" /><path fill={paint.red[1]} d="M1-142h5V-16H1z" /><path fill="#0b1b2a" d="M-6-158H6v18H-6zM6-154h4v34H6z" /><path fill={paint.steel[1]} d="M-6-16H6L1.500-2h-3z" /></g>
+    </g>
+  );
+}
+
+/** The shop calculator at closing time, with the day's sums on a strip of paper. */
+export function DeskCalculator() {
+  const keys = ["C", "", "", "", "7", "8", "9", "", "4", "5", "6", "", "1", "2", "3", "", "0", "", "", ""];
+  return (
+    <g>
+      <path fill={SHADE} d="M0 0h176l18 15H18z" />
+      <path fill="#fffdf4" d="M38-190v-52q0-10 12-10h70q10 0 10 10v52z" /><path fill="#dcd5bd" d="M104-252h16q10 0 10 10v52h-10v-44z" />
+      <path stroke="#0b1b2a" strokeOpacity=".55" strokeWidth="2.600" d="M62-238h34M54-227h42M66-216h30M48-206h48" />
+      <path fill={paint.steel[0]} d="M0-184q0-12 12-12h150q12 0 12 12V-10q0 10-12 10H12Q0 0 0-10z" /><path fill={paint.steel[1]} d="M144-196h18q12 0 12 12V-10q0 10-12 10h-18z" /><path fill="#0b1b2a" d="M28-196h112v8H28z" />
+      <path fill="#0b1b2a" d="M12-180h150v48H12z" /><path fill="#bfe3c8" d="M18-174h138v36H18z" /><path fill="#9fcdac" d="M124-174h32v36h-32z" /><text x="148" y="-147" fontSize="27" fill="#12301e" textAnchor="end" className="word word-num">18,450</text>
+      {keys.map((k, i) => {
+        const [x, y] = [13 + (i % 4) * 38, -122 + Math.floor(i / 4) * 23.500];
+        const last = i % 4 === 3;
+        return <g key={i}><path fill={i === 0 ? paint.red[0] : i === 19 ? paint.gold[0] : last ? paint.ink[0] : "#fff"} d={`M${x} ${y}h34v18.500h-34z`} /><path fill="#0b1b2a" opacity=".2" d={`M${x} ${y + 15.500}h34v3h-34z`} />{k && <text x={x + 17} y={y + 14} fontSize="14" textAnchor="middle" fill={i === 0 ? "#fff" : "#0b1b2a"} className="word">{k}</text>}</g>;
+      })}
+    </g>
+  );
+}
+
+/** An alarm clock with two bells, and the notes that hang on it. */
+export function AlarmClock() {
+  return (
+    <g>
+      <path fill={SHADE} d="M4 0h166l18 14H20z" />
+      <path fill={paint.ink[1]} d="M40-34l16 10L38 2 24 0zM136-34l-16 10 18 26 14-2z" />
+      <path fill="none" stroke={paint.ink[1]} strokeWidth="7" d="M52-196q36-36 72 0" />
+      <path fill={paint.brass[0]} d="M12-160q-8-38 28-46 14-2 26 8L20-150z" /><path fill={paint.brass[1]} d="M12-160q-1-7 1-14l24 5-17 19z" /><path fill={paint.brass[0]} d="M164-160q8-38-28-46-14-2-26 8l46 48z" /><path fill={paint.brass[1]} d="M164-160q8-38-28-46 14 12 8 34l12 22z" />
+      <path fill={paint.steel[1]} d="M85-214h6v22h-6zM80-220h16v11H80z" />
+      <circle cx="88" cy="-98" r="84" fill={paint.red[0]} /><path fill={paint.red[1]} d="M124-174a84 84 0 010 152q30-34 30-76t-30-76z" />
+      <circle cx="88" cy="-98" r="68" fill="#fffdf4" /><path fill="#0b1b2a" opacity=".1" d="M88-166a68 68 0 00-68 68q0 6 1 11 8-60 67-65 52-4 67 40a68 68 0 00-67-54z" />
+      {rep(12, (i) => <path key={i} fill="#0b1b2a" transform={`rotate(${i * 30} 88 -98)`} d={i % 3 ? "M86.500-160h3v9h-3z" : "M85-161h6v15h-6z"} />)}
+      <path fill="#0b1b2a" transform="rotate(-58 88 -98)" d="M84-134h8v42h-8z" /><path fill="#0b1b2a" transform="rotate(32 88 -98)" d="M85.500-152h5v60h-5z" /><circle cx="88" cy="-98" r="6.500" fill={paint.red[0]} />
+      <g transform="translate(118 -58) rotate(7)"><path fill={SHADE} d="M4 5h66v62H4z" /><path fill="#ffd866" d="M0 0h66v62H0z" /><path fill="#eec03c" d="M0 0h66v11H0z" /><path stroke="#0b1b2a" strokeOpacity=".65" strokeWidth="3" d="M9 25h42M9 36h34M9 47h38" /></g>
+      <g transform="translate(-14 -52) rotate(-8)"><path fill={SHADE} d="M4 5h54v52H4z" /><path fill="#bfe3d6" d="M0 0h54v52H0z" /><path fill="#98cbb9" d="M0 0h54v10H0z" /><path stroke="#0b1b2a" strokeOpacity=".65" strokeWidth="3" d="M8 22h30M8 32h36" /></g>
+    </g>
+  );
+}
+
 /** One counter object on its own, for a product stage or a card. */
 export function Counter({ children, w = 240, h = 270, x = 20 }: { children: ReactNode; w?: number; h?: number; x?: number }) {
   return <svg viewBox={`${-x} ${-h} ${w} ${h + 18}`} className="draw" aria-hidden="true">{children}</svg>;

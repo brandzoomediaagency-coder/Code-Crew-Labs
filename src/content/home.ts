@@ -8,7 +8,7 @@ export const home = {
     clientsText: "Each one is live. Open it on your own phone.",
     all: "See all our work",
   },
-  build: { h2: "What we build, and what it replaces", today: "Today", then: "On the screen" },
+  build: { h2: "What we build, and how it helps you", today: "Today", then: "On the screen" },
   cost: {
     h2: "You know the cost before we start.",
     text: "We talk once, then write down what will be built, what will not, and the cost. Work starts only after you say yes.",

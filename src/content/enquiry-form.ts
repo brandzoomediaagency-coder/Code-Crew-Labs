@@ -1,5 +1,7 @@
+import { needs } from "./enquiry";
+
 /** Text and rules for the contact form. Used by the page and by the server, so both agree. */
-export const formNeeds = ["Business website", "Online store", "Android app", "Web app or CRM", "Support or changes", "Something else"] as const;
+export const formNeeds = [...needs, "Something else"] as const;
 
 export type EnquiryValues = { name: string; phone: string; email: string; need: string; message: string };
 export type EnquiryErrors = Partial<Record<keyof EnquiryValues, string>>;

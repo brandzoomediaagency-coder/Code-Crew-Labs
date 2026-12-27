@@ -5,8 +5,8 @@ import { faqDataFrom, pageMeta, studioData, websiteData } from "@/lib/seo";
 
 export const metadata = pageMeta({
   path: "/",
-  title: "Code Crew Labs: websites and apps, built in New Delhi",
-  description: "Business websites, online stores, Android apps and CRMs, designed and built in New Delhi. You own the code. Get a quote on WhatsApp.",
+  title: "Code Crew Labs: apps, websites and software, built in New Delhi",
+  description: "Android apps, websites, web apps, dashboards, CRM and workflow automation, built in New Delhi. You own the code. Get a quote on WhatsApp.",
   share: "home",
 });
 

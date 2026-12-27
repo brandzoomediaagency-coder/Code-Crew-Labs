@@ -60,7 +60,8 @@
 .head-bar { position: absolute; inset: 0 0 auto; }
 .head-in { display: flex; align-items: center; gap: 26px; height: 60px; }
 .head-logo { margin-right: auto; padding: 10px 0; } .head-logo img { width: auto; height: 27px; }
-.head nav { display: none; gap: 26px; } .head nav a { padding: 10px 0; font-weight: 550; text-underline-offset: 6px; text-decoration-thickness: 2px; } .head nav a:hover { text-decoration-line: underline; text-decoration-color: #ffb31a; }
+.head-in nav { display: none; gap: 26px; } .head-in nav a, .head-services { padding: 10px 0; font-weight: 550; text-underline-offset: 6px; text-decoration-thickness: 2px; } .head-in nav a:hover { text-decoration-line: underline; text-decoration-color: #ffb31a; }
+.head-services { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; cursor: pointer; } .head-services svg { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); } .head:has(.drop-menu:popover-open) .head-services svg { transform: rotate(180deg); } .head-services:hover { text-decoration: underline; text-decoration-color: #ffb31a; text-decoration-thickness: 2px; }
 .head-lang { line-height: 1; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: 0 -7px; padding: 0 7px; font-family: var(--font-hindi-name), var(--font-anek), sans-serif; font-weight: 650; }
 .head-lang span { position: relative; top: 3px; } .head-in .head-lang svg { display: none; }
 .head .head-quote { display: none; }
@@ -74,12 +75,24 @@
 .sheet-menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 8px 20px 28px; border: 0; background: #fff; color: #0b1b2a; overflow-y: auto; }
 .sheet-menu > button { display: flex; margin-left: auto; }
 .sheet-menu nav { display: grid; margin: 18px 0 26px; } .sheet-menu nav a { padding: 13px 0; border-bottom: 2px solid #dbe6e2; font-size: 31px; line-height: 1.15; font-weight: 700; letter-spacing: -0.014em; text-decoration: none !important; }
+.sheet-menu .sheet-services { margin: 4px 0 20px; } .sheet-services > p { font-size: 19px; font-weight: 650; } .sheet-services ul { margin-top: 4px; }
+.sheet-menu .sheet-services a { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 7px 0; border-bottom-width: 1.5px; font-size: 21px; } .sheet-services a svg { flex: none; color: #00707b; } .sheet-services a > span { display: grid; } .sheet-services a > span > span { display: none; }
+.sheet-services + nav { margin-top: 0; } .sheet-services + nav a { font-size: 24px; }
 .sheet-menu > div { display: grid; gap: 14px; justify-items: start; } .sheet-menu .btn { width: 100%; }
 @media (min-width: 900px) {
   .head { height: 78px; } .head-in { height: 78px; } .head-logo img { height: 35px; }
   .head-in nav { display: flex; } .head .head-quote { display: inline-flex; } .head-in > .head-menu { display: none; }
   .head[data-small] .head-in { height: 60px; } .head[data-small] .head-logo img { height: 29px; }
 }
+
+/* The services in the menu bar. The panel comes down under the bar like a shutter. */
+.drop-menu { position: absolute; inset: 78px 0 auto; width: 100%; max-width: none; margin: 0; padding: 26px 0 24px; border: 0; background: #fff; color: #0b1b2a; --ring: #00707b; box-shadow: 0 -2.5px 0 var(--ink), 0 9px 0 var(--ink), 0 24px 0 #0b1b2a26; overflow: visible; }
+.head[data-small] .drop-menu { position: fixed; top: 62px; }
+.drop-menu:popover-open { animation: shutter 0.24s cubic-bezier(0.22, 1, 0.36, 1); } @keyframes shutter { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0 0 -40px); } }
+.drop-menu ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 28px; } .drop-menu li a { display: flex; gap: 16px; height: 100%; margin: 0 -14px; padding: 14px; border-radius: 4px; transition: background-color 0.14s; } .drop-menu li a:hover { background: #ffe3a8; } .drop-menu li svg { flex: none; color: #00707b; } .drop-menu li a:hover svg { color: #0b1b2a; }
+.drop-menu li b { display: block; font-size: 20px; line-height: 1.25; } .drop-menu li a > span > span { display: block; margin-top: 2px; font-size: 16px; line-height: 1.4; }
+.drop-menu nav > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 40px; margin-top: 14px; padding-top: 10px; border-top: 2px solid #dbe6e2; } .drop-menu nav > div a { display: inline-block; padding: 9px 0; font-weight: 650; text-decoration: underline; text-decoration-color: #ffb31a; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (max-width: 899px) { .drop-menu { display: none; } }
 
 /* ---------- E2 phone bar ---------- */
 .action-bar { position: fixed; inset: auto 0 0; z-index: 19; display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -2.5px 0 #0b1b2a; transform: translateY(110%); visibility: hidden; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.28s; }
@@ -129,6 +142,12 @@ body:has(:is(input:not([type="radio"], [type="checkbox"]), textarea, select):foc
 .store-photo { position: relative; flex: 1; min-height: 0; } .store-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
 .store-shelf ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9em; padding: 0 1.1em; } .store-shelf li img { width: 100%; height: auto; aspect-ratio: 1.25; object-fit: cover; border-radius: 4px; margin-bottom: 0.3em; } .store-shelf li > * { display: block; }
 .store-order { display: flex; flex-direction: column; padding: 1.1em; background: #eef3f1; } .store-order > p:first-child { font-size: 1.15em; } .store-order li { display: flex; justify-content: space-between; padding: 0.55em 0; border-bottom: 1px solid #c5d5cf; } .store-order li:last-child { border: 0; font-size: 1.12em; font-weight: 700; } .store-order .pv-btn { margin-top: auto; }
+
+/* the web app: a side menu and a list of people */
+.tool-wide { display: grid; grid-template-columns: 8.4em 1fr; height: 100%; background: #fff; font-size: 0.8em; white-space: nowrap; } .tool-wide > div { display: flex; flex-direction: column; min-width: 0; padding: 1.1em 1.4em 0.6em; } .tool-side { padding-top: 0.9em; background: #dbe6e2; } .tool-side li { padding: 0.6em 1.1em; font-weight: 600; } .tool-side [data-on] { background: #fff; box-shadow: inset 0.35em 0 0 var(--accent); }
+.tool-rows { display: grid; flex: 1; grid-auto-rows: 1fr; margin-top: 0.5em; } .tool-rows li { display: grid; grid-template-columns: 1fr 1.7fr auto; align-items: center; gap: 1em; border-top: 1px solid #dbe6e2; } .tool-rows b { font-size: 1.12em; }
+/* the dashboard: figures on the left, the week and the shelf on the right */
+.dash-wide { display: grid; grid-template-columns: 1.02fr 1.6fr 1.05fr; grid-template-rows: auto minmax(0, 1fr); gap: 0.4em 1.5em; height: 100%; padding: 1em 1.4em 1.3em; background: #fff; font-size: 0.84em; white-space: nowrap; } .dash-wide .crm-top { grid-column: 1 / -1; } .dash-wide .pv-sums { grid-template-rows: 1.35fr 1fr; height: 100%; } .dash-wide .pv-sums li { display: grid; align-content: center; } .dash-wide .pv-week, .dash-wide .pv-low { margin-top: 0.6em !important; } .dash-wide .pv-low li { padding: 0.75em 0; }
 
 /* The flag points at the screen from the side of the old thing, where the wall is empty. */
 

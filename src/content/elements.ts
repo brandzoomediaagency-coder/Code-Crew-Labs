@@ -1,6 +1,14 @@
+import { menuFrom, service, services } from "./services";
+
 /** Words on the shared elements of the redesign: header, bars, cards, footer and the closed shop. */
 export const head = {
-  links: [["/#services", "What we build"], ["/work", "Our work"], ["/#process", "How it works"], ["/about", "About"]],
+  services: {
+    label: "Services",
+    items: menuFrom(services),
+    more: { text: "Want to sell online?", link: "See online stores", href: service("store").href },
+    ask: { text: "Not sure which one you need?", link: "Tell us the problem on WhatsApp", message: "Hello, I am not sure what I need. This is the problem in my work: " },
+  },
+  links: [["/work", "Our work"], ["/#process", "How it works"], ["/about", "About"]],
   contact: ["/contact", "Contact"],
   main: "Main",
   /** Only on the homepage, the one page that exists in both languages. */

@@ -3,7 +3,7 @@
 .word { font-family: var(--font-anek), sans-serif; font-weight: 700; font-stretch: 100%; }
 
 /* ---------- D1 painted board ---------- */
-.mk, .paint { --ink: #0b1b2a; --mist: #dbe6e2; --shade-60: #0b1b2a33; --ground: #ffb31a; --letters: #0b1b2a; --shade: #c8321f; --line: #0b1b2a; --lift: 0.07em; --lead: 0.98; }
+.mk, .hero, .paint { --ink: #0b1b2a; --mist: #dbe6e2; --shade-60: #0b1b2a33; --ground: #ffb31a; --letters: #0b1b2a; --shade: #c8321f; --line: #0b1b2a; --lift: 0.07em; --lead: 0.98; }
 .mk { position: relative; overflow-x: clip; }
 /* `--u1` is one pixel on a board of 370 px, and shrinks with smaller boards, so straps and tube keep their proportion. */
 .board { --u1: min(1px, 0.27cqw); position: absolute; container-type: inline-size; }
@@ -42,8 +42,7 @@
 .fold i, .fold-flap, .fold-name { position: absolute; transform-origin: 0 0; will-change: transform; }
 .fold-flap { transform-origin: 50% 0; }
 .fold-name { container-type: size; transform-origin: 50% 50%; }
-.mk-stage[data-first] .handset { animation: phone-shows 0.01s 4s both; }
-@keyframes phone-shows { from { opacity: 0; } to { opacity: 1; } }
+.mk-stage[data-first] .handset { opacity: 0; }
 .mk[data-typing] .mk-device { opacity: 0; transition: opacity 0.16s ease-out; }
 
 /* ---------- phone ---------- */
@@ -59,8 +58,6 @@
 .mk-example { position: absolute; top: calc(var(--pw) * 0.2); left: 100%; margin-left: -6px; z-index: -1; padding: 5px 10px 5px 14px; background: #c8321f; color: #fff; font-size: 14px; line-height: 1.3; font-weight: 600; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%); }
 
 /* ---------- controls ---------- */
-.mk h1 { text-wrap: wrap; }
-.mk h1 span { display: inline; }
 .mk-lead { max-width: 28em; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; text-wrap: pretty; }
 .mk-name label, .chips legend { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 600; }
 .mk-field { position: relative; }
@@ -90,30 +87,61 @@
 .say { position: relative; min-width: 0; overflow-wrap: anywhere; max-width: 460px; padding: 9px 14px 10px; border-radius: 0 8px 8px 8px; background: #d9f3dc; font-size: 15.5px; line-height: 1.4; }
 .say::before { content: ""; position: absolute; top: 0; right: 100%; border: 6px solid; border-color: #d9f3dc #d9f3dc #0000 #0000; }
 
-/* ---------- hero layout, phone first ---------- */
-/* On a phone the visitor's board is the roof: full width, and it stays on top while the field is in use. Then the
-   words, the field and the chips, and below them his shop in the lane. */
-.mk { --pad: 20px; --pw: 244px; }
-.mk h1 { font-family: var(--font-narrow), sans-serif; font-stretch: normal; font-size: 55px; line-height: 0.88; letter-spacing: -0.022em; }
-.mk-stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 146px auto auto auto auto auto auto; }
-/* The track ends below the field, so the board lets go before the website comes into view. */
+/* ---------- 1. the banner, phone first ---------- */
+/* What we do in the biggest letters, how it helps in one sentence, two buttons, the six services, and the lane. */
+.hero { --pad: 20px; position: relative; isolation: isolate; z-index: 18; overflow-x: clip; }
+.hero h1 { font-family: var(--font-narrow), sans-serif; font-stretch: normal; font-size: min(15.6vw, 64px); line-height: 0.9; letter-spacing: -0.022em; text-wrap: balance; }
+.hero h1 span { display: inline; }
+.hero-words { display: grid; gap: 14px; padding-block: 14px 22px; }
+.hero-lead { max-width: 34em; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.45; text-wrap: pretty; }
+.hero-go { display: grid; gap: 4px; justify-items: start; margin-top: 4px; } .hero-go .btn { width: 100%; min-height: 58px; font-size: 18px; }
+.hero-see { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-size: 18px; font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: #ffb31a; } .hero-see svg { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); } .hero-see:hover svg { transform: translateY(3px) rotate(90deg); } .hero-see svg { transform: rotate(90deg); }
+/* The bar of services is the painted fascia over the lane. */
+.hero-bar { position: relative; z-index: 2; background: var(--ink); color: #fff; --ring: #ffb31a; }
+.hero-bar ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; padding-block: 8px; }
+.hero-bar a { display: flex; align-items: center; gap: 10px; min-height: 50px; font-size: 17px; line-height: 1.15; font-weight: 650; text-underline-offset: 7px; text-decoration-thickness: 2px; } .hero-bar a:hover { text-decoration-line: underline; text-decoration-color: #ffb31a; } .hero-bar svg { flex: none; color: #ffb31a; }
+.hero-lane { position: relative; height: 560px; overflow: hidden; background: linear-gradient(#0000 460px, #cfd8d4 0); }
+.hero-lane > .draw { position: absolute; bottom: 0; left: 50%; width: 1560px; max-width: none; margin-left: -780px; }
+.hero-lane > .board { top: 34px; left: calc(50% - 160px); width: 320px; height: 76px; }
+.hero-screens { --pw: 208px; position: absolute; bottom: 20px; left: calc(50% - var(--pw) / 2); } .hero-screens .laptop { display: none; }
+@media (min-width: 600px) and (max-width: 899px) { .hero h1 { font-size: 84px; } .hero-bar ul { grid-template-columns: repeat(3, 1fr); } .hero-go { display: flex; flex-wrap: wrap; gap: 10px 24px; } .hero-go .btn { width: auto; } }
+
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-rows: auto auto auto minmax(26.500vw, 1fr); min-height: max(640px, 100svh); }
+  .hero-words { grid-template-columns: minmax(0, 1fr) auto; column-gap: 60px; row-gap: 18px; align-items: end; padding-block: 4px 24px; }
+  .hero h1 { grid-column: 1 / 3; font-size: clamp(74px, min(8.6vw, 13svh), 146px); line-height: 0.86; } .hero h1 span { display: block; }
+  .hero-go { display: flex; align-items: center; gap: 28px; margin: 0; } .hero-go .btn { width: auto; }
+  .hero-bar ul { display: flex; justify-content: space-between; gap: 18px; padding-block: 0; } .hero-bar a { min-height: 66px; font-size: clamp(16px, 1.4vw, 20px); white-space: nowrap; }
+  .hero-lane { container-type: inline-size; height: auto; background: none; }
+  .hero-lane > .draw { left: 0; width: 100%; margin: 0; }
+  .hero-lane > .board { --u: calc(100cqw / 1760); top: auto; bottom: calc(var(--u) * 364); left: calc(var(--u) * 640); width: calc(var(--u) * 480); height: calc(var(--u) * 86); }
+  .hero-screens { --lw: 31cqw; left: auto; right: 2.6cqw; bottom: 1.2cqw; display: flex; align-items: flex-end; }
+  .hero-screens .laptop { display: block; } .hero-screens .phone-stand .mk-example { left: auto; right: 100%; top: 1.3cqw; margin: 0 -6px 0 0; padding: 0.3em 0.9em 0.3em 1.2em; font-size: clamp(12px, 1cqw, 16px); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%); } .hero-screens .phone-stand { --pw: 11.6cqw; margin-left: -4.4cqw; } .hero-screens .site-wide { font-size: 0.92cqw; }
+  /* So small a screen carries one headline, one button and two facts. */
+  .hero-screens .site-words p:nth-child(2), .hero-screens .site-wide li:last-child { display: none; } .hero-screens .site-words { gap: 1em; bottom: 2.7em; } .hero-screens .site-words b { font-size: 2.1em; } .hero-screens .site-wide ul { justify-content: start; gap: 2em; height: 2.7em; }
+}
+
+/* ---------- 3. the visitor's own name, phone first ---------- */
+/* On a phone the board is the roof of the scene: full width. It stays on top only while the field is in use. */
+.mk { --pad: 20px; --pw: 244px; background: #e7efec; }
+.mk-stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 146px auto auto auto auto auto auto; padding-top: 18px; }
+/* The track ends below the field, so the board lets go before the app comes into view. */
 .mk-track { z-index: 5; grid-row: 1 / 4; grid-column: 1; padding-top: 14px; pointer-events: none; }
-.mk-roof { position: sticky; top: 0; height: 112px; margin: 0 -8px; }
+.mk-roof { position: relative; height: 112px; margin: 0 -8px; } .mk:has(.mk-field input:focus) .mk-roof { position: sticky; top: 62px; }
 .mk-roof .board-strap, .mk-roof .board-tube { display: none; }
 .mk-roof::after { content: ""; position: absolute; inset: 100% 0 auto; z-index: -1; height: 16px; background: repeating-linear-gradient(#c9d6d1 0 6px, #a9bab4 6px 8px); }
 .mk-words { display: contents; }
-.mk h1, .mk-lead, .mk-name, .mk-trades, .mk-act { position: relative; z-index: 2; grid-column: 1; margin-inline: var(--pad); }
-.mk h1 { grid-row: 2; padding-top: 12px; }
+.mk h2, .mk-lead, .mk-name, .mk-trades, .mk-act { position: relative; z-index: 2; grid-column: 1; margin-inline: var(--pad); }
+.mk h2 { grid-row: 2; padding-top: 14px; }
 .mk-name { grid-row: 3; margin-top: 16px; }
 .mk-lead { grid-row: 4; margin-top: 14px; }
-.mk-scene { position: relative; z-index: 1; grid-row: 6; grid-column: 1; margin-top: 16px; overflow: hidden; background: linear-gradient(#0000 310px, #cfd8d4 0); }
-.mk-scene > .draw { position: absolute; top: -134px; left: 50%; width: 1560px; max-width: none; margin-left: -780px; }
-/* His board waits in the doorway and folds into the website when he gets there (see `waiting` in MarketHero). */
+.mk-scene { position: relative; z-index: 1; grid-row: 6; grid-column: 1; margin-top: 16px; }
+/* His board waits here and folds into the app when he gets there (see `waiting` in TryIt). */
 .mk-scene > .board { top: 40px; left: calc(50% - 165px); width: 330px; height: 76px; }
 .mk-trades { grid-row: 5; margin: 16px 0 0; }
-.mk-device { z-index: 3; grid-row: 6; grid-column: 1; justify-self: center; margin-block: 52px 22px; }
+.mk-device { z-index: 3; grid-row: 6; grid-column: 1; justify-self: center; margin-block: 40px 22px; }
 .mk-views { margin-top: 12px; }
-.mk-act { grid-row: 7; margin-block: 20px 28px; }
+.mk-act { grid-row: 7; margin-block: 20px 36px; }
 .mk-bubble { margin-top: 14px; }
 .chip svg { flex: none; }
 
@@ -125,36 +153,20 @@
   .mk-trades .chip { flex: none; }
   .mk-buttons { display: grid; }
 }
-@media (min-width: 600px) and (max-width: 899px) {
-  .mk { --pad: 40px; --pw: 280px; }
-  .mk h1 { font-size: 84px; }
-}
+@media (min-width: 600px) and (max-width: 899px) { .mk { --pad: 40px; --pw: 280px; } }
 
 @media (min-width: 900px) {
-  .mk { --pad: max(32px, calc((100vw - 1280px) / 2 + 20px)); --pw: clamp(180px, 23svh, 232px); }
-  .mk h1 { margin: 0; padding: 0; font-size: clamp(74px, min(8.6vw, 13.2svh), 146px); line-height: 0.86; }
-  .mk h1 span { display: block; }
+  .mk { --pw: clamp(250px, 38svh, 316px); background: linear-gradient(#e7efec 0 calc(100% - 106px), #a9c3ba 0 calc(100% - 102px), #c3d5ce 0); }
   .mk-track { display: none; }
-  .mk-stage { min-height: max(640px, calc(100svh - 78px)); grid-template-columns: var(--pad) minmax(240px, 1fr) auto auto var(--pad); grid-template-rows: auto auto minmax(calc(100vw * 0.265), 1fr); }
-  .mk-stage::before { content: ""; grid-row: 2; grid-column: 1 / 6; background: var(--ink); }
-  .mk-words { position: relative; z-index: 2; display: block; grid-row: 1; grid-column: 2 / 5; padding: 2px 0 20px; }
-  .mk-lead { position: absolute; right: 0; bottom: 22px; width: 24vw; max-width: 350px; margin: 0; }
-  .mk-name, .mk-trades, .mk-buttons > .btn { grid-row: 2; align-self: end; margin: 16px 0 20px; }
-  .mk-name { grid-column: 2; color: #fff; } .mk-trades { grid-column: 3; margin-left: 24px; color: #fff; } .mk-trades legend { margin-bottom: 14px; }
-  .mk-trades > div { padding-bottom: 8px; }
-  .mk-trades .chip svg { display: none; } .mk-trades .chip span { padding: 0 14px; }
-  .mk-name input { border-color: #fff; } .mk-name input:focus-visible { outline-color: #ffb31a; }
-  .mk-trades .chip span { color: var(--ink); } .mk-trades .chip input:checked + span { background: #ffb31a; color: var(--ink); } .mk-trades .chip input:focus-visible + span { outline-color: #fff; }
-  .mk-act, .mk-act .mk-buttons { display: contents; }
-  .mk-buttons > .btn { position: relative; z-index: 2; grid-column: 4; margin-left: 24px; }
-  .mk-bubble { display: none; }
-  .mk-scene { grid-row: 3; grid-column: 1 / 6; margin: 0; container-type: inline-size; height: auto; overflow: hidden; background: none; }
-  .mk-scene > .draw { top: auto; bottom: 0; left: 0; width: 100%; margin: 0; }
-  .mk-scene > .board { --u: calc(100cqw / 1760); top: auto; bottom: calc(var(--u) * 364); left: calc(var(--u) * 640); width: calc(var(--u) * 480); height: calc(var(--u) * 86); }
-  .mk-device { grid-row: 3; grid-column: 1 / 6; justify-self: start; align-self: end; margin: 0 0 10px 66vw; }
-  .mk-views { position: absolute; left: calc(100% + 14px); bottom: 0; width: 104px; grid-template-columns: 1fr; margin: 0; }
+  .mk-stage { grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: auto auto auto auto 1fr; column-gap: 64px; max-width: 1280px; margin-inline: auto; padding: 92px 20px 78px; }
+  .mk h2, .mk-lead, .mk-name, .mk-trades, .mk-act { margin-inline: 0; }
+  .mk-words { display: grid; grid-row: 1; grid-column: 1; gap: 14px; } .mk h2 { max-width: 9.5em; padding: 0; } .mk-lead { margin: 0; }
+  .mk-scene { grid-row: 2; grid-column: 1; height: 158px; margin: 50px 0 0; } .mk-scene > .board { inset: 0 auto auto 0; width: min(100%, 620px); height: 100%; }
+  .mk-name { grid-row: 3; grid-column: 1; width: min(100%, 620px); margin-top: 34px; } .mk-trades { grid-row: 4; grid-column: 1; margin: 18px 0 0; }
+  .mk-act { grid-row: 5; grid-column: 1; margin: 24px 0 58px; } .mk-bubble { display: none; }
+  .mk-device { grid-row: 1 / 6; grid-column: 2; justify-self: start; align-self: end; margin: 0; }
+  .mk-views { position: absolute; left: calc(100% + 18px); bottom: 0; width: 118px; grid-template-columns: 1fr; margin: 0; }
   .mk-views > i { inset: 0 0 auto; width: auto; height: calc(100% / 3); transform: translateY(calc(var(--at) * 100%)); }
-  .mk-save { position: relative; z-index: 2; grid-row: 3; grid-column: 1 / 6; justify-self: start; align-self: end; min-height: 44px; margin: 0 0 7px 36.4vw; background: #fff; font-size: 16px; }
 }
 
 /* ---------- inside the phone ---------- */
@@ -234,6 +246,25 @@
 .pv-leads li[data-stage="0"] { box-shadow: inset 0.28em 0 0 #ffb31a; } .pv-leads li[data-stage="2"] { box-shadow: inset 0.28em 0 0 #3f8f55; }
 .pv-leads b { font-size: 1.1em; } .pv-leads i, .pv-leads em { font-style: normal; } .pv-leads i { grid-column: 2; grid-row: 2; text-align: right; } .pv-leads em { grid-column: 2; grid-row: 1; text-align: right; font-weight: 600; }
 
+/* ---------- the web app, the dashboard and the chain of steps ---------- */
+.pv-tool, .pv-dash, .pv-flow { display: flex; flex: 1 !important; flex-direction: column; min-height: 0; padding: 0.9em 0.95em 1em; }
+.pv-tool-top, .pv-dash-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6em; } .pv-dash-top p + p { font-size: 0.82em; color: #41535f; }
+.pv-sums { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5em; margin-top: 0.6em !important; font-size: 0.86em; line-height: 1.25; } .pv-sums li { padding: 0.45em 0.7em 0.5em; border-radius: 4px; background: var(--mist); } .pv-sums b { display: block; font-size: 1.7em; line-height: 1.15; }
+.pv-sums-first { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } .pv-sums-first li:first-child { grid-column: 1 / -1; background: var(--ink); color: #fff; } .pv-sums-first li:first-child b { font-size: 2.3em; }
+.pv-people { display: grid; flex: 1; grid-auto-rows: minmax(0, 4.4em); align-content: start; margin: 0.4em 0 0.8em !important; }
+.pv-people li { display: grid; grid-template-columns: 1fr auto; align-content: center; column-gap: 0.6em; border-bottom: 1px solid #dbe6e2; font-size: 0.9em; line-height: 1.3; } .pv-people b { font-size: 1.1em; } .pv-people span { grid-row: 2; color: #41535f; } .pv-people em { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.pv-people em, .tool-rows em { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.2em 0.6em 0.2em 0.45em; border-radius: 3px; background: #d5ecd8; font-style: normal; font-weight: 600; white-space: nowrap; } :is(.pv-people, .tool-rows) [data-paid="false"] em { background: #ffe0a0; }
+.pv-tool:has(.pv-switch input:checked) [data-paid="true"] { display: none; }
+.pv-week { display: flex; flex: 1; flex-direction: column; min-height: 0; margin-top: 0.8em !important; } .pv-week > p { font-weight: 650; }
+.pv-week ul { display: grid; flex: 1; grid-template-columns: repeat(7, 1fr); gap: 0.5em; min-height: 6.4em; margin-top: 0.3em !important; }
+.pv-week li { position: relative; display: grid; grid-template-rows: 1fr auto; justify-items: center; font-size: 0.78em; line-height: 1.5; } .pv-week i { align-self: end; width: 100%; max-width: 2.4em; height: calc((100% - 1.7em) * var(--h)); border-radius: 4px 4px 0 0; background: #9db4ad; } .pv-week span { width: 100%; border-top: 1.5px solid #0b1b2a; text-align: center; }
+.pv-week li b { position: absolute; bottom: calc((100% - 3.2em) * var(--h) + 1.55em); font-size: 1.05em; white-space: nowrap; opacity: 0; } .pv-week li:is([data-today], :hover) b { opacity: 1; } .pv-week ul:has(li:hover) li[data-today]:not(:hover) b { opacity: 0; } .pv-week [data-today] i { background: #00707b; } .pv-week [data-today] span { font-weight: 700; }
+.pv-low { margin-top: 0.7em !important; } .pv-low > p { font-weight: 650; } .pv-low li { display: flex; justify-content: space-between; padding: 0.32em 0; border-top: 1px solid #dbe6e2; font-size: 0.9em; }
+.pv-flow ol { position: relative; display: grid; flex: 1; grid-auto-rows: 1fr; margin: 0.5em 0 0; }
+.pv-flow li { position: relative; display: grid; grid-template-columns: 2.1em 1fr; align-content: center; column-gap: 0.75em; font-size: 0.93em; line-height: 1.28; } .pv-flow li + li::before { content: ""; position: absolute; left: calc(1.05em - 1.250px); top: calc(-50% + 1.25em); bottom: calc(50% + 1.25em); width: 2.5px; background: #9db4ad; }
+.pv-flow i { grid-row: 1 / 4; align-self: center; display: grid; place-items: center; width: 2.1em; height: 2.1em; background: #00707b; color: #fff; clip-path: polygon(25% 7%, 75% 7%, 100% 50%, 75% 93%, 25% 93%, 0 50%); } .pv-flow [data-auto="false"] i { background: #ffb31a; color: #0b1b2a; }
+.pv-flow span, .pv-flow em { grid-column: 2; font-size: 0.86em; color: #41535f; font-style: normal; } .pv-flow b { grid-column: 2; font-weight: 650; } .pv-flow [data-auto="false"] em { color: #0b1b2a; font-weight: 700; }
+.pv-flow-foot { padding-top: 0.6em !important; border-top: 1px solid #dbe6e2; font-size: 0.84em; color: #41535f; }
 
 /* While someone types on a phone, nothing may lie over the board. */
 @media (max-width: 899px) { body:has(#shop-name:focus) .consent { visibility: hidden; } }

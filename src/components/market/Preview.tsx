@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
-import type { Trade, View } from "@/content/market";
-import { apps, crms, previewWords, sentNote, sites, wides } from "@/content/previews";
+import type { CSSProperties, ReactNode } from "react";
+import type { Screen, Trade } from "@/content/market";
+import { apps, crms, dash, flow, previewWords, sentNote, sites, tool, wides } from "@/content/previews";
 import type { PreviewWords } from "@/content/words";
 import { accentOf } from "./frames";
 import { Icon, type IconName } from "./Icon";
@@ -9,7 +9,7 @@ import { Icon, type IconName } from "./Icon";
    form controls, and CSS (`:has`) shows the result. `id` keeps two previews on one page apart. */
 
 /** The English words. The Hindi homepage passes its own. */
-const english = { sentNote, sites, wides, apps, crms, ui: previewWords } as PreviewWords;
+const english = { sentNote, sites, wides, apps, crms, tool, dash, flow, ui: previewWords } as PreviewWords;
 type P = { id: string; w: PreviewWords };
 
 type Size = "wide" | "small" | "crop";
@@ -183,8 +183,59 @@ function CrmScreen({ trade, w }: { trade: Trade; w: PreviewWords }) {
   );
 }
 
+/** A web app for daily work: who has paid, who has not. */
+function ToolScreen({ id, w }: P) {
+  const t = w.tool;
+  return (
+    <div className="pv-tool">
+      <div className="pv-tool-top" data-settle=""><p className="pv-title">{t.title}</p><label className="pv-switch"><input type="checkbox" name={`${id}-due`} /><i />{t.dueOnly}</label></div>
+      <ul className="pv-sums" data-settle="">{t.sums.map(([k, n]) => <li key={k}><b>{n}</b>{k}</li>)}</ul>
+      <ul className="pv-people" data-settle="">{t.rows.map(([who, what, state, paid]) => <li key={who} data-paid={paid}><b>{who}</b><span>{what}</span><em><Icon name={paid ? "tick" : "clock"} size="1.200em" />{state}</em></li>)}</ul>
+      <p className="pv-btn" data-settle="">{t.action}</p>
+    </div>
+  );
+}
+
+/** Seven days of sales, today marked. One colour, because it is one shop. */
+function Week({ w }: { w: PreviewWords }) {
+  const { days, value, week } = w.dash;
+  const top = Math.max(...days.map(([, n]) => n));
+  return (
+    <div className="pv-week" data-settle="">
+      <p>{week}</p>
+      <ul>{days.map(([day, n], i) => <li key={day} data-today={i === days.length - 1 ? "" : undefined} style={{ "--h": n / top } as CSSProperties}><b>{value.replace("{n}", String(n))}</b><i /><span>{day}</span></li>)}</ul>
+    </div>
+  );
+}
+
+function DashScreen({ w }: P) {
+  const d = w.dash;
+  return (
+    <div className="pv-dash">
+      <div className="pv-dash-top" data-settle=""><p className="pv-title">{d.title}</p><p>{d.time}</p></div>
+      <ul className="pv-sums pv-sums-first" data-settle="">{d.sums.map(([k, n]) => <li key={k}><b>{n}</b>{k}</li>)}</ul>
+      <Week w={w} />
+      <div className="pv-low" data-settle=""><p>{d.low}</p><ul>{d.stock.map(([what, left]) => <li key={what}><span>{what}</span><b>{left}</b></li>)}</ul></div>
+    </div>
+  );
+}
+
+function FlowScreen({ w }: P) {
+  const f = w.flow;
+  return (
+    <div className="pv-flow">
+      <p className="pv-title" data-settle="">{f.title}</p>
+      <ol data-settle="">{f.steps.map(([when, what, auto]) => <li key={what} data-auto={auto}><i><Icon name={auto ? "tick" : "person"} size="1.250em" /></i><span>{when}</span><b>{what}</b><em>{auto ? f.auto : f.you}</em></li>)}</ol>
+      <p className="pv-flow-foot" data-settle="">{f.foot}</p>
+    </div>
+  );
+}
+
+const once = { tool: ToolScreen, dash: DashScreen, flow: FlowScreen } as const;
+
 /** What the phone shows under the painted header. */
-export function Preview({ trade, view, id = "pv", w = english }: { trade: Trade; view: View; id?: string; w?: PreviewWords }) {
+export function Preview({ trade, view, id = "pv", w = english }: { trade: Trade; view: Screen; id?: string; w?: PreviewWords }) {
+  if (view === "tool" || view === "dash" || view === "flow") { const One = once[view]; return <One id={`${id}-${view}`} w={w} />; }
   if (view === "app") return <AppScreen trade={trade} w={w} />;
   if (view === "crm") return <CrmScreen trade={trade} w={w} />;
   const Site = websites[trade];
@@ -202,6 +253,31 @@ export function CrmWide({ trade }: { trade: Trade }) {
           <section key={s} data-stage={i}><p className="crm-stage">{s}<b>{n}</b></p>{c.rows.filter((r) => r[3] === i).map(([who, need, when]) => <div key={who} className="crm-lead"><b>{who}</b><span>{need}</span><span>{when}</span></div>)}<More n={n - c.rows.filter((r) => r[3] === i).length} /></section>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** The fee register on a laptop: the same names as on the phone, as a table with a side menu. */
+export function ToolWide() {
+  return (
+    <div className="tool-wide">
+      <ul className="tool-side">{tool.menu.map((m) => <li key={m} data-on={m === "Fees" ? "" : undefined}>{m}</li>)}</ul>
+      <div>
+        <div className="crm-top"><b>{tool.title}</b><span>{tool.sums.map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ")}</span><i>{tool.action}</i></div>
+        <ul className="tool-rows">{tool.rows.map(([who, what, state, paid]) => <li key={who} data-paid={paid}><b>{who}</b><span>{what}</span><em><Icon name={paid ? "tick" : "clock"} size="1.200em" />{state}</em></li>)}</ul>
+      </div>
+    </div>
+  );
+}
+
+/** The dashboard on a laptop. */
+export function DashWide() {
+  return (
+    <div className="dash-wide">
+      <div className="crm-top"><b>{dash.title}</b><span>{dash.time}</span></div>
+      <ul className="pv-sums pv-sums-first">{dash.sums.map(([k, n]) => <li key={k}><b>{n}</b>{k}</li>)}</ul>
+      <Week w={english} />
+      <div className="pv-low"><p>{dash.low}</p><ul>{dash.stock.map(([what, left]) => <li key={what}><span>{what}</span><b>{left}</b></li>)}</ul></div>
     </div>
   );
 }

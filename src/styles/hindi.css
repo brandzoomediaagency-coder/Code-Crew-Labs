@@ -12,15 +12,14 @@ html:lang(hi) {
   & .rate-note { line-height: 1.4; }
 
   /* The two halves of the headline keep their own lines. */
-  & .mk h1 { font-family: var(--font-narrow), var(--font-anek-hindi), sans-serif; font-size: min(11.4vw, 54px); line-height: 1.16; }
-  & .mk h1 span { display: block; }
-  & .mk-lead { line-height: 1.6; }
+  & .hero h1 { font-family: var(--font-narrow), var(--font-anek-hindi), sans-serif; font-size: min(11.4vw, 54px); line-height: 1.16; }
+  & .hero h1 span { display: block; }
+  & .hero-lead, & .mk-lead { line-height: 1.6; }
   & .head-lang { font-family: var(--font-anek), sans-serif; } & .head-lang span { top: 0; }
 
-  @media (min-width: 640px) { & .mk h1 { font-size: 72px; } }
+  @media (min-width: 640px) { & .hero h1 { font-size: 72px; } }
   @media (min-width: 900px) {
-    & .mk-words { padding-top: 16px; }
-    & .mk h1 { font-size: clamp(56px, min(6.2vw, 10.4svh), 90px); line-height: 1.15; }
-    & .mk-lead { width: 23vw; max-width: 325px; }
+    & .hero-words { padding-top: 24px; }
+    & .hero h1 { font-size: clamp(56px, min(6.2vw, 10.4svh), 90px); line-height: 1.15; }
   }
 }

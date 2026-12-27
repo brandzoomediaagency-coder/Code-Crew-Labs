@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { inner, ratesFor } from "@/content/inner";
 import type { Trade } from "@/content/market";
 import { stages } from "@/content/stages";
-import { services } from "@/content/services";
+import { service } from "@/content/services";
 import { quoteLabel } from "@/content/home";
 import { site } from "@/content/site";
 import { bar } from "@/content/elements";
@@ -67,14 +67,14 @@ export const Built = ({ text }: { text: string }) => <div className="built"><h3>
 
 /** The other things on the same counter, each one a door to its page. */
 export function OtherThings({ slugs, title = inner.others }: { slugs: readonly string[]; title?: string }) {
-  const list = stages.filter((s) => slugs.some((x) => s.href.endsWith(x)));
+  const list = stages.filter((s) => slugs.some((x) => service(s.id).href.endsWith(`/${x}`)));
   return (
     <nav className="others" aria-label={title} data-count={list.length}>
       <div className="wrap"><h2>{title}</h2></div>
       <ul>
         {list.map((s) => {
-          const service = services.find((x) => x.id === s.id)!;
-          return <li key={s.id}><Link href={s.href}><Thing id={s.id} /><span><b>{service.name}<Icon name="arrow" size={20} /></b>{service.line}</span></Link></li>;
+          const { href, name, line } = service(s.id);
+          return <li key={s.id}><Link href={href}><Thing id={s.id} /><span><b>{name}<Icon name="arrow" size={20} /></b>{line}</span></Link></li>;
         })}
       </ul>
     </nav>

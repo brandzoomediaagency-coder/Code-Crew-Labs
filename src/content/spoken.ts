@@ -1,8 +1,9 @@
 import { bar, builder, evening, head } from "./elements";
 import { needs, phrase, sizes, times, when } from "./enquiry";
 import { home, quoteLabel } from "./home";
-import { copy, trades, tradeInfo, viewName, type Trade } from "./market";
+import { copy, hero, trades, tradeInfo, viewName, type Trade } from "./market";
 import { rateBoard, type Rate } from "./rate-board";
+import type { MenuItem } from "./services";
 import { defaultMessage } from "./site";
 
 /** The same shape with any words in it, so a second language must have every line of the first. */
@@ -22,6 +23,7 @@ export const spokenEn = {
   hello: defaultMessage,
   /** The message once a name is on the board. */
   made: "Hello, I made a preview for {name} ({trade}) on your website. I want to talk about building it.",
+  hero,
   copy,
   names,
   views: viewName,
@@ -40,7 +42,8 @@ export const spokenEn = {
   rates: { title: rateBoard.title, head: rateBoard.head, rows: rateBoard.rows as readonly Rate[] },
   cookies: { label: "Cookies", text: "May we count visits with cookies? It shows us which pages help. We never send what you type.", privacy: "Privacy", no: "No, thanks", yes: "Yes, allow", change: "Cookie choice" },
 } as const;
-export type Spoken = Loose<Omit<typeof spokenEn, "rates" | "ask">> & { rates: Loose<{ title: string; head: readonly string[] }> & { rows: readonly Rate[] }; ask: { needs: readonly string[]; sizes: readonly (readonly string[])[]; times: readonly string[]; phrases: readonly string[]; whens: readonly string[]; line: string } };
+type Head = Loose<Omit<typeof head, "services">> & { services: Loose<Omit<typeof head.services, "items">> & { items: readonly MenuItem[] } };
+export type Spoken = Loose<Omit<typeof spokenEn, "rates" | "ask" | "head">> & { head: Head; rates: Loose<{ title: string; head: readonly string[] }> & { rows: readonly Rate[] }; ask: { needs: readonly string[]; sizes: readonly (readonly string[])[]; times: readonly string[]; phrases: readonly string[]; whens: readonly string[]; line: string } };
 
 /** Puts the visitor's own words into a sentence. */
 export const say = (line: string, words: Record<string, string>) => line.replace(/\{(\w+)\}/g, (_, k: string) => words[k] ?? "");

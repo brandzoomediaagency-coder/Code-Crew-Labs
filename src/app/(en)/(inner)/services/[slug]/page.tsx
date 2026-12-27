@@ -3,11 +3,15 @@ import { notFound } from "next/navigation";
 import { LastWord, OtherThings } from "@/components/inner/parts";
 import { JsonLd } from "@/components/JsonLd";
 import { Apps } from "@/components/services/Apps";
+import { Automation } from "@/components/services/Automation";
 import { Crm } from "@/components/services/Crm";
+import { Dashboards } from "@/components/services/Dashboards";
 import { Stores } from "@/components/services/Stores";
+import { WebApps } from "@/components/services/WebApps";
 import { Websites } from "@/components/services/Websites";
 import { tradeInfo } from "@/content/market";
 import { servicePages } from "@/content/service-pages";
+import { service } from "@/content/services";
 import { stages } from "@/content/stages";
 import { pageMeta, serviceData } from "@/lib/seo";
 import "@/styles/services.css";
@@ -15,7 +19,7 @@ import "@/styles/services.css";
 type Props = { params: Promise<{ slug: string }> };
 
 /** Each service has a page of its own shape. The texts are in `service-pages.ts`. */
-const bodies = { "business-websites": Websites, "online-stores": Stores, "android-apps": Apps, "web-apps-and-crm": Crm };
+const bodies = { "android-apps": Apps, "business-websites": Websites, "online-stores": Stores, "web-apps": WebApps, "dashboards": Dashboards, "web-apps-and-crm": Crm, "workflow-automation": Automation };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => servicePages.map(({ slug }) => ({ slug }));
@@ -32,11 +36,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function ServicePage(props: Props) {
   const s = await find(props);
   const Body = bodies[s.slug as keyof typeof bodies];
-  const stage = stages.find((x) => x.href.endsWith(s.slug))!;
+  const stage = stages.find((x) => service(x.id).href === `/services/${s.slug}`)!;
+  // The three that follow in the menu. All of them are in the header and at the foot of every page.
+  const at = servicePages.indexOf(s);
+  const next = [1, 2, 3].map((n) => servicePages[(at + n) % servicePages.length].slug);
   return (
     <main>
       <Body page={s} />
-      <OtherThings slugs={servicePages.map((x) => x.slug).filter((x) => x !== s.slug)} />
+      <OtherThings slugs={next} />
       <LastWord message={s.message} trade={stage.trade} sample={tradeInfo[stage.trade].example} />
       <JsonLd data={serviceData(s.name, s.description, `/services/${s.slug}`)} />
     </main>

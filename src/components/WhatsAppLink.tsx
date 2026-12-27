@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { site, whatsappHref } from "@/content/site";
 
-type Props = { message?: string; children: ReactNode; className?: string; tone?: "marigold" | "ink" };
+type Props = { message?: string; children: ReactNode; className?: string; tone?: "marigold" | "ink" | "plain" };
 
 export function WhatsAppLink({ message, children, className = "", tone = "marigold" }: Props) {
   const external = site.whatsapp ? { target: "_blank", rel: "noopener" } : {};
   return (
-    <a href={whatsappHref(message)} className={`btn btn-${tone} ${className}`} data-event={site.whatsapp ? "whatsapp_click" : undefined} {...external}>
-      <WhatsAppIcon />
+    <a href={whatsappHref(message)} className={tone === "plain" ? className : `btn btn-${tone} ${className}`} data-event={site.whatsapp ? "whatsapp_click" : undefined} {...external}>
+      {tone !== "plain" && <WhatsAppIcon />}
       {children}
     </a>
   );

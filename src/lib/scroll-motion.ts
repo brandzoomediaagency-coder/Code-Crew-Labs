@@ -1,6 +1,7 @@
 /**
- * GSAP is used for the two scenes that follow the scroll bar (M5 and M7) and for nothing else. It loads only when one
- * of them is about one screen away. Returns a function that stops everything and puts the finished state back.
+ * GSAP is used for the two scenes that follow the scroll bar (M5 and M7) and for nothing else. It loads only when the
+ * visitor has begun to scroll and one of them is about half a screen away, so the first screen never waits for it.
+ * Returns a function that stops everything and puts the finished state back.
  */
 type Gsap = (typeof import("gsap"))["gsap"];
 
@@ -14,7 +15,9 @@ export function scrollMotion(el: Element, make: (gsap: Gsap) => void): () => voi
     if (left) return;
     gsap.registerPlugin(ScrollTrigger);
     context = gsap.context(() => make(gsap), el);
-  }, { rootMargin: "100% 0px" });
-  near.observe(el);
-  return () => { left = true; near.disconnect(); context?.revert(); };
+  }, { rootMargin: "50% 0px" });
+  const watch = () => near.observe(el);
+  if (scrollY > 0) watch();
+  else addEventListener("scroll", watch, { once: true, passive: true });
+  return () => { left = true; removeEventListener("scroll", watch); near.disconnect(); context?.revert(); };
 }

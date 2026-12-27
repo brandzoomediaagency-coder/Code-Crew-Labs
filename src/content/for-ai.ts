@@ -2,14 +2,14 @@ import { delhiPages } from "./delhi-pages";
 import { exampleWork, founderText } from "./elements";
 import { faqs } from "./faqs";
 import { home } from "./home";
-import { copy, tradeInfo } from "./market";
+import { hero, tradeInfo } from "./market";
 import { about, contact, policyNav, work } from "./pages";
 import { steps } from "./process";
 import { products } from "./products";
 import { projects } from "./projects";
 import { rateBoard } from "./rate-board";
 import { servicePages } from "./service-pages";
-import { services } from "./services";
+import { mainServices, service } from "./services";
 import { phoneText, site } from "./site";
 import { stages } from "./stages";
 import { tradePages, tradePath } from "./trade-pages";
@@ -65,22 +65,23 @@ ${policyNav.map(([path, name]) => link(path, name)).join("\n")}
 `;
 
 /** The homepage as Markdown, for tools that ask for it. Same order and same words as the page. */
-export const homeMarkdown = `# ${copy.h1.join(" ")}
+export const homeMarkdown = `# ${hero.h1.join(" ")}
 
-${copy.lead}
+${hero.lead}
 
 ${summary}
+
+## ${home.build.h2}
+
+${mainServices.map((id) => {
+  const s = service(id);
+  const st = stages.find((x) => x.id === id)!;
+  return `### [${s.name}](${site.url}${s.href})\n\n${s.line}\n\n${home.build.today}: ${st.today}. ${home.build.then}: ${st.then}.\n\n${list(s.get)}`;
+}).join("\n\n")}
 
 ## ${projects.length ? home.work.clients : home.work.h2}
 
 ${projects.length ? projects.map((p) => `- [${p.name}](${p.url}): ${p.problem}`).join("\n") : exampleWork.map((w) => `- [${tradeInfo[w.trade].name}](${site.url}${w.href}): ${w.need}.`).join("\n")}
-
-## ${home.build.h2}
-
-${stages.map((st) => {
-  const s = services.find((x) => x.id === st.id)!;
-  return `### [${s.name}](${site.url}${st.href})\n\n${s.line}\n\n${home.build.today}: ${st.today}. ${home.build.then}: ${st.then}.\n\n${list(s.get)}`;
-}).join("\n\n")}
 
 ## ${home.cost.h2}
 

@@ -1,10 +1,13 @@
 /** The five trades a visitor can pick, and everything their example website, app and CRM show. All samples. */
 export const trades = ["restaurant", "clinic", "coaching", "property", "shop"] as const;
 export type Trade = (typeof trades)[number];
-export const views = ["website", "app", "crm"] as const;
+/** What the visitor can switch between. */
+export const views = ["app", "website", "crm"] as const;
 export type View = (typeof views)[number];
+/** Every example screen. The last three exist once, for one trade each. */
+export type Screen = View | "tool" | "dash" | "flow";
 
-export const viewName: Record<View, string> = { website: "Website", app: "App", crm: "CRM" };
+export const viewName: Record<View, string> = { app: "App", website: "Website", crm: "CRM" };
 
 /** `example` is the sample name on the board before anyone types. */
 export const tradeInfo: Record<Trade, { name: string; example: string; accent: string; on: string }> = {
@@ -21,9 +24,17 @@ const split = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segm
 /** The letters as a reader counts them: "गुड्डू" is two, not six, because its vowel marks belong to the letters. */
 export const lettersOf = (name: string): string[] => (split ? Array.from(split.segment(name), (s) => s.segment) : Array.from(name));
 
+/** The banner: what we do, and how it helps. */
+export const hero = {
+  h1: ["We build apps, websites", "and business software."],
+  lead: "Your customers order, book and message from their phone, and your team stops writing the same thing twice. We plan it, build it and look after it.",
+  see: "See what we build",
+} as const;
+
+/** The visitor's own name on the board and on the screens. */
 export const copy = {
-  h1: ["Your shop has a signboard.", "Now put one online."],
-  lead: "We build websites, online stores, Android apps and CRMs. Type your name and see yours.",
+  h2: "See your own name on an app.",
+  text: "Type it once. The board becomes an app, a website and a CRM for your kind of business.",
   label: "Your shop or business name",
   pick: "What kind of business?",
   send: "Send this to us on WhatsApp",

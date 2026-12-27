@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { delhiPages } from "@/content/delhi-pages";
 import { markParts } from "@/content/mark";
-import { copy } from "@/content/market";
+import { hero } from "@/content/market";
 import { about, contact, delivery, privacy, refunds, terms, work } from "@/content/pages";
 import { products } from "@/content/products";
 import { servicePages } from "@/content/service-pages";
@@ -11,7 +11,7 @@ import { tradePages } from "@/content/trade-pages";
 
 /** E19. Share pictures: the page's headline painted on the signboard (D1). Made once, while the site is built. */
 const headlines: Record<string, string> = {
-  home: copy.h1.join(" "),
+  home: hero.h1.join(" "),
   work: work.h1,
   about: about.h1,
   contact: contact.h1,

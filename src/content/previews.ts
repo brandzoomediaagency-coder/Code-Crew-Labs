@@ -158,3 +158,36 @@ export const crms: Record<Trade, CrmScreen> = {
     rows: [["Meena", "Clay cups, 2 sets", "₹560", 0], ["Arjun", "Brass lamp", "₹1,250", 0], ["Lata", "Cotton bags, 3", "₹450", 1], ["Yusuf", "Steel boxes, 4", "₹980", 1], ["Rekha", "Clay cups, 1 set", "₹280", 2]],
   },
 };
+
+/** A web app: the fee register of the example coaching centre. */
+export const tool = {
+  title: "Fees, December",
+  sums: [["Paid", "42"], ["Due", "6"]],
+  dueOnly: "Due only",
+  /** `true` means paid. */
+  rows: [["Riya", "Class 11, Physics", "Paid 3 Dec", true], ["Aman", "Class 10, Maths", "Due 5 Dec", false], ["Sana", "Class 12, Chemistry", "Paid 2 Dec", true], ["Vikas", "Class 10, Science", "Due 5 Dec", false], ["Neha", "Class 11, Maths", "Paid 1 Dec", true]],
+  action: "Make a receipt",
+  menu: ["Students", "Fees", "Batches", "Reports"],
+} as const;
+
+/** A dashboard: one evening in the example shop. */
+export const dash = {
+  title: "Today",
+  time: "Updated 8.05 pm",
+  sums: [["Sales", "₹18,450"], ["Orders", "26"], ["Still to collect", "₹2,300"]],
+  week: "Sales this week",
+  /** Day, and thousands of rupees. The last one is today. */
+  days: [["Fri", 12.1], ["Sat", 21.4], ["Sun", 24.2], ["Mon", 9.8], ["Tue", 11.6], ["Wed", 14.3], ["Thu", 18.4]],
+  value: "₹{n}k",
+  low: "Running low",
+  stock: [["Brass lamp", "2 left"], ["Clay cups", "4 sets left"], ["Cotton bag", "7 left"]],
+} as const;
+
+/** Workflow automation: one visit at the example clinic. `true` means it runs by itself. */
+export const flow = {
+  title: "One visit, five steps",
+  steps: [["10.05 am", "Imran asks for a visit on the website", true], ["10.05 am", "The name goes into the evening list", true], ["10.06 am", "A message confirms the time", true], ["Next day, 4 pm", "A reminder goes out", true], ["5.30 pm", "The doctor sees the patient", false]],
+  auto: "By itself",
+  you: "You",
+  foot: "Every step can be switched off.",
+} as const;

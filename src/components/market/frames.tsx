@@ -30,12 +30,12 @@ export function Tablet({ name, children, trade }: { name: string; children: Reac
   );
 }
 
-export function Laptop({ name, children, trade }: { name: string; children: ReactNode; trade?: Trade }) {
+export function Laptop({ name, children, trade, example = "Example" }: { name: string; children: ReactNode; trade?: Trade; example?: string | false }) {
   return (
     <div className="laptop" style={trade && accentOf(trade)}>
       <div className="laptop-lid"><div className="laptop-in"><Head name={name} /><div className="laptop-screen">{children}</div></div></div>
       <div className="laptop-base" />
-      <p className="mk-example">Example</p>
+      {example && <p className="mk-example">{example}</p>}
     </div>
   );
 }
