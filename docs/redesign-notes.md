@@ -204,6 +204,6 @@ The Hindi homepage says the same. Three new drawings: receipt book, desk calcula
 
 ## Live, 1 January 2027
 
-Commit `a42df6d` on `main`. Hostinger built it in 49 seconds. Checked on codecrewlabs.online itself: all 24 pages, every link, both redirects, the homepage walk, the previews, ten names, the WhatsApp text, and no outside request before the cookie choice. Google PageSpeed on a phone: homepage 100, `/hi` 99, `/services/dashboards` 100. On a desktop: homepage 100. One test message went through the form and the mail server accepted it; the owner still has to see it arrive.
+Commit `a42df6d` on `main`. Hostinger built it in 49 seconds. Checked on codecrewlabs.online itself: all 24 pages, every link, both redirects, the homepage walk, the previews, ten names, the WhatsApp text, and no outside request before the cookie choice. Google PageSpeed on a phone: homepage 100, `/hi` 99, `/services/dashboards` 100. On a desktop: homepage 100. One test message went through the form, and the owner confirmed that it arrived.
 
 Lighthouse run from this machine gets a 403 from the live address. Real browsers and Google's own PageSpeed do not.
