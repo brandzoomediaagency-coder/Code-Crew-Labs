@@ -21,7 +21,10 @@ export const publicPaths: readonly string[] = [
 ];
 
 /** The day a page's text last changed, for the sitemap. Add a page here when its text changes, and never use the build date. */
-const changed: Record<string, string> = {};
+const changed: Record<string, string> = {
+  // The four policies kept their text in the redesign. This is the date they show.
+  ...Object.fromEntries(policyNav.map(([path]) => [path, "2026-12-27"])),
+};
 
-/** On this day the phone number and email address were added to every page. */
-export const lastChanged = (path: string): string => changed[path] ?? "2026-12-27";
+/** On this day the redesign went live, with new text on every other page. */
+export const lastChanged = (path: string): string => changed[path] ?? "2027-01-01";

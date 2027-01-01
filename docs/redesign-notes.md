@@ -1,6 +1,6 @@
 # Redesign notes
 
-The brief is `docs/redesign-brief.md`. Work happens on the branch `redesign`. Nothing goes live until the owner says "make it live".
+The brief is `docs/redesign-brief.md`. The work happened on the branch `redesign`. The owner said "make it live" on 1 January 2027.
 
 ## Phase 1: Look (27 December 2026)
 
@@ -199,3 +199,5 @@ The Hindi homepage says the same. Three new drawings: receipt book, desk calcula
 - The word "Example" was cut on narrow phones.
 - The text on the shelf under the counter lost its third line at 320 px.
 - The scroll script loaded with the first screen, because the counter had moved up. It now waits for the first scroll.
+
+**Checked after the last change:** the homepage walk (30 checks), the enquiry and message builder (18), the previews (15), contrast and the Tab key on 27 addresses at two widths, names in both languages at three widths, cut text at 320, 360 and 390 px. Not tested: a real phone, Safari, a screen reader.

@@ -14,7 +14,7 @@ In this order. The first three take one afternoon.
 1. Open search.google.com/search-console and add `codecrewlabs.online` as a **Domain** property.
 2. Google gives you a TXT record. Add it to the domain's DNS in Hostinger, wait a few minutes, press Verify.
 3. Under Sitemaps, submit `https://codecrewlabs.online/sitemap.xml`.
-4. With URL Inspection, request indexing for the homepage, the two Delhi pages, the four service pages and the four pages under `/websites-for/`. Google limits these requests per day, so spread them over a few days.
+4. With URL Inspection, request indexing for the homepage, the Hindi homepage, the two Delhi pages, the seven service pages and the four pages under `/websites-for/`. Google limits these requests per day, so spread them over a few days.
 
 Look again after two weeks. The Performance report shows the words people really search. Use those words in the pages and articles. New domains usually need weeks or months before they appear for busy searches.
 
@@ -25,7 +25,7 @@ Look again after two weeks. The Performance report shows the words people really
 3. If customers do not visit you, choose "I deliver goods and services to my customers", leave the address hidden, and set the service area to Delhi NCR.
 4. Use the same phone number and website address as on this site.
 5. Google may ask for a short video to verify the business. Show the workspace, the computer with your projects open, and a document with the business name.
-6. Add the logo, a few real photos and the four services. Do not add keywords to the business name: Google suspends profiles for that.
+6. Add the logo, a few real photos and the six services. Do not add keywords to the business name: Google suspends profiles for that.
 
 ## 4. Directory listings
 

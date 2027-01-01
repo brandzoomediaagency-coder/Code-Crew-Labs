@@ -4,9 +4,9 @@
 
 Site for a New Delhi web and app studio. Its one job is to bring WhatsApp enquiries from small businesses.
 
-## Redesign in progress
+## The redesign
 
-On the branch `redesign`. Read `docs/redesign-brief.md` (the owner's words) and `docs/redesign-notes.md` (where it stands) first, and keep `ASSETS.md` current. Stop at each gate in section 15 and wait for the owner's yes. Do not merge to `main` until the owner says "make it live". The design rules below describe the site that is live today; where the brief differs, the brief wins on that branch.
+Live since 1 January 2027. `DESIGN.md` holds the visual rules, `docs/redesign-brief.md` the owner's words and `docs/redesign-notes.md` the decisions. Keep `ASSETS.md` current.
 
 ## Rules from the owner
 
@@ -28,7 +28,7 @@ On the branch `redesign`. Read `docs/redesign-brief.md` (the owner's words) and 
 
 ## Design
 
-The plan is in `docs/design-plan.md`.
+The rules are in `DESIGN.md`. `docs/design-plan.md` is the plan of the design before it.
 
 - Do not redraw or recolour the logo. Shapes live in `src/content/mark.ts`.
 - Marigold always carries Ink text and is never text on a light colour.
@@ -56,10 +56,10 @@ The plan is in `docs/design-plan.md`.
 
 ## Launch
 
-- The owner approved the design and text of the live 18 pages on 26 December 2026. Ask before changing them in a way a visitor would notice. The redesign on the branch `redesign` has 24 pages and waits for their yes.
+- The owner approved the redesign and its 24 pages on 1 January 2027. Ask before changing them in a way a visitor would notice.
 - The order of the services is the owner's: app, website, web app, dashboard, CRM, workflow automation. It comes from `mainServices` in `src/content/services.ts`. Keep it everywhere.
 - `docs/launch.md` has the steps. Nothing goes live on codecrewlabs.online without the owner's yes.
-- Once Hostinger is connected, every push to `main` goes live. From then on, work on a branch and ask before merging.
+- Every push to `main` goes live. Work on a branch and ask before merging.
 - Packages the build needs stay in `dependencies`, because a server may install without `devDependencies`.
 - Keep `turbopackPluginRuntimeStrategy: "workerThreads"` in `next.config.ts`. Hostinger's build server blocks local connections, and the CSS step fails without it.
 
