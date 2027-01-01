@@ -201,3 +201,9 @@ The Hindi homepage says the same. Three new drawings: receipt book, desk calcula
 - The scroll script loaded with the first screen, because the counter had moved up. It now waits for the first scroll.
 
 **Checked after the last change:** the homepage walk (30 checks), the enquiry and message builder (18), the previews (15), contrast and the Tab key on 27 addresses at two widths, names in both languages at three widths, cut text at 320, 360 and 390 px. Not tested: a real phone, Safari, a screen reader.
+
+## Live, 1 January 2027
+
+Commit `a42df6d` on `main`. Hostinger built it in 49 seconds. Checked on codecrewlabs.online itself: all 24 pages, every link, both redirects, the homepage walk, the previews, ten names, the WhatsApp text, and no outside request before the cookie choice. Google PageSpeed on a phone: homepage 100, `/hi` 99, `/services/dashboards` 100. On a desktop: homepage 100. One test message went through the form and the mail server accepted it; the owner still has to see it arrive.
+
+Lighthouse run from this machine gets a 403 from the live address. Real browsers and Google's own PageSpeed do not.
